@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildEstimatePrompt, canBuildPrompt, emptyEstimate } from "./estimate-prompt";
+import { buildEstimatePrompt, canBuildPrompt, emptyEstimate } from "@/lib/estimate-prompt";
 
 const base = { ...emptyEstimate, brand: "Nissan", model: "Versa", year: "2019", km: "85000" };
 
