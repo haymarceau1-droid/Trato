@@ -49,7 +49,7 @@ export function ShareLinks({ title, url }: { title: string; url: string }) {
         className={buttonClass({ variant: "whatsapp" })}
       >
         <WhatsAppIcon className="size-5 shrink-0" />
-        Compartir en WhatsApp
+        WhatsApp
       </a>
       <a
         href={fb}
@@ -58,7 +58,7 @@ export function ShareLinks({ title, url }: { title: string; url: string }) {
         className={buttonClass({ variant: "outline" })}
       >
         <FacebookIcon className="size-5 shrink-0" />
-        Compartir en Facebook
+        Facebook
       </a>
     </>
   );

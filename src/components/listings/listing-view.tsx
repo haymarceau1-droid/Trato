@@ -173,12 +173,12 @@ export function ListingView({
           </ul>
         </div>
 
-        <aside className="space-y-6 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-          <div className="border-border bg-card space-y-6 rounded-md border p-6">
+        <aside className="space-y-8 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <div className="border-border bg-card space-y-8 rounded-md border p-7">
             <div>
               <p className="text-muted-foreground text-sm font-semibold">Precio</p>
-              <p className="font-display text-4xl">{formatMXN(l.price_mxn)}</p>
-              <div className="flex flex-wrap gap-2">
+              <p className="font-display mt-1 text-4xl">{formatMXN(l.price_mxn)}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
                 {isBoosted(l) && <Badge tone="red">Anuncio destacado</Badge>}
                 {l.negotiable && <Badge tone="green">Precio negociable</Badge>}
               </div>
@@ -194,15 +194,15 @@ export function ListingView({
                 <PencilSimple className="size-4" aria-hidden /> Editar mi anuncio
               </LinkButton>
             ) : demo ? (
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-3">
                 <Button size="lg" variant="whatsapp">
-                  <WhatsAppIcon className="size-5" /> WhatsApp
+                  <WhatsAppIcon className="size-5 shrink-0" /> WhatsApp
                 </Button>
                 <Button size="lg" variant="outline">
                   Llamar
                 </Button>
                 <Button size="lg" variant="outline" className="col-span-2">
-                  <FacebookIcon className="size-5" /> Contactar en Facebook
+                  <FacebookIcon className="size-5 shrink-0" /> Contactar en Facebook
                 </Button>
               </div>
             ) : live ? (
@@ -214,15 +214,20 @@ export function ListingView({
             ) : null}
 
             {!demo && (
-              <div className="border-border flex flex-wrap items-center gap-2 border-t pt-4">
-                <FavoriteButton
-                  listingId={l.id}
-                  initial={favorites.has(l.id)}
-                  className="border-border border"
-                />
-                <ShareButton title={l.title} />
-                <ShareLinks title={l.title} url={`${site.url}${listingPath(l)}`} />
-                {!isOwner && <ReportDialog listingId={l.id} />}
+              <div className="border-border space-y-4 border-t pt-7">
+                <p className="text-muted-foreground text-sm font-semibold">Compartir el anuncio</p>
+                <div className="grid grid-cols-2 gap-3">
+                  <ShareLinks title={l.title} url={`${site.url}${listingPath(l)}`} />
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <FavoriteButton
+                    listingId={l.id}
+                    initial={favorites.has(l.id)}
+                    className="border-border border"
+                  />
+                  <ShareButton title={l.title} />
+                  {!isOwner && <ReportDialog listingId={l.id} />}
+                </div>
               </div>
             )}
 
@@ -242,7 +247,7 @@ export function ListingView({
               aria-labelledby="vendedor"
               className="border-border bg-card overflow-hidden rounded-md border"
             >
-              <div className="flex items-center gap-4 p-5">
+              <div className="flex items-center gap-5 p-6">
                 <span
                   aria-hidden
                   className="bg-primary text-primary-foreground font-display grid size-14 shrink-0 place-items-center overflow-hidden rounded-md text-2xl"
@@ -268,20 +273,20 @@ export function ListingView({
               </div>
 
               <dl className="border-border grid grid-cols-3 divide-x divide-[var(--border)] border-y text-center">
-                <div className="px-2 py-3">
+                <div className="px-2 py-4">
                   <dt className="text-muted-foreground text-xs">Desde</dt>
                   <dd className="mt-0.5 text-[13px] font-semibold sm:text-sm">
                     {formatMonthYearShort(seller.created_at)}
                   </dd>
                 </div>
-                <div className="px-2 py-3">
+                <div className="px-2 py-4">
                   <dt className="text-muted-foreground text-xs">En venta</dt>
                   <dd className="mt-0.5 text-[13px] font-semibold sm:text-sm">
                     {seller.active_listings}{" "}
                     {seller.active_listings === 1 ? "vehículo" : "vehículos"}
                   </dd>
                 </div>
-                <div className="px-2 py-3">
+                <div className="px-2 py-4">
                   <dt className="text-muted-foreground text-xs">Celular</dt>
                   <dd className="mt-0.5 text-[13px] font-semibold sm:text-sm">
                     {seller.phone_verified ? (
@@ -298,7 +303,7 @@ export function ListingView({
 
               <Link
                 href={demo ? "#" : `/vendedor/${seller.id}`}
-                className="hover:bg-muted flex min-h-12 items-center justify-between px-5 text-sm font-semibold"
+                className="hover:bg-muted flex min-h-14 items-center justify-between px-6 text-sm font-semibold"
               >
                 Ver todos sus vehículos
                 <CaretRight className="size-4" aria-hidden />
