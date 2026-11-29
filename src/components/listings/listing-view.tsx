@@ -86,7 +86,7 @@ export function ListingView({
   ];
 
   return (
-    <div className="container-page pt-4 pb-24 md:py-6">
+    <div className="container-page pt-6 pb-28 md:py-10">
       {!demo && (
         <script
           type="application/ld+json"
@@ -105,7 +105,7 @@ export function ListingView({
         />
       )}
 
-      <nav aria-label="Migas de pan" className="text-muted-foreground mb-2 text-sm">
+      <nav aria-label="Migas de pan" className="text-muted-foreground mb-4 text-sm">
         <Link href={`/${typePath}`} className="inline-flex min-h-11 items-center hover:underline">
           {l.vehicle_type === "auto" ? "Autos" : "Motos"}
         </Link>
@@ -138,7 +138,7 @@ export function ListingView({
         </p>
       )}
 
-      <header className="mb-5 space-y-3">
+      <header className="mb-8 space-y-4">
         <h1 className="flex items-center gap-3 text-3xl leading-tight md:text-4xl">
           <BrandLogo name={l.brand} className="size-9 shrink-0 md:size-11" />
           {l.title}
@@ -156,8 +156,8 @@ export function ListingView({
         </div>
       </header>
 
-      <div className="grid gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-1">
+      <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="min-w-0 space-y-8 lg:col-start-1 lg:row-start-1">
           <Gallery photos={photos} title={l.title} />
 
           <ul aria-label="Datos clave" className="flex flex-wrap gap-2">
@@ -173,8 +173,8 @@ export function ListingView({
           </ul>
         </div>
 
-        <aside className="space-y-4 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-          <div className="border-border bg-card space-y-4 rounded-md border p-5">
+        <aside className="space-y-6 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <div className="border-border bg-card space-y-6 rounded-md border p-6">
             <div>
               <p className="text-muted-foreground text-sm font-semibold">Precio</p>
               <p className="font-display text-4xl">{formatMXN(l.price_mxn)}</p>
@@ -307,9 +307,9 @@ export function ListingView({
           )}
         </aside>
 
-        <div className="min-w-0 space-y-8 lg:col-start-1 lg:row-start-2">
+        <div className="min-w-0 space-y-14 lg:col-start-1 lg:row-start-2">
           <section aria-labelledby="descripcion">
-            <h2 id="descripcion" className="rule mb-3 pt-3 text-2xl">
+            <h2 id="descripcion" className="rule mb-5 pt-4 text-2xl">
               Lo que dice el vendedor
             </h2>
             <p className="max-w-prose text-[15px] leading-relaxed whitespace-pre-line">
@@ -320,7 +320,7 @@ export function ListingView({
 
           {(l.body_condition !== null || l.mechanical_condition !== null) && (
             <section aria-labelledby="estado">
-              <h2 id="estado" className="rule mb-4 pt-3 text-2xl">
+              <h2 id="estado" className="rule mb-5 pt-4 text-2xl">
                 Estado del vehículo
               </h2>
               <ConditionBars body={l.body_condition} mechanical={l.mechanical_condition} />
@@ -328,14 +328,14 @@ export function ListingView({
           )}
 
           <section aria-labelledby="caracteristicas">
-            <h2 id="caracteristicas" className="rule mb-4 pt-3 text-2xl">
+            <h2 id="caracteristicas" className="rule mb-5 pt-4 text-2xl">
               Ficha técnica
             </h2>
             <SpecGrid l={l} />
           </section>
 
           <section aria-labelledby="ubicacion">
-            <h2 id="ubicacion" className="rule mb-4 pt-3 text-2xl">
+            <h2 id="ubicacion" className="rule mb-5 pt-4 text-2xl">
               Dónde está
             </h2>
             <LocationMap l={l} />
@@ -347,8 +347,8 @@ export function ListingView({
       </div>
 
       {similar.length > 0 && (
-        <section aria-labelledby="similares" className="mt-14">
-          <h2 id="similares" className="rule mb-4 pt-3 text-2xl">
+        <section aria-labelledby="similares" className="mt-20">
+          <h2 id="similares" className="rule mb-5 pt-4 text-2xl">
             Otros {l.brand} que te pueden interesar
           </h2>
           <ListingGrid items={similar} favorites={favorites} />
