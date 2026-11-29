@@ -149,57 +149,57 @@ export default async function Home() {
         }}
       />
 
-      {/* Portada */}
-      <section className="container-page pt-4 md:pt-6">
-        <div
-          className="theme-dark relative isolate overflow-hidden rounded-md bg-[#141414] bg-cover bg-center text-white"
-          style={brand.heroImage ? { backgroundImage: `url(${brand.heroImage})` } : undefined}
-        >
-          {brand.heroImage ? (
-            <div
-              aria-hidden
-              className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/60 to-black/35"
-            />
-          ) : null}
-          <div className="flex min-h-[26rem] flex-col justify-end px-5 pt-24 pb-24 sm:px-8 md:min-h-[32rem] md:px-12 md:pb-28">
-            <p className="mb-5 inline-flex max-w-full items-center gap-2 self-start rounded-sm bg-white/10 px-3 py-1.5 text-sm font-semibold backdrop-blur">
-              <MexicoFlag className="size-5 shrink-0" />
-              <span className="truncate">{marketLine(market)}</span>
-            </p>
-            <h1 className="text-[clamp(1.9rem,9.6vw,3.5rem)] leading-[0.92] uppercase sm:text-6xl md:text-7xl lg:text-8xl">
-              Tu próximo auto
-              <br />o moto,
-              <br className="sm:hidden" /> <span className="text-primary">sin sustos.</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-base text-white/80 md:text-xl">
-              Autos y motos usados de particulares, en todo México. Gratis, sin comisión y con
-              vendedores que confirman su celular.
-            </p>
-          </div>
+      {/* Portada: foto a pantalla completa, por debajo del menú flotante */}
+      <section
+        className="relative isolate -mt-20 flex min-h-svh flex-col justify-end overflow-hidden bg-[#141414] bg-cover bg-center text-white md:-mt-22"
+        style={brand.heroImage ? { backgroundImage: `url(${brand.heroImage})` } : undefined}
+      >
+        {brand.heroImage ? (
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/55 to-black/30"
+          />
+        ) : null}
+        <div className="container-page pt-28 pb-8 md:pb-12">
+          <p className="mb-5 inline-flex max-w-full items-center gap-2 rounded-sm bg-white/10 px-3 py-1.5 text-sm font-semibold backdrop-blur">
+            <MexicoFlag className="size-5 shrink-0" />
+            <span className="truncate">{marketLine(market)}</span>
+          </p>
+          <h1 className="text-[clamp(1.9rem,9.6vw,3.5rem)] leading-[0.92] uppercase sm:text-6xl md:text-7xl lg:text-8xl">
+            Tu próximo auto
+            <br />o moto,
+            <br className="sm:hidden" /> <span className="text-primary">sin sustos.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-base text-white/80 md:text-xl">
+            Autos y motos usados de particulares, en todo México. Gratis, sin comisión y con
+            vendedores que confirman su celular.
+          </p>
+          <SearchBox className="mt-8 max-w-3xl" />
+          <ul
+            className="mt-3 flex flex-wrap gap-x-5 text-sm font-semibold"
+            aria-label="Búsquedas frecuentes"
+          >
+            {[
+              ["/autos/suv", "SUV"],
+              ["/autos/pickup", "Pickups"],
+              ["/autos/sedan", "Sedanes"],
+              ["/motos/scooter", "Scooters"],
+              ["/motos/trabajo", "Motos de trabajo"],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <Link
+                  href={href!}
+                  className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white/80"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <SearchBox className="relative z-10 mx-3 -mt-16 sm:mx-8 md:mx-12 md:-mt-20" />
-        <ul
-          className="mt-4 flex flex-wrap justify-center gap-x-5 pb-12 text-sm font-semibold md:pb-16"
-          aria-label="Búsquedas frecuentes"
-        >
-          {[
-            ["/autos/suv", "SUV"],
-            ["/autos/pickup", "Pickups"],
-            ["/autos/sedan", "Sedanes"],
-            ["/motos/scooter", "Scooters"],
-            ["/motos/trabajo", "Motos de trabajo"],
-          ].map(([href, label]) => (
-            <li key={href}>
-              <Link
-                href={href!}
-                className="hover:text-primary inline-flex min-h-11 items-center underline underline-offset-4"
-              >
-                {label}
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
+
+      <div className="pt-12 md:pt-16" />
 
       {/* Recién publicados */}
       <section className="container-page pb-14" aria-labelledby="recientes">
