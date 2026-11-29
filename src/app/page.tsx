@@ -157,7 +157,13 @@ export default async function Home() {
         {brand.heroImage ? (
           <div
             aria-hidden
-            className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/55 to-black/30"
+            className="absolute inset-0 -z-10 bg-gradient-to-t from-black/95 via-black/70 to-black/45"
+          />
+        ) : null}
+        {brand.heroImage ? (
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-black/55 via-black/20 to-transparent"
           />
         ) : null}
         {/* Fundido de 70 px hacia el color de la página */}
@@ -166,16 +172,24 @@ export default async function Home() {
           className="to-background absolute inset-x-0 bottom-0 -z-10 h-[70px] bg-gradient-to-b from-transparent"
         />
         <div className="container-page pt-28 pb-8 md:pb-12">
-          <p className="mb-5 inline-flex max-w-full items-center gap-2 rounded-sm bg-white/10 px-3 py-1.5 text-sm font-semibold backdrop-blur">
+          <p className="mb-5 inline-flex max-w-full items-center gap-2 rounded-sm bg-black/55 px-3 py-1.5 text-sm font-semibold backdrop-blur">
             <MexicoFlag className="size-5 shrink-0" />
             <span className="truncate">{marketLine(market)}</span>
           </p>
-          <h1 className="text-[clamp(1.9rem,9.6vw,3.5rem)] leading-[0.92] uppercase sm:text-6xl md:text-7xl lg:text-8xl">
-            Tu próximo auto
-            <br />o moto,
-            <br className="sm:hidden" /> <span className="text-primary">sin sustos.</span>
+          <h1 className="text-[clamp(1.9rem,9.6vw,3.5rem)] leading-[0.92] uppercase [text-shadow:0_2px_18px_rgb(0_0_0/0.55)] sm:text-6xl md:text-7xl lg:text-8xl">
+            <span className="h1-in" style={{ "--i": 0 } as React.CSSProperties}>
+              Tu próximo auto
+            </span>
+            <br />
+            <span className="h1-in" style={{ "--i": 1 } as React.CSSProperties}>
+              o moto,
+            </span>
+            <br className="sm:hidden" />{" "}
+            <span className="h1-in text-primary" style={{ "--i": 2 } as React.CSSProperties}>
+              sin sustos.
+            </span>
           </h1>
-          <p className="mt-5 max-w-xl text-base text-white/80 md:text-xl">
+          <p className="mt-5 max-w-xl text-base text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.7)] md:text-xl">
             Autos y motos usados de particulares, en todo México. Gratis, sin comisión y con
             vendedores que confirman su celular.
           </p>
@@ -194,7 +208,7 @@ export default async function Home() {
               <li key={href}>
                 <Link
                   href={href!}
-                  className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white/80"
+                  className="inline-flex min-h-11 items-center underline underline-offset-4 [text-shadow:0_1px_8px_rgb(0_0_0/0.7)] hover:text-white/80"
                 >
                   {label}
                 </Link>
