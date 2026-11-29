@@ -75,7 +75,7 @@ export default async function AccountPage() {
         <aside className="space-y-4 lg:sticky lg:top-28">
           <div className="border-border bg-card rounded-md border p-5">
             <div className="flex items-center gap-4">
-              <span className="bg-foreground text-background font-display grid size-16 shrink-0 place-items-center overflow-hidden rounded-full text-3xl">
+              <span className="bg-foreground text-background font-display grid size-16 shrink-0 place-items-center overflow-hidden rounded-md text-3xl">
                 {p.avatar_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img

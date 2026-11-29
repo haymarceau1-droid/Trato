@@ -245,7 +245,7 @@ export function ListingView({
               <div className="flex items-center gap-4 p-5">
                 <span
                   aria-hidden
-                  className="bg-primary text-primary-foreground font-display grid size-14 shrink-0 place-items-center overflow-hidden rounded-full text-2xl"
+                  className="bg-primary text-primary-foreground font-display grid size-14 shrink-0 place-items-center overflow-hidden rounded-md text-2xl"
                 >
                   {seller.avatar_url ? (
                     // eslint-disable-next-line @next/next/no-img-element

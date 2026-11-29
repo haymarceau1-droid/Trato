@@ -83,7 +83,7 @@ export function ProfileMenu({
   const avatar = (size: string, text: string) => (
     <span
       className={cn(
-        "bg-foreground text-background font-display grid shrink-0 place-items-center overflow-hidden rounded-full",
+        "bg-foreground text-background font-display grid shrink-0 place-items-center overflow-hidden rounded-sm",
         size,
         text,
       )}
@@ -112,7 +112,7 @@ export function ProfileMenu({
         aria-haspopup="menu"
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          "group/avatar relative rounded-full p-0.5 shadow-lg transition-all duration-200",
+          "group/avatar relative rounded-md p-0.5 shadow-lg transition-all duration-200",
           open ? "ring-primary ring-2" : "ring-border hover:ring-foreground ring-2",
         )}
       >
@@ -120,7 +120,7 @@ export function ProfileMenu({
         {verified && (
           <span
             aria-hidden
-            className="bg-card text-primary absolute -right-0.5 -bottom-0.5 grid size-5 place-items-center rounded-full shadow"
+            className="bg-card text-primary absolute -right-0.5 -bottom-0.5 grid size-5 place-items-center rounded-sm shadow"
           >
             <SealCheck className="size-4" />
           </span>

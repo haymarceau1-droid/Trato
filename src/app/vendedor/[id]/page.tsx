@@ -37,7 +37,7 @@ export default async function SellerPage({ params }: Props) {
       <header className="mb-8 flex items-center gap-4">
         <div
           aria-hidden
-          className="bg-primary-soft text-primary font-display grid size-20 shrink-0 place-items-center overflow-hidden rounded-full text-3xl"
+          className="bg-primary-soft text-primary font-display grid size-20 shrink-0 place-items-center overflow-hidden rounded-md text-3xl"
         >
           {profile.avatar_url ? (
             // eslint-disable-next-line @next/next/no-img-element

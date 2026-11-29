@@ -61,7 +61,7 @@ export function AvatarUploader({
         onClick={() => input.current?.click()}
         disabled={working}
         aria-label="Cambiar foto de perfil"
-        className="bg-foreground text-background font-display group relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-full text-4xl"
+        className="bg-foreground text-background font-display group relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-md text-4xl"
       >
         {avatarUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
