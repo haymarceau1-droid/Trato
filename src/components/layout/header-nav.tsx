@@ -10,6 +10,7 @@ const links = [
   { href: "/motos", label: "Motos", match: ["/motos"] },
   { href: "/consejos", label: "Consejos", match: ["/consejos"] },
   { href: "/como-vender", label: "Cómo vender", match: ["/como-vender"] },
+  { href: "/estimar", label: "Estimar", match: ["/estimar"] },
   { href: "/precios", label: "Precios", match: ["/precios"] },
 ];
 

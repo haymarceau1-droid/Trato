@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { Check, ShareNetwork as Share2 } from "@/components/ui/icons";
-import { Button } from "@/components/ui/button";
+import { Button, buttonClass } from "@/components/ui/button";
+import { FacebookIcon } from "@/components/ui/facebook-icon";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 export function ShareButton({ title }: { title: string }) {
   const [copied, setCopied] = useState(false);
@@ -31,5 +33,33 @@ export function ShareButton({ title }: { title: string }) {
       )}
       {copied ? "Enlace copiado" : "Compartir"}
     </Button>
+  );
+}
+
+/** Compartir la ficha en WhatsApp y Facebook (enlaces normales, sin scripts de terceros). */
+export function ShareLinks({ title, url }: { title: string; url: string }) {
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`;
+  const fb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+  return (
+    <>
+      <a
+        href={wa}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={buttonClass({ variant: "whatsapp" })}
+      >
+        <WhatsAppIcon className="size-5 shrink-0" />
+        Compartir en WhatsApp
+      </a>
+      <a
+        href={fb}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={buttonClass({ variant: "outline" })}
+      >
+        <FacebookIcon className="size-5 shrink-0" />
+        Compartir en Facebook
+      </a>
+    </>
   );
 }

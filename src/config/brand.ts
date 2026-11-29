@@ -2,7 +2,7 @@
 /** Un solo rojo en todo el sitio (claro y oscuro): cumple contraste AA con texto blanco. */
 export const brand = {
   /** Foto de la portada (ruta en /public, p. ej. "/hero.jpg"). Sin foto se usa fondo oscuro liso. */
-  heroImage: null as string | null,
+  heroImage: "/hero.jpg" as string | null,
   name: "rodara.mx",
   tagline: "Compra y vende autos y motos usados, sin estafas.",
   shortDescription:

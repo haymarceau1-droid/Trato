@@ -30,7 +30,9 @@ import { ContactButtons, MobileContactBar } from "./contact-buttons";
 import { FavoriteButton } from "./favorite-button";
 import { Gallery } from "./gallery";
 import { ListingGrid } from "./listing-card";
-import { ShareButton } from "./share-button";
+import { site } from "@/config/site";
+import { listingPath } from "@/lib/listings/slug";
+import { ShareButton, ShareLinks } from "./share-button";
 import { isBoosted } from "@/lib/listings/boost";
 import { PriceGauge } from "./price-gauge";
 import { ConditionBars } from "./condition-bars";
@@ -219,6 +221,7 @@ export function ListingView({
                   className="border-border border"
                 />
                 <ShareButton title={l.title} />
+                <ShareLinks title={l.title} url={`${site.url}${listingPath(l)}`} />
                 {!isOwner && <ReportDialog listingId={l.id} />}
               </div>
             )}

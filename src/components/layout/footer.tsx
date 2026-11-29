@@ -36,6 +36,7 @@ const cols = [
     links: [
       ["/consejos", "Consejos para comprar seguro"],
       ["/como-vender", "Cómo vender rápido"],
+      ["/estimar", "Estimar el precio de mi vehículo"],
       ["/precios", "Precios y planes"],
       ["/publicar", "Publicar mi vehículo"],
       ["/contacto", "Contacto"],

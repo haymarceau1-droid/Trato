@@ -8,6 +8,7 @@ import {
   Call02Icon,
   Car01Icon,
   LockIcon,
+  Copy01Icon,
   Car02Icon,
   Cancel01Icon,
   Certificate01Icon,
@@ -125,3 +126,4 @@ export const X = make(Cancel01Icon);
 export const ArrowsOut = make(FullScreenIcon);
 export const ArrowsClockwise = make(Refresh01Icon);
 export const Lock = make(LockIcon);
+export const Copy = make(Copy01Icon);
