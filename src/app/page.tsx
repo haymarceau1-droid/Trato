@@ -150,45 +150,55 @@ export default async function Home() {
       />
 
       {/* Portada */}
-      <section>
-        <div className="container-page flex flex-col items-center pt-4 pb-14 text-center md:pt-6 md:pb-24">
-          <p className="border-border bg-card mb-6 inline-flex max-w-full items-center gap-2 rounded-sm border px-3 py-1.5 text-sm font-semibold">
-            <MexicoFlag className="size-5 shrink-0" />
-            <span className="truncate">{marketLine(market)}</span>
-          </p>
-          <h1 className="text-[clamp(2rem,10.5vw,3.3rem)] leading-[0.9] uppercase sm:text-7xl md:text-8xl lg:text-9xl">
-            Tu próximo auto
-            <br />o moto,
-            <br />
-            <span className="text-primary">sin sustos.</span>
-          </h1>
-          <p className="text-muted-foreground mt-6 max-w-xl text-lg md:text-xl">
-            Autos y motos usados de particulares, en todo México. Gratis, sin comisión y con
-            vendedores que confirman su celular.
-          </p>
-          <SearchBox className="mt-10 w-full max-w-2xl text-left" />
-          <ul
-            className="mt-6 flex flex-wrap justify-center gap-x-5 text-sm font-semibold"
-            aria-label="Búsquedas frecuentes"
-          >
-            {[
-              ["/autos/suv", "SUV"],
-              ["/autos/pickup", "Pickups"],
-              ["/autos/sedan", "Sedanes"],
-              ["/motos/scooter", "Scooters"],
-              ["/motos/trabajo", "Motos de trabajo"],
-            ].map(([href, label]) => (
-              <li key={href}>
-                <Link
-                  href={href!}
-                  className="hover:text-primary inline-flex min-h-11 items-center underline underline-offset-4"
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+      <section className="container-page pt-4 md:pt-6">
+        <div
+          className="theme-dark relative isolate overflow-hidden rounded-md bg-[#141414] bg-cover bg-center text-white"
+          style={brand.heroImage ? { backgroundImage: `url(${brand.heroImage})` } : undefined}
+        >
+          {brand.heroImage ? (
+            <div
+              aria-hidden
+              className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/40 to-black/10"
+            />
+          ) : null}
+          <div className="flex min-h-[26rem] flex-col justify-end px-5 pt-24 pb-24 sm:px-8 md:min-h-[32rem] md:px-12 md:pb-28">
+            <p className="mb-5 inline-flex max-w-full items-center gap-2 self-start rounded-sm bg-white/10 px-3 py-1.5 text-sm font-semibold backdrop-blur">
+              <MexicoFlag className="size-5 shrink-0" />
+              <span className="truncate">{marketLine(market)}</span>
+            </p>
+            <h1 className="text-[clamp(1.9rem,9.6vw,3.5rem)] leading-[0.92] uppercase sm:text-6xl md:text-7xl lg:text-8xl">
+              Tu próximo auto
+              <br />o moto,
+              <br className="sm:hidden" /> <span className="text-primary">sin sustos.</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-base text-white/80 md:text-xl">
+              Autos y motos usados de particulares, en todo México. Gratis, sin comisión y con
+              vendedores que confirman su celular.
+            </p>
+          </div>
         </div>
+        <SearchBox className="relative z-10 mx-3 -mt-16 sm:mx-8 md:mx-12 md:-mt-20" />
+        <ul
+          className="mt-4 flex flex-wrap justify-center gap-x-5 pb-12 text-sm font-semibold md:pb-16"
+          aria-label="Búsquedas frecuentes"
+        >
+          {[
+            ["/autos/suv", "SUV"],
+            ["/autos/pickup", "Pickups"],
+            ["/autos/sedan", "Sedanes"],
+            ["/motos/scooter", "Scooters"],
+            ["/motos/trabajo", "Motos de trabajo"],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <Link
+                href={href!}
+                className="hover:text-primary inline-flex min-h-11 items-center underline underline-offset-4"
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Recién publicados */}
