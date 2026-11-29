@@ -160,6 +160,11 @@ export default async function Home() {
             className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/55 to-black/30"
           />
         ) : null}
+        {/* Fundido de 70 px hacia el color de la página */}
+        <div
+          aria-hidden
+          className="to-background absolute inset-x-0 bottom-0 -z-10 h-[70px] bg-gradient-to-b from-transparent"
+        />
         <div className="container-page pt-28 pb-8 md:pb-12">
           <p className="mb-5 inline-flex max-w-full items-center gap-2 rounded-sm bg-white/10 px-3 py-1.5 text-sm font-semibold backdrop-blur">
             <MexicoFlag className="size-5 shrink-0" />
