@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { brand, brandCss } from "@/config/brand";
 import { site } from "@/config/site";
+import { TopNotice } from "@/components/layout/top-notice";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { BottomNav } from "@/components/layout/bottom-nav";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Saltar al contenido
         </a>
+        <TopNotice />
         <Header />
         <main id="contenido">{children}</main>
         <Footer />
