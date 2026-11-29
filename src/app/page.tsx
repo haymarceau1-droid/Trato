@@ -158,7 +158,7 @@ export default async function Home() {
           {brand.heroImage ? (
             <div
               aria-hidden
-              className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/40 to-black/10"
+              className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/60 to-black/35"
             />
           ) : null}
           <div className="flex min-h-[26rem] flex-col justify-end px-5 pt-24 pb-24 sm:px-8 md:min-h-[32rem] md:px-12 md:pb-28">
