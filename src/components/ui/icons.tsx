@@ -8,6 +8,8 @@ import {
   Call02Icon,
   Car01Icon,
   LockIcon,
+  Moon02Icon,
+  Sun03Icon,
   Copy01Icon,
   Car02Icon,
   Cancel01Icon,
@@ -127,3 +129,5 @@ export const ArrowsOut = make(FullScreenIcon);
 export const ArrowsClockwise = make(Refresh01Icon);
 export const Lock = make(LockIcon);
 export const Copy = make(Copy01Icon);
+export const Moon = make(Moon02Icon);
+export const Sun = make(Sun03Icon);

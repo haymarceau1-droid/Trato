@@ -21,7 +21,7 @@ const current = (): Choice => {
   return t === "light" || t === "dark" ? t : "system";
 };
 
-function applyTheme(next: Choice) {
+export function applyTheme(next: Choice) {
   const root = document.documentElement;
   if (next === "system") delete root.dataset.theme;
   else root.dataset.theme = next;

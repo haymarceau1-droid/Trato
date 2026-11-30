@@ -7,6 +7,7 @@ import { HeaderBar } from "./header-bar";
 import { ProfileMenu } from "./profile-menu";
 import { HeaderNav } from "./header-nav";
 import { Logo } from "./logo";
+import { ThemeToggle } from "./theme-toggle";
 
 const iconLink =
   "hover:bg-muted text-muted-foreground hover:text-foreground grid size-11 place-items-center rounded-sm transition-[width,height] group-data-[compact=true]/bar:size-10";
@@ -26,10 +27,12 @@ export async function Header() {
           className="pointer-events-auto absolute top-1/2 right-4 hidden -translate-y-1/2 xl:block"
         />
       )}
+      <ThemeToggle className="theme-dark bg-background/95 text-foreground pointer-events-auto absolute top-1/2 left-4 hidden size-14 -translate-y-1/2 border border-white/10 shadow-2xl ring-1 shadow-black/30 ring-black/40 backdrop-blur-xl hover:opacity-90 md:size-16 xl:grid" />
       <HeaderBar>
         <Logo className="origin-left transition-transform group-data-[compact=true]/bar:scale-[0.92]" />
         <HeaderNav />
         <div className="ml-auto flex items-center gap-1 lg:ml-0">
+          <ThemeToggle className={`${iconLink} xl:hidden`} />
           <Link href="/autos" aria-label="Buscar autos y motos" className={iconLink}>
             <MagnifyingGlass className="size-5" aria-hidden />
           </Link>
