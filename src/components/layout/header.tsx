@@ -27,8 +27,11 @@ export async function Header() {
           className="pointer-events-auto absolute top-1/2 right-4 hidden -translate-y-1/2 xl:block"
         />
       )}
-      <ThemeToggle className="theme-dark bg-background/95 text-foreground pointer-events-auto absolute top-1/2 left-4 hidden size-14 -translate-y-1/2 border border-white/10 shadow-2xl ring-1 shadow-black/30 ring-black/40 backdrop-blur-xl hover:opacity-90 md:size-16 xl:grid" />
-      <HeaderBar>
+      <HeaderBar
+        aside={
+          <ThemeToggle className="theme-dark bg-background/95 text-foreground hidden aspect-square border border-white/10 shadow-2xl ring-1 shadow-black/30 ring-black/40 backdrop-blur-xl hover:opacity-90 xl:grid" />
+        }
+      >
         <Logo className="origin-left transition-transform group-data-[compact=true]/bar:scale-[0.92]" />
         <HeaderNav />
         <div className="ml-auto flex items-center gap-1 lg:ml-0">

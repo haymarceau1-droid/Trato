@@ -26,8 +26,7 @@ export function applyTheme(next: Choice) {
   if (next === "system") delete root.dataset.theme;
   else root.dataset.theme = next;
   try {
-    if (next === "system") localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, next);
+    localStorage.setItem(KEY, next);
   } catch {
     /* sin almacenamiento: vale solo en esta visita */
   }

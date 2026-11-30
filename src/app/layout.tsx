@@ -39,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <style dangerouslySetInnerHTML={{ __html: brandCss }} />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("trato:tema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}`,
+            __html: `var t="dark";try{t=localStorage.getItem("trato:tema")||"dark"}catch(e){}if(t==="dark"||t==="light")document.documentElement.dataset.theme=t`,
           }}
         />
       </head>

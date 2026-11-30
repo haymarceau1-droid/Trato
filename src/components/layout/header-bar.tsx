@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * El contenedor (header.tsx) tiene altura fija, así que cambiar de tamaño no mueve la página:
  * eso evitaba el parpadeo (el cambio de altura provocaba otro scroll que lo revertía).
  */
-export function HeaderBar({ children }: { children: ReactNode }) {
+export function HeaderBar({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   const [compact, setCompact] = useState(false);
   const last = useRef(0);
   const acc = useRef(0);
@@ -60,12 +60,16 @@ export function HeaderBar({ children }: { children: ReactNode }) {
     <div
       data-compact={compact}
       className={cn(
-        "group/bar theme-dark bg-background/95 text-foreground pointer-events-auto mx-auto flex items-center gap-2 rounded-md border border-white/10 py-1 pr-1.5 pl-4 shadow-2xl ring-1 shadow-black/30 ring-black/40 backdrop-blur-xl",
-        "transition-[max-width,height] duration-300 ease-out md:pr-2 md:pl-5",
-        compact ? "h-14 max-w-[60rem] md:h-14" : "h-14 max-w-5xl md:h-16",
+        "group/bar pointer-events-auto mx-auto flex items-stretch gap-2 transition-[max-width,height] duration-300 ease-out",
+        compact
+          ? "h-14 max-w-[60rem] md:h-14 xl:max-w-[64.5rem]"
+          : "h-14 max-w-5xl md:h-16 xl:max-w-[68.5rem]",
       )}
     >
-      {children}
+      <div className="theme-dark bg-background/95 text-foreground flex min-w-0 flex-1 items-center gap-2 rounded-md border border-white/10 py-1 pr-1.5 pl-4 shadow-2xl ring-1 shadow-black/30 ring-black/40 backdrop-blur-xl md:pr-2 md:pl-5">
+        {children}
+      </div>
+      {aside}
     </div>
   );
 }
