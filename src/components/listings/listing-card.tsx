@@ -60,7 +60,7 @@ export function ListingCard({
       />
       <div className="mt-3">
         <p className="flex items-baseline justify-between gap-2">
-          <span className="font-display text-xl leading-none whitespace-nowrap md:text-3xl">
+          <span className="font-display text-lg leading-none whitespace-nowrap md:text-2xl">
             {formatPrice(listing.price_mxn)}
           </span>
           {listing.negotiable && (

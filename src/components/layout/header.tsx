@@ -17,19 +17,21 @@ export async function Header() {
   const initial = user?.profile?.display_name?.charAt(0).toUpperCase();
   return (
     <header className="pointer-events-none sticky top-0 z-40 h-20 px-3 py-3 md:h-22 md:px-4">
-      {user?.profile && (
-        <ProfileMenu
-          name={user.profile.display_name}
-          email={user.email}
-          avatarUrl={user.profile.avatar_url}
-          verified={user.profile.phone_verified}
-          isAdmin={user.profile.role === "admin"}
-          className="pointer-events-auto absolute top-1/2 right-4 hidden -translate-y-1/2 xl:block"
-        />
-      )}
       <HeaderBar
         aside={
-          <ThemeToggle className="theme-dark bg-background/95 text-foreground hidden aspect-square border border-white/10 shadow-2xl ring-1 shadow-black/30 ring-black/40 backdrop-blur-xl hover:opacity-90 xl:grid" />
+          <>
+            <ThemeToggle className="theme-dark bg-background/95 text-foreground hidden aspect-square border border-white/10 shadow-2xl ring-1 shadow-black/30 ring-black/40 backdrop-blur-xl hover:opacity-90 xl:grid" />
+            {user?.profile && (
+              <ProfileMenu
+                name={user.profile.display_name}
+                email={user.email}
+                avatarUrl={user.profile.avatar_url}
+                verified={user.profile.phone_verified}
+                isAdmin={user.profile.role === "admin"}
+                className="hidden xl:block"
+              />
+            )}
+          </>
         }
       >
         <Logo className="origin-left transition-transform group-data-[compact=true]/bar:scale-[0.92]" />

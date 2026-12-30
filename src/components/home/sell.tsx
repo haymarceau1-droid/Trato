@@ -18,14 +18,19 @@ export function Sell() {
         <h2 id="vender">
           <span className="sr-only">Se vende: publica tu auto o moto</span>
           {/* SVG con textLength: el letrero ocupa siempre el ancho exacto, sin cortarse. */}
-          <svg viewBox="0 0 1000 176" className="block h-auto w-full" aria-hidden>
+          <svg viewBox="0 0 1000 150" className="block h-auto w-full" aria-hidden>
             <text
               x="0"
-              y="173"
+              y="146"
               textLength="1000"
               lengthAdjust="spacingAndGlyphs"
               fill="currentColor"
-              style={{ fontFamily: "var(--font-display)", fontSize: 246 }}
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: 204,
+                fontWeight: 900,
+                fontStretch: "100%",
+              }}
             >
               SE VENDE
             </text>
@@ -34,7 +39,7 @@ export function Sell() {
         <ol className="mt-8 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-10">
           {STEPS.map(([title, text], i) => (
             <li key={title}>
-              <h3 className="text-2xl leading-none lg:text-4xl">
+              <h3 className="text-xl leading-tight lg:text-3xl">
                 {i + 1}. {title}
               </h3>
               <p className="mt-2 max-w-xs md:text-lg">{text}</p>

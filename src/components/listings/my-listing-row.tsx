@@ -38,7 +38,10 @@ export function MyListingRow({ listing: l }: { listing: Listing }) {
   const [confirming, setConfirming] = useState(false);
   const [now] = useState(() => Date.now());
   const cover = coverOf(l);
-  const st = STATUS[l.status];
+  const days = Math.ceil((new Date(l.expires_at).getTime() - now) / 86_400_000);
+  // La base lo marca vencido una vez al día; aquí se muestra en cuanto deja de verse.
+  const status = l.status === "active" && days <= 0 ? "expired" : l.status;
+  const st = STATUS[status];
 
   const run = (fn: () => Promise<{ ok: boolean; error?: string }>) =>
     start(async () => {
@@ -51,8 +54,7 @@ export function MyListingRow({ listing: l }: { listing: Listing }) {
       else router.refresh();
     });
 
-  const days = Math.ceil((new Date(l.expires_at).getTime() - now) / 86_400_000);
-  const soon = l.status === "active" && days <= 10;
+  const soon = status === "active" && days <= 10;
 
   return (
     <li className="border-border bg-card rounded-md border p-4">
@@ -69,7 +71,7 @@ export function MyListingRow({ listing: l }: { listing: Listing }) {
               alt=""
               fill
               sizes="(min-width: 640px) 176px, 96px"
-              className={cn("object-cover", l.status !== "active" && "opacity-60 grayscale")}
+              className={cn("object-cover", status !== "active" && "opacity-60 grayscale")}
             />
           )}
         </Link>
@@ -98,7 +100,7 @@ export function MyListingRow({ listing: l }: { listing: Listing }) {
               <Eye className="size-4" aria-hidden /> {l.views_count}{" "}
               {l.views_count === 1 ? "visita" : "visitas"}
             </span>
-            {(l.status === "active" || l.status === "paused") && days > 0 && (
+            {(status === "active" || status === "paused") && days > 0 && (
               <span className={cn(soon && "text-warning font-semibold")}>
                 {days === 1 ? "Vence mañana" : `Vence en ${days} días`}
               </span>
@@ -108,7 +110,7 @@ export function MyListingRow({ listing: l }: { listing: Listing }) {
       </div>
 
       <div className="border-border mt-4 grid grid-cols-2 gap-2 border-t pt-4 sm:flex sm:flex-wrap [&>*:last-child:nth-child(odd)]:col-span-2">
-        {l.status !== "removed" && (
+        {status !== "removed" && (
           <Link
             href={`/mis-anuncios/${l.id}/editar`}
             className={buttonClass({ variant: "outline" })}
@@ -116,7 +118,7 @@ export function MyListingRow({ listing: l }: { listing: Listing }) {
             <Pencil className="size-4" aria-hidden /> Editar
           </Link>
         )}
-        {(l.status === "active" || l.status === "paused") && (
+        {(status === "active" || status === "paused") && (
           <Button
             variant="outline"
             disabled={pending}
@@ -125,7 +127,7 @@ export function MyListingRow({ listing: l }: { listing: Listing }) {
             <Tag className="size-4" aria-hidden /> Ya lo vendí
           </Button>
         )}
-        {l.status === "active" && (
+        {status === "active" && (
           <Button
             variant="outline"
             disabled={pending}
@@ -134,15 +136,15 @@ export function MyListingRow({ listing: l }: { listing: Listing }) {
             <Pause className="size-4" aria-hidden /> Pausar
           </Button>
         )}
-        {l.status === "paused" && !l.needs_review && (
+        {status === "paused" && !l.needs_review && (
           <Button disabled={pending} onClick={() => run(() => setListingStatus(l.id, "active"))}>
             <Play className="size-4" aria-hidden /> Reactivar
           </Button>
         )}
-        {(l.status === "active" || l.status === "expired" || l.status === "paused") && (
+        {(status === "active" || status === "expired" || status === "paused") && (
           <Button
             // Renovar solo destaca cuando de verdad hace falta.
-            variant={soon || l.status === "expired" ? "primary" : "outline"}
+            variant={soon || status === "expired" ? "primary" : "outline"}
             disabled={pending}
             onClick={() => run(() => renewListing(l.id))}
           >

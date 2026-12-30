@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { CaretLeft, CaretRight } from "@/components/ui/icons";
-import { site } from "@/config/site";
 import { buildUrl, type Filters } from "@/lib/listings/filters-url";
 import { cn } from "@/lib/utils";
 
@@ -16,8 +15,7 @@ function windowed(current: number, pages: number): (number | "gap")[] {
   return out;
 }
 
-export function Pagination({ filters, total }: { filters: Filters; total: number }) {
-  const pages = Math.ceil(total / site.pageSize);
+export function Pagination({ filters, pages }: { filters: Filters; pages: number }) {
   if (pages <= 1) return null;
   const link = (page: number) => buildUrl({ ...filters, page });
   const cell =

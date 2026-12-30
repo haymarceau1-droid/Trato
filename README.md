@@ -188,7 +188,7 @@ Aplicado en el sitio (revisión legal pendiente: no sustituye a un abogado):
 
 ## Checklist de lanzamiento
 
-- [ ] Reemplazar nombre, logo (`logoMark`) y correo en `src/config/brand.ts`
+- [ ] Reemplazar nombre, y correo en `src/config/brand.ts`; el logotipo es un dibujo en `src/lib/logo-art.ts`
 - [ ] Completar `brand.legal` y los [corchetes] de **Términos** y **Aviso de privacidad**; revisión legal con un abogado mexicano
 - [ ] Proveedor SMS configurado y probado con un número real; SMTP propio para correos
 - [ ] Migraciones y seed aplicados en producción; al menos un usuario `admin`

@@ -16,7 +16,7 @@ export function LockedListings() {
       <div className="bg-foreground text-background col-span-2 flex flex-col justify-between gap-10 p-6 md:row-span-2 md:min-h-[32rem] md:p-10">
         <Lock className="size-9 md:size-12" aria-hidden />
         <div>
-          <h3 className="text-[clamp(2rem,4vw,3.5rem)] leading-none">
+          <h3 className="text-[clamp(1.75rem,3.1vw,2.75rem)] leading-[1.04]">
             Inicia sesión para ver los vehículos
           </h3>
           <p className="mt-4 max-w-sm opacity-75">Es gratis y toma menos de un minuto.</p>

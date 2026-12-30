@@ -14,7 +14,9 @@ export default async function MyListingsPage() {
   const user = await getUser();
   if (!user) redirect("/acceder?next=/mis-anuncios");
   const items = await getMyListings(user.id);
-  const active = items.filter((i) => i.status === "active").length;
+  const active = items.filter(
+    (i) => i.status === "active" && new Date(i.expires_at).getTime() > new Date().getTime(),
+  ).length;
   const views = items.reduce((n, i) => n + (i.views_count ?? 0), 0);
 
   return (

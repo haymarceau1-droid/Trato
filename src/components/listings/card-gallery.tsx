@@ -3,6 +3,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { CaretLeft, CaretRight } from "@/components/ui/icons";
+import { Mark } from "@/components/ui/wordmark";
 import { cn } from "@/lib/utils";
 
 /**
@@ -10,7 +11,7 @@ import { cn } from "@/lib/utils";
  * `children` es el panel de datos que sube desde abajo al pasar el ratón.
  */
 export function CardGallery({
-  photos,
+  photos: all,
   alt,
   priority,
   children,
@@ -22,6 +23,10 @@ export function CardGallery({
 }) {
   const scroller = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
+  // Una foto que no carga se quita; si no queda ninguna se ve la marca, no un recuadro roto.
+  const [broken, setBroken] = useState<string[]>([]);
+  const photos = all.filter((src) => !broken.includes(src));
+  const drop = (src: string) => setBroken((b) => (b.includes(src) ? b : [...b, src]));
   const many = photos.length > 1;
 
   const go = (e: React.MouseEvent, dir: -1 | 1) => {
@@ -37,7 +42,11 @@ export function CardGallery({
 
   return (
     <div className="bg-muted group/img relative aspect-[4/3] overflow-hidden rounded-sm">
-      {photos.length === 0 ? null : (
+      {photos.length === 0 ? (
+        <div className="text-muted-foreground grid size-full place-items-center opacity-40">
+          <Mark className="h-1/3" />
+        </div>
+      ) : (
         <ul
           ref={scroller}
           onScroll={(e) => {
@@ -56,6 +65,11 @@ export function CardGallery({
                 loading={i === 0 && priority ? undefined : "lazy"}
                 sizes="(min-width: 1024px) 33vw, 50vw"
                 className="object-cover"
+                onError={() => drop(src)}
+                // Si falló antes de que cargara el script, onError ya no llega: se revisa al montar.
+                ref={(el) => {
+                  if (el?.complete && el.naturalWidth === 0) drop(src);
+                }}
               />
             </li>
           ))}

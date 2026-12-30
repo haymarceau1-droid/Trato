@@ -1,4 +1,5 @@
 import { brand } from "@/config/brand";
+import { vehicleName } from "@/lib/listings/title";
 import { VEHICLE_TYPES, BODY_TYPES, MOTO_TYPES, labelOf, stateName } from "@/lib/constants";
 import type { Filters } from "@/lib/listings/filters-url";
 import type { CatalogBrand } from "@/types";
@@ -11,9 +12,10 @@ export function searchHeading(f: Filters, brands: CatalogBrand[]) {
   const b = brands.find((x) => x.slug === f.brand);
   const m = b?.models.find((x) => x.slug === f.model);
   const what = f.brand
-    ? [b?.name ?? titleCase(f.brand), m?.name ?? (f.model ? titleCase(f.model) : "")]
-        .filter(Boolean)
-        .join(" ")
+    ? vehicleName(
+        b?.name ?? titleCase(f.brand),
+        m?.name ?? (f.model ? titleCase(f.model) : ""),
+      ).trim()
     : plural;
   const kind = f.body ? labelOf(f.type === "auto" ? BODY_TYPES : MOTO_TYPES, f.body) : "";
   const place = f.city

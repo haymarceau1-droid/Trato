@@ -1,18 +1,17 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { MX_STATES, VEHICLE_TYPES, type VehicleType, vehiclePath } from "@/lib/constants";
 import { buildUrl, parseFilters, type Filters } from "@/lib/listings/filters-url";
 import type { Listing } from "@/types";
 import { getCatalog } from "@/lib/catalog";
 import { getFavoriteIds, getUser, searchListings } from "@/lib/listings/queries";
 import { searchDescription, searchHeading } from "@/lib/seo/metadata";
-import { EmptyState } from "@/components/ui/empty-state";
+import { EmptyState, LoadFailed } from "@/components/ui/empty-state";
 import { LinkButton } from "@/components/ui/button";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { StateShape } from "@/components/ui/state-shape";
 import { CaretRight } from "@/components/ui/icons";
-import { site } from "@/config/site";
 import { ActiveFilters } from "./active-filters";
 import { FilterBar } from "@/components/search/filter-bar";
 import { SortSelect } from "@/components/search/sort-select";
@@ -50,9 +49,23 @@ export async function SearchPage(type: VehicleType, { params, searchParams }: Pr
   const segments = (await params).filtros ?? [];
   if (segments.length > 2) notFound();
   const filters = parseFilters(type, segments, await searchParams);
-  const [{ items, total }, user] = await Promise.all([searchListings(filters), getUser()]);
+  const [{ items, total, pages, failed }, user] = await Promise.all([
+    searchListings(filters),
+    getUser(),
+  ]);
+  // Enlace viejo a una página que ya no existe: a la primera, en vez de «no hay resultados».
+  if (!items.length && !failed && filters.page > 1) redirect(buildUrl({ ...filters, page: 1 }));
   const favorites = await getFavoriteIds(user?.id);
-  return <SearchView filters={filters} items={items} total={total} favorites={favorites} />;
+  return (
+    <SearchView
+      filters={filters}
+      items={items}
+      total={total}
+      pages={pages}
+      favorites={favorites}
+      failed={failed}
+    />
+  );
 }
 
 /** Solo presentación: la usan la búsqueda real y la página de ejemplo. */
@@ -60,12 +73,16 @@ export function SearchView({
   filters,
   items,
   total,
+  pages,
   favorites,
+  failed,
 }: {
   filters: Filters;
   items: Listing[];
   total: number;
+  pages: number;
   favorites: Set<string>;
+  failed?: boolean;
 }) {
   const type = filters.type;
   const brands = getCatalog(type);
@@ -73,6 +90,8 @@ export function SearchView({
   const other = VEHICLE_TYPES.find((v) => v.value !== type)!;
   const plural = VEHICLE_TYPES.find((v) => v.value === type)!.plural;
   const brandName = brands.find((b) => b.slug === filters.brand)?.name ?? filters.brand;
+
+  const filtered = buildUrl({ ...filters, page: 1, sort: "recientes" }) !== `/${vehiclePath(type)}`;
 
   return (
     <div className="container-page py-6">
@@ -99,9 +118,7 @@ export function SearchView({
               <strong className="text-foreground">{total.toLocaleString("es-MX")}</strong>{" "}
               {total === 1 ? "vehículo" : "vehículos"}
               {filters.q ? ` para “${filters.q}”` : ""}
-              {total > 0
-                ? ` · página ${filters.page} de ${Math.max(1, Math.ceil(total / site.pageSize))}`
-                : ""}
+              {total > 0 ? ` · página ${filters.page} de ${pages}` : ""}
             </p>
           </div>
         </div>
@@ -120,18 +137,30 @@ export function SearchView({
         {items.length ? (
           <>
             <ListingGrid items={items} favorites={favorites} />
-            <Pagination filters={filters} total={total} />
+            <Pagination filters={filters} pages={pages} />
           </>
+        ) : failed ? (
+          <LoadFailed />
         ) : (
           <EmptyState
-            title="No hay autos ni motos con esos filtros… todavía"
-            hint="Prueba con un rango de precio o de año más amplio, o quita la marca. Cada día se publican vehículos nuevos."
+            title={
+              filtered
+                ? `No hay ${plural.toLowerCase()} con esos filtros`
+                : `Aún no hay ${plural.toLowerCase()} publicados`
+            }
+            hint={
+              filtered
+                ? "Prueba con un rango de precio o de año más amplio, o quita la marca."
+                : "Publicar es gratis y toma unos 3 minutos."
+            }
           >
             <div className="flex flex-wrap justify-center gap-2">
-              <LinkButton href={`/${vehiclePath(type)}`} variant="outline">
-                Quitar filtros
-              </LinkButton>
-              <LinkButton href={`/${vehiclePath(other.value)}`} variant="ghost">
+              {filtered ? (
+                <LinkButton href={`/${vehiclePath(type)}`}>Quitar filtros</LinkButton>
+              ) : (
+                <LinkButton href="/publicar">Publicar el primero</LinkButton>
+              )}
+              <LinkButton href={`/${vehiclePath(other.value)}`} variant="outline">
                 Ver {other.plural.toLowerCase()}
               </LinkButton>
             </div>

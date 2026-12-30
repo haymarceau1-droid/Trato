@@ -12,6 +12,23 @@ import type { Filters } from "./filters-url";
 const SELECT = "*, listing_photos(id, storage_path, position)";
 const ordered = { referencedTable: "listing_photos" } as const;
 
+/** Etiqueta de caché de todo lo público que depende de los anuncios (portada, conteos, cifras). */
+export const LISTINGS_TAG = "listings";
+
+/**
+ * Guarda en caché solo respuestas buenas: si la base falla, la función lanza (no se guarda nada)
+ * y el respaldo se aplica fuera. Así un fallo de un segundo no deja la portada vacía un minuto.
+ */
+function cachedPublic<A extends unknown[], T>(
+  key: string,
+  revalidate: number,
+  fallback: T,
+  fn: (...args: A) => Promise<T>,
+) {
+  const cached = unstable_cache(fn, [key], { revalidate, tags: [LISTINGS_TAG] });
+  return (...args: A) => safe(fallback, () => cached(...args));
+}
+
 /** Si Supabase no está configurado (primer arranque) las páginas públicas se muestran vacías. */
 async function safe<T>(fallback: T, fn: () => Promise<T>): Promise<T> {
   if (!supabaseConfigured) return fallback;
@@ -71,81 +88,92 @@ function applyFilters(q: any, f: Filters, { price = true }: { price?: boolean } 
 
 const MAX_BOOSTED = 4;
 
-export async function searchListings(f: Filters): Promise<{ items: Listing[]; total: number }> {
-  return safe({ items: [], total: 0 }, async () => {
-    const supabase = await createClient();
-    const nowIso = new Date().toISOString();
+type SearchResult = { items: Listing[]; total: number; pages: number; failed?: boolean };
 
-    // Destacados vigentes que cumplen los filtros: salen primero en la página 1 y no se repiten en el resto.
-    const { data: boostedRows } = await applyFilters(supabase.from("listings").select(SELECT), f)
-      .gt("boosted_until", nowIso)
-      .order("boosted_until", { ascending: false })
-      .order("position", ordered)
-      .limit(MAX_BOOSTED);
-    const boosted = (boostedRows ?? []) as Listing[];
+/** Una sola búsqueda por visita aunque la pidan los metadatos y la página. */
+export const searchListings = (f: Filters) => searchOnce(JSON.stringify(f));
 
-    let q = applyFilters(supabase.from("listings").select(SELECT, { count: "exact" }), f);
-    if (boosted.length) q = q.not("id", "in", `(${boosted.map((b) => b.id).join(",")})`);
+const searchOnce = cache(async (key: string): Promise<SearchResult> => {
+  const f = JSON.parse(key) as Filters;
+  return safe<SearchResult>(
+    { items: [], total: 0, pages: 0, failed: supabaseConfigured },
+    async () => {
+      const supabase = await createClient();
+      const nowIso = new Date().toISOString();
 
-    switch (f.sort) {
-      case "precio_asc":
-        q = q.order("price_mxn", { ascending: true });
-        break;
-      case "precio_desc":
-        q = q.order("price_mxn", { ascending: false });
-        break;
-      case "km_asc":
-        q = q.order("mileage_km", { ascending: true });
-        break;
-      default:
-        q = q.order("created_at", { ascending: false });
-    }
-    const from = (f.page - 1) * site.pageSize;
-    const { data, count, error } = await q
-      .order("position", ordered)
-      .range(from, from + site.pageSize - 1);
-    if (error) throw error;
-    const regular = (data ?? []) as Listing[];
-    return {
-      items: f.page === 1 ? [...boosted, ...regular] : regular,
-      total: (count ?? 0) + boosted.length,
-    };
-  });
+      // Destacados vigentes que cumplen los filtros: salen primero en la página 1 y no se repiten en el resto.
+      const { data: boostedRows } = await applyFilters(supabase.from("listings").select(SELECT), f)
+        .gt("boosted_until", nowIso)
+        .order("boosted_until", { ascending: false })
+        .order("position", ordered)
+        .limit(MAX_BOOSTED);
+      const boosted = (boostedRows ?? []) as Listing[];
+
+      let q = applyFilters(supabase.from("listings").select(SELECT, { count: "exact" }), f);
+      if (boosted.length) q = q.not("id", "in", `(${boosted.map((b) => b.id).join(",")})`);
+
+      switch (f.sort) {
+        case "precio_asc":
+          q = q.order("price_mxn", { ascending: true });
+          break;
+        case "precio_desc":
+          q = q.order("price_mxn", { ascending: false });
+          break;
+        case "km_asc":
+          q = q.order("mileage_km", { ascending: true });
+          break;
+        default:
+          q = q.order("created_at", { ascending: false });
+      }
+      const from = (f.page - 1) * site.pageSize;
+      const { data, count, error } = await q
+        .order("position", ordered)
+        .range(from, from + site.pageSize - 1);
+      // Página que ya no existe: la base responde con error, pero solo está vacía (se redirige a la 1).
+      if (error && f.page > 1) return { items: [], total: 0, pages: 0 };
+      if (error) throw error;
+      const regular = (data ?? []) as Listing[];
+      return {
+        items: f.page === 1 ? [...boosted, ...regular] : regular,
+        total: (count ?? 0) + boosted.length,
+        // Los destacados van aparte en la página 1: no deben sumar una página vacía al final.
+        pages: Math.max(1, Math.ceil((count ?? 0) / site.pageSize)),
+      };
+    },
+  );
+});
+
+async function fetchLatest(limit = 8, type?: VehicleType): Promise<Listing[] | null> {
+  const supabase = createPublicClient();
+  const nowIso = new Date().toISOString();
+  const base = () => {
+    let q = supabase
+      .from("listings")
+      .select(SELECT)
+      .eq("status", "active")
+      .gt("expires_at", nowIso);
+    if (type) q = q.eq("vehicle_type", type);
+    return q;
+  };
+  // Hasta 2 destacados al principio y el resto por fecha.
+  const { data: hot } = await base()
+    .gt("boosted_until", nowIso)
+    .order("boosted_until", { ascending: false })
+    .order("position", ordered)
+    .limit(2);
+  const boosted = (hot ?? []) as Listing[];
+  let rest = base();
+  if (boosted.length) rest = rest.not("id", "in", `(${boosted.map((b) => b.id).join(",")})`);
+  const { data, error } = await rest
+    .order("created_at", { ascending: false })
+    .order("position", ordered)
+    .limit(limit - boosted.length);
+  if (error) throw error;
+  return [...boosted, ...((data ?? []) as Listing[])];
 }
 
-async function fetchLatest(limit = 8, type?: VehicleType): Promise<Listing[]> {
-  return safe([], async () => {
-    const supabase = createPublicClient();
-    const nowIso = new Date().toISOString();
-    const base = () => {
-      let q = supabase
-        .from("listings")
-        .select(SELECT)
-        .eq("status", "active")
-        .gt("expires_at", nowIso);
-      if (type) q = q.eq("vehicle_type", type);
-      return q;
-    };
-    // Hasta 2 destacados al principio y el resto por fecha.
-    const { data: hot } = await base()
-      .gt("boosted_until", nowIso)
-      .order("boosted_until", { ascending: false })
-      .order("position", ordered)
-      .limit(2);
-    const boosted = (hot ?? []) as Listing[];
-    let rest = base();
-    if (boosted.length) rest = rest.not("id", "in", `(${boosted.map((b) => b.id).join(",")})`);
-    const { data, error } = await rest
-      .order("created_at", { ascending: false })
-      .order("position", ordered)
-      .limit(limit - boosted.length);
-    if (error) throw error;
-    return [...boosted, ...((data ?? []) as Listing[])];
-  });
-}
-
-/** Últimos anuncios: datos públicos, en caché 60 s (la portada no necesita consultar la base en cada visita). */
-export const getLatest = unstable_cache(fetchLatest, ["latest-listings"], { revalidate: 60 });
+/** Últimos anuncios (null = la base no respondió): datos públicos, en caché 60 s (la portada no necesita consultar la base en cada visita). */
+export const getLatest = cachedPublic("latest-listings", 60, null as Listing[] | null, fetchLatest);
 
 /** Devuelve el anuncio aunque ya no esté activo si el RLS lo permite (dueño/admin). */
 export const getListing = cache(async (id: string): Promise<Listing | null> =>
@@ -272,45 +300,24 @@ export async function getMedianPrice(
 
 /** Anuncios activos por estado (slug → cantidad), para colorear el mapa de la portada. */
 async function fetchStateCounts(): Promise<Record<string, number>> {
-  return safe({} as Record<string, number>, async () => {
-    const supabase = createPublicClient();
-    const { data } = await supabase
-      .from("listings")
-      .select("state")
-      .eq("status", "active")
-      .gt("expires_at", new Date().toISOString())
-      .limit(5000);
-    const counts: Record<string, number> = {};
-    for (const r of data ?? []) counts[r.state as string] = (counts[r.state as string] ?? 0) + 1;
-    return counts;
-  });
+  const { data, error } = await createPublicClient()
+    .from("listings")
+    .select("state")
+    .eq("status", "active")
+    .gt("expires_at", new Date().toISOString())
+    .limit(5000);
+  if (error) throw error;
+  const counts: Record<string, number> = {};
+  for (const r of data) counts[r.state as string] = (counts[r.state as string] ?? 0) + 1;
+  return counts;
 }
 
-export const getStateCounts = unstable_cache(fetchStateCounts, ["getStateCounts"], {
-  revalidate: 120,
-});
-
-/** Anuncios activos de autos y de motos (para la portada). */
-async function fetchTypeCounts(): Promise<{ auto: number; moto: number }> {
-  return safe({ auto: 0, moto: 0 }, async () => {
-    const supabase = createPublicClient();
-    const count = async (type: "auto" | "moto") => {
-      const { count: n } = await supabase
-        .from("listings")
-        .select("id", { count: "exact", head: true })
-        .eq("vehicle_type", type)
-        .eq("status", "active")
-        .gt("expires_at", new Date().toISOString());
-      return n ?? 0;
-    };
-    const [auto, moto] = await Promise.all([count("auto"), count("moto")]);
-    return { auto, moto };
-  });
-}
-
-export const getTypeCounts = unstable_cache(fetchTypeCounts, ["getTypeCounts"], {
-  revalidate: 120,
-});
+export const getStateCounts = cachedPublic(
+  "getStateCounts",
+  120,
+  {} as Record<string, number>,
+  fetchStateCounts,
+);
 
 /** Vista previa de filtros: cuántos resultados hay y cómo se reparten los precios (sin filtrar por precio). */
 export async function previewFilters(f: Filters, cap: number, buckets = 28) {
@@ -331,17 +338,19 @@ export async function previewFilters(f: Filters, cap: number, buckets = 28) {
   });
 }
 
-/** Cifras públicas del mercado: anuncios activos y vendidos (el dueño marca la venta). */
-async function fetchMarketStats() {
-  return safe({ active: 0, sold: 0, sold30d: 0 }, async () => {
-    const supabase = createPublicClient();
-    const { data, error } = await supabase.rpc("market_stats");
-    if (error) throw error;
-    const d = data as { active: number; sold: number; sold_30d: number };
-    return { active: d.active, sold: d.sold, sold30d: d.sold_30d };
-  });
+export type MarketStats = { active: number; sold: number; sold30d: number };
+
+/** Cifras públicas del mercado: anuncios activos y vendidos (el dueño marca la venta). null = no se pudo saber. */
+async function fetchMarketStats(): Promise<MarketStats | null> {
+  const { data, error } = await createPublicClient().rpc("market_stats");
+  if (error) throw error;
+  const d = data as { active: number; sold: number; sold_30d: number };
+  return { active: d.active, sold: d.sold, sold30d: d.sold_30d };
 }
 
-export const getMarketStats = unstable_cache(fetchMarketStats, ["getMarketStats"], {
-  revalidate: 120,
-});
+export const getMarketStats = cachedPublic(
+  "getMarketStats",
+  120,
+  null as MarketStats | null,
+  fetchMarketStats,
+);

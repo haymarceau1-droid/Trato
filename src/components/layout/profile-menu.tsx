@@ -112,11 +112,11 @@ export function ProfileMenu({
         aria-haspopup="menu"
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          "group/avatar relative rounded-md p-0.5 shadow-lg transition-all duration-200",
+          "group/avatar relative aspect-square h-full rounded-md p-0.5 shadow-lg transition-all duration-200",
           open ? "ring-primary ring-2" : "ring-border hover:ring-foreground ring-2",
         )}
       >
-        {avatar("size-11", "text-xl")}
+        {avatar("size-full", "text-xl")}
         {verified && (
           <span
             aria-hidden

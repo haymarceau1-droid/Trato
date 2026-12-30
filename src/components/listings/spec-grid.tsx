@@ -29,7 +29,7 @@ export function KeyFacts({ l }: { l: Listing }) {
       {facts.map(([k, v]) => (
         <div key={k} className="min-w-0">
           <dt className="text-muted-foreground text-sm">{k}</dt>
-          <dd className="font-display mt-1 text-2xl leading-none whitespace-nowrap max-[359px]:text-xl xl:text-3xl">
+          <dd className="font-display mt-1 text-xl leading-none whitespace-nowrap max-[359px]:text-lg xl:text-2xl">
             {v || "—"}
           </dd>
         </div>

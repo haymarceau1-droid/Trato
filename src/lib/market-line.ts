@@ -1,5 +1,6 @@
 /** Frase sobre el mercado con cifras reales; sin datos aún, queda sin números. */
-export function marketLine(m: { active: number; sold: number; sold30d: number }) {
+export function marketLine(stats: { active: number; sold: number; sold30d: number } | null) {
+  const m = stats ?? { active: 0, sold: 0, sold30d: 0 };
   const n = (v: number) => v.toLocaleString("es-MX");
   const parts = [
     m.active > 0

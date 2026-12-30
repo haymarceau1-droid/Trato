@@ -132,7 +132,7 @@ export default function PricingPage() {
       <section className="bg-foreground text-background" aria-labelledby="particulares">
         <div className="container-page grid gap-10 py-12 md:grid-cols-[1.1fr_1fr] md:gap-20 md:py-20">
           <div>
-            <h2 id="particulares" className="text-[clamp(7rem,24vw,19rem)] leading-[0.78]">
+            <h2 id="particulares" className="text-[clamp(6rem,20vw,16rem)] leading-[0.78]">
               <span className="sr-only">Particulares: </span>$0
             </h2>
             <p className="mt-8 max-w-md text-xl leading-snug font-semibold md:text-2xl">
@@ -177,7 +177,7 @@ export default function PricingPage() {
         <ul className="divide-border border-border mt-10 grid divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0">
           {BOOSTS.map((b) => (
             <li key={b.days} className="py-7 md:px-8 md:py-9 md:first:pl-0">
-              <p className="font-display text-6xl leading-none md:text-7xl">{money(b.price)}</p>
+              <p className="font-display text-4xl leading-none md:text-6xl">{money(b.price)}</p>
               <p className="mt-3 text-xl font-semibold">{b.days} días destacado</p>
               <p className="text-muted-foreground mt-0.5">{b.hint}</p>
             </li>
@@ -234,7 +234,7 @@ export default function PricingPage() {
               <p className="mt-5">
                 {p.price ? (
                   <>
-                    <span className="font-display text-5xl leading-none">{money(p.price)}</span>
+                    <span className="font-display text-4xl leading-none">{money(p.price)}</span>
                     <span className="text-muted-foreground text-sm"> MXN/mes + IVA</span>
                   </>
                 ) : (

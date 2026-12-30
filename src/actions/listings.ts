@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { site } from "@/config/site";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { listingSchema, photoPathsSchema, type ListingInput } from "@/lib/validation/listing";
@@ -8,7 +8,16 @@ import { buildTitle } from "@/lib/listings/title";
 import { listingPath, slugify } from "@/lib/listings/slug";
 import { detectSuspicious, REVIEW_MESSAGES, type ReviewReason } from "@/lib/trust/suspicious";
 import { PHOTO_BUCKET } from "@/lib/listings/photos";
+import { LISTINGS_TAG } from "@/lib/listings/queries";
 import { dbError, fail, requireUser, type Result } from "./_shared";
+
+/** Lo que cambia el dueño se ve al momento en su panel y en la portada (que va en caché). */
+function refreshListings() {
+  revalidatePath("/mis-anuncios");
+  updateTag(LISTINGS_TAG);
+}
+
+const freshExpiry = () => new Date(Date.now() + site.listingTtlDays * 86_400_000).toISOString();
 
 type SupabaseClient = Awaited<ReturnType<typeof requireUser>>["supabase"];
 
@@ -119,7 +128,7 @@ export async function createListing(
   }
   if (reasons.length) await flag(id, reasons);
 
-  revalidatePath("/mis-anuncios");
+  refreshListings();
   return {
     ok: true,
     path: listingPath({ slug: row.slug, id }),
@@ -166,7 +175,7 @@ export async function updateListing(
   if (dropped.length) await supabase.storage.from(PHOTO_BUCKET).remove(dropped);
   if (reasons.length) await flag(id, reasons);
 
-  revalidatePath("/mis-anuncios");
+  refreshListings();
   return {
     ok: true,
     path: listingPath({ slug: row.slug, id }),
@@ -182,7 +191,7 @@ export async function setListingStatus(
   if (!user) return fail("Inicia sesión.");
   const { data: cur } = await supabase
     .from("listings")
-    .select("status, needs_review")
+    .select("status, needs_review, expires_at")
     .eq("id", id)
     .eq("user_id", user.id)
     .maybeSingle();
@@ -194,9 +203,12 @@ export async function setListingStatus(
     return fail(
       "Este anuncio está en revisión por seguridad. En cuanto lo revisemos volverá a estar visible.",
     );
-  const { error } = await supabase.from("listings").update({ status }).eq("id", id);
+  // Reactivar uno que venció en pausa: sin fecha nueva quedaría «Activo» pero invisible.
+  const expired = new Date(cur.expires_at).getTime() <= Date.now();
+  const patch = status === "active" && expired ? { status, expires_at: freshExpiry() } : { status };
+  const { error } = await supabase.from("listings").update(patch).eq("id", id);
   if (error) return fail(dbError(error.message));
-  revalidatePath("/mis-anuncios");
+  refreshListings();
   return { ok: true };
 }
 
@@ -210,12 +222,11 @@ export async function renewListing(id: string): Promise<Result> {
     .eq("user_id", user.id)
     .maybeSingle();
   if (!cur || cur.status === "removed") return fail("No se puede renovar este anuncio.");
-  const expires_at = new Date(Date.now() + site.listingTtlDays * 86_400_000).toISOString();
-  const patch: { expires_at: string; status?: "active" } = { expires_at };
+  const patch: { expires_at: string; status?: "active" } = { expires_at: freshExpiry() };
   if (cur.status === "expired") patch.status = "active";
   const { error } = await supabase.from("listings").update(patch).eq("id", id);
   if (error) return fail(dbError(error.message));
-  revalidatePath("/mis-anuncios");
+  refreshListings();
   return { ok: true };
 }
 
@@ -235,7 +246,7 @@ export async function deleteListing(id: string): Promise<Result> {
     .map((p) => p.storage_path)
     .filter((p) => !p.startsWith("http"));
   if (paths.length) await supabase.storage.from(PHOTO_BUCKET).remove(paths);
-  revalidatePath("/mis-anuncios");
+  refreshListings();
   return { ok: true };
 }
 

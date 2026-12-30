@@ -17,3 +17,11 @@ export const EmptyState = ({
     {children && <div className="mt-2">{children}</div>}
   </div>
 );
+
+/** La base no respondió: se dice tal cual, en vez de afirmar que no hay anuncios. */
+export const LoadFailed = () => (
+  <EmptyState
+    title="No pudimos cargar los anuncios"
+    hint="Es un problema nuestro, no tuyo. Espera unos segundos y recarga la página."
+  />
+);

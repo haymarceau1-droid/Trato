@@ -151,7 +151,7 @@ export function ListingView({
           <div className="border-border bg-card space-y-8 rounded-md border p-5 sm:p-7">
             <div>
               <p className="text-muted-foreground text-sm font-semibold">Precio</p>
-              <p className="font-display mt-1 text-4xl">{formatMXN(l.price_mxn)}</p>
+              <p className="font-display mt-1 text-3xl">{formatMXN(l.price_mxn)}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {l.negotiable && <Badge tone="green">Precio negociable</Badge>}
                 {isBoosted(l) && (
@@ -292,7 +292,7 @@ export function ListingView({
 
         <div className="min-w-0 space-y-14 lg:col-start-1">
           <section aria-labelledby="descripcion">
-            <h2 id="descripcion" className="mb-5 text-3xl md:text-4xl">
+            <h2 id="descripcion" className="mb-5 text-2xl md:text-3xl">
               Lo que dice el vendedor
             </h2>
             <p className="max-w-prose leading-relaxed whitespace-pre-line">
@@ -303,7 +303,7 @@ export function ListingView({
 
           {(l.body_condition !== null || l.mechanical_condition !== null) && (
             <section aria-labelledby="estado">
-              <h2 id="estado" className="mb-5 text-3xl md:text-4xl">
+              <h2 id="estado" className="mb-5 text-2xl md:text-3xl">
                 Estado del vehículo
               </h2>
               <ConditionBars body={l.body_condition} mechanical={l.mechanical_condition} />
@@ -311,14 +311,14 @@ export function ListingView({
           )}
 
           <section aria-labelledby="caracteristicas">
-            <h2 id="caracteristicas" className="mb-5 text-3xl md:text-4xl">
+            <h2 id="caracteristicas" className="mb-5 text-2xl md:text-3xl">
               Ficha técnica
             </h2>
             <SpecGrid l={l} />
           </section>
 
           <section aria-labelledby="ubicacion">
-            <h2 id="ubicacion" className="mb-5 text-3xl md:text-4xl">
+            <h2 id="ubicacion" className="mb-5 text-2xl md:text-3xl">
               Dónde está
             </h2>
             <LocationMap l={l} />
@@ -330,7 +330,7 @@ export function ListingView({
 
       {similar.length > 0 && (
         <section aria-labelledby="similares" className="mt-20">
-          <h2 id="similares" className="mb-5 text-3xl md:text-4xl">
+          <h2 id="similares" className="mb-5 text-2xl md:text-3xl">
             Otros {l.brand} que te pueden interesar
           </h2>
           {/* Tres columnas en escritorio: la cuarta quedaría sola en su fila. */}

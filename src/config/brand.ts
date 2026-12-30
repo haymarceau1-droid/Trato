@@ -3,12 +3,12 @@
 export const brand = {
   /** Foto de la portada (ruta en /public, p. ej. "/hero.jpg"). Sin foto se usa fondo oscuro liso. */
   heroImage: "/hero.jpg" as string | null,
+  /** El logotipo es un dibujo aparte: src/lib/logo-art.ts */
   name: "rodara.mx",
   tagline: "Compra y vende autos y motos usados, sin estafas.",
   shortDescription:
     "Compra y vende autos y motos usados en México. Vendedores con celular verificado, sin comisiones y con una guía para revisar factura, REPUVE y tenencia.",
   contactEmail: "hola@rodara.mx",
-  logoMark: "R",
   /**
    * Datos del responsable para Términos y Aviso de privacidad (LFPDPPP exige identificarlo y dar domicilio).
    * Reemplaza los textos entre [corchetes] antes de lanzar: mientras tanto se muestran como pendientes.

@@ -47,7 +47,7 @@ export function VehicleDoors() {
         const base = parseFilters(d.type);
         return (
           <div key={d.type}>
-            <p className="font-display text-[clamp(2rem,6vw,5.25rem)] leading-[1.22] md:leading-[1.08]">
+            <p className="font-display text-[clamp(1.7rem,4.7vw,4.1rem)] leading-[1.22] md:leading-[1.08]">
               <Link href={d.href} className="text-primary hover:text-foreground transition-colors">
                 {d.title}
               </Link>{" "}

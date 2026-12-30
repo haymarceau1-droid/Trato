@@ -19,5 +19,7 @@ describe("format", () => {
       "Nissan Versa 2019 Advance",
     );
     expect(buildTitle({ brand: "Italika", model: "FT150", year: 2022 })).toBe("Italika FT150 2022");
+    // El modelo ya trae la marca: no se repite.
+    expect(buildTitle({ brand: "Mazda", model: "Mazda 3", year: 2018 })).toBe("Mazda 3 2018");
   });
 });

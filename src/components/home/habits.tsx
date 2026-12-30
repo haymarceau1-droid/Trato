@@ -9,7 +9,7 @@ export function Habits() {
     <section className="bg-foreground text-background" aria-labelledby="seguro">
       <div className="container-page grid gap-12 py-16 md:py-28 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
         <div>
-          <h2 id="seguro" className="text-[clamp(3rem,8.5vw,7.5rem)] leading-[0.88]">
+          <h2 id="seguro" className="text-[clamp(2.5rem,6.6vw,5.6rem)] leading-[0.96]">
             No des ni un peso sin ver el auto.
           </h2>
           <p className="mt-6 max-w-md text-lg opacity-80 md:mt-8">

@@ -18,7 +18,7 @@ import {
   getStateCounts,
   getUser,
 } from "@/lib/listings/queries";
-import { EmptyState } from "@/components/ui/empty-state";
+import { EmptyState, LoadFailed } from "@/components/ui/empty-state";
 import { LinkButton } from "@/components/ui/button";
 import { LockedListings } from "@/components/home/locked-listings";
 import { ListingGrid } from "@/components/listings/listing-card";
@@ -61,11 +61,13 @@ export default async function Home() {
   const user = await getUser();
   // Sin sesión no se consulta ni se envía ningún anuncio: la sección se muestra bloqueada.
   const [latest, stateCounts, market] = await Promise.all([
-    user ? getLatest(6) : Promise.resolve([]),
+    user ? getLatest(6) : Promise.resolve(null),
     getStateCounts(),
     getMarketStats(),
   ]);
   const favorites = await getFavoriteIds(user?.id);
+  // Pedir que inicien sesión para ver una lista vacía sería engañoso: se dice que aún no hay.
+  const nothingToSee = user ? latest?.length === 0 : market?.active === 0;
 
   return (
     <>
@@ -114,7 +116,7 @@ export default async function Home() {
             <MexicoFlag className="size-5 shrink-0" />
             {marketLine(market)}
           </p>
-          <h1 className="text-[10.6vw] leading-[0.88] uppercase [text-shadow:0_2px_18px_rgb(0_0_0/0.55)] sm:text-[clamp(3.6rem,9.3vw,8.4rem)]">
+          <h1 className="text-[10vw] leading-[0.96] tracking-[-0.045em] [text-shadow:0_2px_18px_rgb(0_0_0/0.55)] sm:text-[clamp(3.2rem,7.1vw,6.4rem)]">
             <span className="h1-in" style={{ "--i": 0 } as React.CSSProperties}>
               Tu próximo auto
             </span>
@@ -150,10 +152,14 @@ export default async function Home() {
             </Link>
           )}
         </div>
-        {!user ? (
-          <LockedListings />
-        ) : latest.length ? (
-          <ListingGrid items={latest} favorites={favorites} />
+        {!nothingToSee ? (
+          !user ? (
+            <LockedListings />
+          ) : latest ? (
+            <ListingGrid items={latest} favorites={favorites} />
+          ) : (
+            <LoadFailed />
+          )
         ) : (
           <EmptyState
             title="Aún no hay autos ni motos publicados"

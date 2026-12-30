@@ -9,7 +9,7 @@ import { BackToTop } from "@/components/layout/back-to-top";
 import { BetaNotice } from "@/components/legal/beta-notice";
 import { CookieNotice } from "@/components/legal/cookie-notice";
 import { SwRegister } from "@/components/layout/sw-register";
-import "@fontsource/changa-one/latin-400.css";
+import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/dm-sans/index.css";
 import "./globals.css";
 
