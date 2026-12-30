@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { LinkButton } from "@/components/ui/button";
 import { Toggle } from "@/components/ui/toggle";
 import { slugify } from "@/lib/listings/slug";
 import { cn } from "@/lib/utils";
@@ -27,10 +28,10 @@ export function Explore({
 }) {
   const [kind, setKind] = useState<Kind>("autos");
   return (
-    <section className="container-page pb-16 md:pb-28" aria-labelledby="explora">
-      <div className="mb-6 flex items-end justify-between gap-4 md:mb-10">
-        <h2 id="explora" className="title-lg">
-          Por marca
+    <section className="container-page py-12 md:py-16" aria-labelledby="explora">
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <h2 id="explora" className="text-3xl md:text-4xl">
+          Elige por marca o por estado
         </h2>
         <Toggle
           label="Tipo de vehículo"
@@ -40,7 +41,7 @@ export function Explore({
             { value: "motos", label: "Motos" },
           ]}
           onChange={setKind}
-          className="shrink-0"
+          className="self-start sm:self-auto"
         />
       </div>
 
@@ -48,31 +49,28 @@ export function Explore({
         <div key={k} hidden={k !== kind}>
           <ul
             aria-label={`Marcas de ${k}`}
-            className="-mx-2 grid grid-cols-3 gap-y-2 sm:grid-cols-4 lg:grid-cols-6"
+            className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6"
           >
             {brands[k].map((name, i) => (
               // En móvil bastan las 9 más buscadas; el resto está a un toque.
               <li key={name} className={cn(i >= 9 && "hidden sm:block")}>
                 <Link
                   href={`/${k}/${slugify(name)}`}
-                  className="hover:bg-muted flex min-h-28 flex-col items-center justify-center gap-3 rounded-sm p-2 text-center transition-colors md:min-h-36"
+                  className="border-border bg-card hover:border-foreground flex min-h-24 flex-col items-center justify-center gap-2 rounded-md border p-2 text-center transition-colors sm:p-4"
                 >
-                  <BrandLogo name={name} className="size-12 md:size-16" />
+                  <BrandLogo name={name} className="size-9" />
                   <span className="text-xs font-semibold sm:text-sm">{name}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          <Link
-            href={`/${k}`}
-            className="mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
-          >
+          <LinkButton href={`/${k}`} variant="outline" className="mt-4 w-full sm:w-auto">
             Ver {k === "autos" ? "todos los autos" : "todas las motos"}
-          </Link>
+          </LinkButton>
         </div>
       ))}
 
-      <div className="mt-16 md:mt-24">
+      <div className="mt-12">
         <MexicoMap counts={counts} kind={kind} />
       </div>
     </section>

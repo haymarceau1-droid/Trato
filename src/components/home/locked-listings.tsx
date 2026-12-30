@@ -1,49 +1,49 @@
 import { Lock } from "@/components/ui/icons";
 import { LinkButton } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
-// Fotos de la demo ya desenfocadas en el propio archivo: dan color al mosaico sin mostrar ningún anuncio.
+// Fotos de la demo ya desenfocadas en el propio archivo: dan color a las tarjetas sin mostrar ningún anuncio.
 const BLURRED = [1, 2, 3, 4].map((n) => `/demo/velada-${n}.jpg`);
 
 /**
- * «Recién publicados» para quien no ha iniciado sesión: el aviso ocupa su propio lugar en el mosaico
- * y el resto son fotos de relleno desenfocadas. Ningún anuncio llega al navegador.
+ * Vista bloqueada de «Recién publicados» para quien no ha iniciado sesión.
+ * Son tarjetas de relleno sin datos reales: ningún anuncio llega al navegador.
  */
 export function LockedListings() {
   return (
-    <div className="grid grid-cols-2 gap-1.5 overflow-hidden rounded-md md:grid-cols-4 md:grid-rows-2">
-      <div className="bg-foreground text-background col-span-2 flex flex-col justify-between gap-10 p-6 md:row-span-2 md:min-h-[32rem] md:p-10">
-        <Lock className="size-9 md:size-12" aria-hidden />
-        <div>
-          <h3 className="text-[clamp(1.75rem,3.1vw,2.75rem)] leading-[1.04]">
-            Inicia sesión para ver los vehículos
-          </h3>
-          <p className="mt-4 max-w-sm opacity-75">Es gratis y toma menos de un minuto.</p>
-          <LinkButton
-            href="/acceder?next=/"
-            size="lg"
-            className="mt-6 w-full px-3 whitespace-nowrap sm:w-auto sm:px-6"
-          >
+    // Las dos capas comparten celda: si el aviso es más alto que las tarjetas, la sección crece y no lo corta.
+    <div className="isolate grid overflow-hidden *:col-start-1 *:row-start-1">
+      <ul
+        aria-hidden
+        className="pointer-events-none grid grid-cols-2 gap-4 select-none lg:grid-cols-4"
+      >
+        {BLURRED.map((src) => (
+          <li key={src}>
+            <div className="bg-muted aspect-[4/3] overflow-hidden rounded-md">
+              <div
+                className="size-full scale-110 bg-cover bg-center blur-[5px] brightness-90"
+                style={{ backgroundImage: `url(${src})` }}
+              />
+            </div>
+            <div className="mt-3 space-y-2 blur-[5px]">
+              <div className="bg-foreground/50 h-5 w-1/2 rounded-sm" />
+              <div className="bg-foreground/25 h-4 w-4/5 rounded-sm" />
+              <div className="bg-foreground/15 h-3.5 w-2/3 rounded-sm" />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div className="z-10 grid place-items-center p-4">
+        <div className="border-border bg-card w-full max-w-sm rounded-md border p-6 text-center shadow-lg">
+          <Lock className="text-primary mx-auto size-7" aria-hidden />
+          <h3 className="mt-2 text-2xl leading-tight">Inicia sesión para ver los vehículos</h3>
+          <p className="text-muted-foreground mt-2 text-sm">
+            Tu cuenta es gratis y toma menos de un minuto.
+          </p>
+          <LinkButton href="/acceder?next=/" className="mt-4 w-full">
             Iniciar sesión o registrarme
           </LinkButton>
         </div>
       </div>
-      {BLURRED.map((src, i) => (
-        <div
-          key={src}
-          aria-hidden
-          className={cn(
-            "bg-muted relative aspect-[4/3] overflow-hidden md:aspect-auto",
-            i > 1 && "max-md:hidden",
-          )}
-        >
-          <div
-            className="absolute -inset-4 bg-cover bg-center blur-[6px] brightness-75"
-            style={{ backgroundImage: `url(${src})` }}
-          />
-          <Lock className="absolute top-4 left-4 size-5 text-white/80" />
-        </div>
-      ))}
     </div>
   );
 }

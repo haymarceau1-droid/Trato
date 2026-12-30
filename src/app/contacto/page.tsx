@@ -30,7 +30,7 @@ export default function ContactPage() {
   return (
     <div className="container-page py-8 md:py-12">
       <header className="max-w-3xl">
-        <h1 className="title-xl">Contacto</h1>
+        <h1 className="text-4xl leading-[1.05] md:text-5xl">Contacto</h1>
         <p className="text-muted-foreground mt-4 text-lg">
           Escríbenos y te respondemos en uno o dos días hábiles.
         </p>
@@ -41,15 +41,15 @@ export default function ContactPage() {
           <EnvelopeSimple className="size-5" aria-hidden /> {brand.contactEmail}
         </a>
       </header>
-      <ul className="border-border divide-border mt-14 divide-y border-y md:mt-20">
+      <ul className="mt-12 grid gap-4 md:grid-cols-3">
         {TOPICS.map((t) => (
           <li
             key={t.title}
-            className="grid gap-x-12 gap-y-3 py-8 md:grid-cols-[1fr_1.2fr_auto] md:items-center"
+            className="border-border bg-card flex flex-col rounded-md border p-5 md:p-6"
           >
-            <h2 className="text-2xl leading-tight md:text-3xl">{t.title}</h2>
-            <p className="text-muted-foreground max-w-prose">{t.text}</p>
-            <LinkButton href={t.action.href} variant="outline" className="md:min-w-52">
+            <h2 className="text-xl leading-tight">{t.title}</h2>
+            <p className="text-muted-foreground mt-2 mb-5 flex-1 text-sm">{t.text}</p>
+            <LinkButton href={t.action.href} variant="outline" className="w-full">
               {t.action.label}
             </LinkButton>
           </li>

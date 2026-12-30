@@ -22,7 +22,7 @@ export function PlanPicker({
   free: number;
   tiers: { name: string; limit: number; price: number | null; href: string }[];
 }) {
-  const [n, setN] = useState(12);
+  const [n, setN] = useState(3);
   const max = 150;
 
   const all: Tier[] = [
@@ -48,8 +48,8 @@ export function PlanPicker({
   const pick = all.find((t) => n <= t.up) ?? all[all.length - 1]!;
 
   return (
-    <div>
-      <div className="grid gap-8 md:grid-cols-2 md:items-center md:gap-16">
+    <div className="border-border bg-card rounded-md border p-5 md:p-8">
+      <div className="grid gap-6 md:grid-cols-[1fr_1fr] md:items-center">
         <div>
           <label htmlFor="n-anuncios" className="font-display text-2xl leading-tight">
             ¿Cuántos anuncios vas a tener activos a la vez?
@@ -69,7 +69,11 @@ export function PlanPicker({
             <span>{max}+</span>
           </div>
         </div>
-        <div role="status" aria-live="polite" className="bg-card rounded-md p-6 md:p-8">
+        <div
+          role="status"
+          aria-live="polite"
+          className="bg-background border-border rounded-md border p-5 md:p-6"
+        >
           <p className="text-muted-foreground text-sm font-semibold">Te conviene</p>
           <p className="font-display mt-1 text-3xl">{pick.name}</p>
           <p className="mt-1 font-semibold">{pick.price}</p>

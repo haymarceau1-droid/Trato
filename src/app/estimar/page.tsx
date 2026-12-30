@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function EstimatePage() {
   return (
     <div className="container-page py-8 md:py-12">
-      <h1 className="title-xl">Estima el precio de tu vehículo</h1>
+      <h1 className="text-4xl leading-[1.05] md:text-5xl">Estima el precio de tu vehículo</h1>
       <p className="text-muted-foreground mt-4 mb-8 max-w-2xl text-lg">
         Cuéntanos de tu auto o moto y te armamos un texto para pegar en ChatGPT o en la IA que uses.
         Te dará un rango de precio. No guardamos lo que escribes.

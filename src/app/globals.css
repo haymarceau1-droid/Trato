@@ -17,7 +17,7 @@
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
   --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Archivo Variable", "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Changa One", "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -81,7 +81,7 @@
 @layer components {
   .container-page {
     width: 100%;
-    max-width: 80rem;
+    max-width: 72rem;
     margin-inline: auto;
     padding-inline: 1rem;
   }
@@ -89,15 +89,6 @@
     .container-page {
       padding-inline: 1.5rem;
     }
-  }
-  /* Dos tamaños de titular para todo el sitio: página y sección. */
-  .title-xl {
-    font-size: clamp(2.05rem, 5.2vw, 4.25rem);
-    line-height: 1;
-  }
-  .title-lg {
-    font-size: clamp(1.7rem, 3.5vw, 2.75rem);
-    line-height: 1.06;
   }
 }
 
@@ -118,16 +109,15 @@
   }
 }
 
-/* Archivo ancha y pesada: la letra de los emblemas de los autos. Mismo peso y ancho en todo el sitio. */
+/* Changa One solo existe en peso 400: se evita el "negrita falso" y se neutraliza el tracking. */
 h1,
 h2,
 h3,
 h4,
 .font-display {
   font-family: var(--font-display);
-  font-weight: 800 !important;
-  font-stretch: 116%;
-  letter-spacing: -0.035em;
+  font-weight: 400 !important;
+  letter-spacing: 0;
   text-wrap: balance;
 }
 

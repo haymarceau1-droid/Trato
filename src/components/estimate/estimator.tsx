@@ -34,9 +34,9 @@ const grouped = (v: string) => (v ? Number(v).toLocaleString("es-MX") : "");
 
 function Block({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
-    <section className="border-border space-y-6 border-t pt-7">
+    <section className="border-border bg-card space-y-5 rounded-md border p-5 md:p-6">
       <div>
-        <h2 className="text-3xl leading-tight">{title}</h2>
+        <h2 className="text-2xl leading-tight">{title}</h2>
         {hint && <p className="text-muted-foreground mt-1 text-sm">{hint}</p>}
       </div>
       {children}
@@ -91,7 +91,7 @@ export function Estimator({
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start lg:gap-10">
-      <form className="space-y-12" onSubmit={(e) => e.preventDefault()}>
+      <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
         <Block title="Tu vehículo" hint="Con estos cuatro datos ya puedes pedir la estimación.">
           <Segmented
             label="¿Qué quieres estimar?"

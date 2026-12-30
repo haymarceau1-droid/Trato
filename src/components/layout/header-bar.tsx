@@ -62,8 +62,8 @@ export function HeaderBar({ children, aside }: { children: ReactNode; aside?: Re
       className={cn(
         "group/bar pointer-events-auto mx-auto flex items-stretch gap-2 transition-[max-width,height] duration-300 ease-out",
         compact
-          ? "h-14 max-w-[60rem] md:h-14 xl:max-w-[70rem]"
-          : "h-14 max-w-5xl md:h-16 xl:max-w-[77rem]",
+          ? "h-14 max-w-[60rem] md:h-14 xl:max-w-[64.5rem]"
+          : "h-14 max-w-5xl md:h-16 xl:max-w-[68.5rem]",
       )}
     >
       <div className="theme-dark bg-background/95 text-foreground flex min-w-0 flex-1 items-center gap-2 rounded-md border border-white/10 py-1 pr-1.5 pl-4 shadow-2xl ring-1 shadow-black/30 ring-black/40 backdrop-blur-xl md:pr-2 md:pl-5">

@@ -319,6 +319,30 @@ export const getStateCounts = cachedPublic(
   fetchStateCounts,
 );
 
+async function fetchTypeCounts() {
+  const supabase = createPublicClient();
+  const count = async (type: VehicleType) => {
+    const { count, error } = await supabase
+      .from("listings")
+      .select("id", { count: "exact", head: true })
+      .eq("vehicle_type", type)
+      .eq("status", "active")
+      .gt("expires_at", new Date().toISOString());
+    if (error) throw error;
+    return count ?? 0;
+  };
+  const [auto, moto] = await Promise.all([count("auto"), count("moto")]);
+  return { auto, moto };
+}
+
+/** Cuántos autos y motos hay a la venta. */
+export const getTypeCounts = cachedPublic(
+  "getTypeCounts",
+  120,
+  { auto: 0, moto: 0 },
+  fetchTypeCounts,
+);
+
 /** Vista previa de filtros: cuántos resultados hay y cómo se reparten los precios (sin filtrar por precio). */
 export async function previewFilters(f: Filters, cap: number, buckets = 28) {
   return safe({ count: 0, histogram: Array<number>(buckets).fill(0) }, async () => {

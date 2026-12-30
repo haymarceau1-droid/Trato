@@ -25,7 +25,7 @@ export default async function PublishPage() {
         <PublishWizard userId={user.id} catalog={{ auto, moto }} />
       ) : (
         <div className="border-border bg-card mx-auto max-w-md space-y-4 rounded-md border p-6">
-          <h1 className="title-lg">Antes de publicar</h1>
+          <h1 className="text-3xl leading-tight md:text-4xl">Antes de publicar</h1>
           <p className="text-muted-foreground text-sm">
             Necesitamos tu WhatsApp para que los compradores te contacten.
           </p>

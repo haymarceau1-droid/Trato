@@ -108,12 +108,12 @@ export function SearchView({
         </Link>
       </nav>
 
-      <header className="mt-2 mb-4 flex flex-wrap items-end justify-between gap-4 md:mb-0">
+      <header className="mb-3 flex flex-wrap items-end justify-between gap-4 md:mb-0">
         <div className="flex items-center gap-4">
           {filters.brand && <BrandLogo name={brandName!} className="size-12 shrink-0" />}
           {filters.state && <StateShape slug={filters.state} className="size-14 shrink-0" />}
           <div>
-            <h1 className="title-lg">{heading}</h1>
+            <h1 className="text-3xl leading-tight md:text-4xl">{heading}</h1>
             <p className="text-muted-foreground mt-1" aria-live="polite">
               <strong className="text-foreground">{total.toLocaleString("es-MX")}</strong>{" "}
               {total === 1 ? "vehículo" : "vehículos"}

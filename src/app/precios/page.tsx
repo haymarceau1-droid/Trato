@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { brand } from "@/config/brand";
 import { site } from "@/config/site";
-import { Check } from "@/components/ui/icons";
+import { Check, HandCoins, Handshake, ShieldCheck } from "@/components/ui/icons";
 import { PlanPicker } from "@/components/pricing/plan-picker";
 import { LinkButton } from "@/components/ui/button";
 import { Faq } from "@/components/ui/faq";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Precios",
@@ -19,7 +20,7 @@ const mail = (subject: string) =>
 /** Impulsos por anuncio (para particulares y negocios). */
 const BOOSTS = [
   { days: 7, price: 200, hint: "Para venderlo esta semana" },
-  { days: 15, price: 350, hint: "Dos semanas completas" },
+  { days: 15, price: 350, hint: "Dos semanas completas", featured: true },
   { days: 30, price: 600, hint: "Máxima visibilidad" },
 ] as const;
 
@@ -40,6 +41,7 @@ const PLANS = [
     name: "Agencia",
     price: 3990,
     who: "Agencias y grupos con varias sucursales",
+    featured: true,
     features: [
       "Hasta 100 anuncios activos",
       "Varias personas en la misma cuenta",
@@ -116,125 +118,165 @@ function Bullets({ items }: { items: readonly string[] }) {
 export default function PricingPage() {
   return (
     <>
-      <section className="container-page py-8 md:py-12">
-        <h1 className="title-xl max-w-4xl">
+      <section className="container-page pt-4 pb-14 text-center md:pt-6 md:pb-20">
+        <h1 className="mx-auto max-w-4xl text-[2.6rem] leading-[0.98] md:text-7xl">
           Gratis para ti. <span className="text-primary">Pagas solo si quieres más.</span>
         </h1>
-        <p className="text-muted-foreground mt-5 max-w-2xl text-lg">
-          Publicar es gratis para particulares y {brand.name} no cobra comisión por tus ventas.
+        <p className="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg">
+          {brand.name} no cobra comisión por tus ventas. Publicar es gratis para particulares; si
+          quieres vender más rápido, o eres un negocio, hay opciones sencillas.
         </p>
-        <p role="note" className="mt-3 max-w-2xl text-lg font-semibold">
+        <p
+          role="note"
+          className="border-border bg-card mx-auto mt-6 inline-block rounded-sm border px-3 py-1.5 text-sm font-semibold"
+        >
           Los pagos se activan muy pronto. Hoy todo es gratis mientras abrimos.
         </p>
+        <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-semibold">
+          {[
+            [HandCoins, "Sin comisión por venta"],
+            [ShieldCheck, "Nunca tocamos tu dinero"],
+            [Handshake, "Cancelas cuando quieras"],
+          ].map(([Icon, text]) => {
+            const I = Icon as typeof ShieldCheck;
+            return (
+              <li key={text as string} className="flex items-center gap-2">
+                <I className="text-primary size-5" aria-hidden /> {text as string}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* Calculadora */}
+      <section className="container-page pb-14" aria-labelledby="calculadora">
+        <h2 id="calculadora" className="sr-only">
+          Qué opción te conviene
+        </h2>
+        <PlanPicker
+          free={site.maxActivePerUser}
+          tiers={[
+            {
+              name: "Profesional",
+              limit: 30,
+              price: 1490,
+              href: mail(`Plan Profesional (${brand.name})`),
+            },
+            {
+              name: "Agencia",
+              limit: 100,
+              price: 3990,
+              href: mail(`Plan Agencia (${brand.name})`),
+            },
+            {
+              name: "A la medida",
+              limit: 100000,
+              price: null,
+              href: mail(`Plan a la medida (${brand.name})`),
+            },
+          ]}
+        />
       </section>
 
       {/* Particulares */}
-      <section className="bg-foreground text-background" aria-labelledby="particulares">
-        <div className="container-page grid gap-10 py-12 md:grid-cols-[1.1fr_1fr] md:gap-20 md:py-20">
+      <section className="container-page pb-14" aria-labelledby="particulares">
+        <div className="border-border bg-card grid gap-8 rounded-md border p-6 md:grid-cols-[1fr_1.1fr] md:p-10">
           <div>
-            <h2 id="particulares" className="text-[clamp(6rem,20vw,16rem)] leading-[0.78]">
-              <span className="sr-only">Particulares: </span>$0
+            <p className="text-muted-foreground text-sm font-semibold">Particulares</p>
+            <h2 id="particulares" className="mt-2 text-6xl leading-none md:text-7xl">
+              $0
             </h2>
-            <p className="mt-8 max-w-md text-xl leading-snug font-semibold md:text-2xl">
+            <p className="mt-3 text-lg font-semibold">
               Hasta {site.maxActivePerUser} anuncios activos, siempre gratis.
             </p>
-            <p className="mt-2 max-w-md opacity-80">
-              ¿Ya tienes {site.maxActivePerUser}? Marca uno como vendido o páusalo y publica el
+            <p className="text-muted-foreground mt-2">
+              Sin comisión cuando vendes, sin cuota mensual y sin letra pequeña. Si ya tienes{" "}
+              {site.maxActivePerUser} activos, marca uno como vendido o pausa otro y publicas el
               siguiente.
             </p>
             <LinkButton href="/publicar" size="lg" className="mt-6">
               Publicar gratis
             </LinkButton>
           </div>
-          <ul className="divide-background/20 divide-y self-end text-lg">
-            {[
+          <Bullets
+            items={[
+              `Hasta ${site.maxActivePerUser} anuncios activos al mismo tiempo`,
               `Hasta ${site.maxPhotos} fotos por anuncio`,
-              `${site.listingTtlDays} días de duración, renovables`,
-              "Contacto por WhatsApp y llamada",
+              `${site.listingTtlDays} días de duración, renovables cuando quieras`,
+              "Contacto directo por WhatsApp y llamada",
               "Distintivo de celular verificado",
               "Editar, pausar o borrar sin costo",
-            ].map((i) => (
-              <li key={i} className="py-3.5">
-                {i}
-              </li>
-            ))}
-          </ul>
+              "Consejos y avisos anti-estafa en cada anuncio",
+            ]}
+          />
         </div>
       </section>
 
       {/* Impulsos */}
-      <section className="container-page py-16 md:py-24" aria-labelledby="impulso">
-        <div>
-          <h2 id="impulso" className="title-lg">
+      <section className="container-page pb-14" aria-labelledby="impulso">
+        <div className="rule pt-3">
+          <h2 id="impulso" className="text-3xl md:text-4xl">
             Impulsa tu anuncio desde {money(200)}
           </h2>
-          <p className="text-muted-foreground mt-4 max-w-2xl">
+          <p className="text-muted-foreground mt-2 max-w-2xl">
             ¿Tienes prisa? Un anuncio impulsado aparece primero en los resultados y lleva la
             etiqueta “Destacado”. Lo puede pedir cualquiera, particular o negocio, anuncio por
             anuncio. Si no lo impulsas, tu anuncio sigue visible igual.
           </p>
         </div>
-        <ul className="divide-border border-border mt-10 grid divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0">
+        <ul className="mt-8 grid gap-4 md:grid-cols-3">
           {BOOSTS.map((b) => (
-            <li key={b.days} className="py-7 md:px-8 md:py-9 md:first:pl-0">
-              <p className="font-display text-4xl leading-none md:text-6xl">{money(b.price)}</p>
-              <p className="mt-3 text-xl font-semibold">{b.days} días destacado</p>
-              <p className="text-muted-foreground mt-0.5">{b.hint}</p>
+            <li
+              key={b.days}
+              className={cn(
+                "flex flex-col rounded-md border p-6",
+                "featured" in b && b.featured ? "border-primary bg-card" : "border-border bg-card",
+              )}
+            >
+              <p className="text-muted-foreground text-sm font-semibold">{b.hint}</p>
+              <p className="font-display mt-3 text-5xl leading-none">{money(b.price)}</p>
+              <p className="text-muted-foreground mt-1 text-sm">MXN por anuncio</p>
+              <p className="mt-4 text-lg font-bold">{b.days} días destacado</p>
+              <p className="text-muted-foreground mt-1 text-sm">
+                Primero en los resultados y con etiqueta “Destacado”.
+              </p>
             </li>
           ))}
         </ul>
         <p className="text-muted-foreground mt-4 text-sm">
-          Precios en pesos mexicanos. Pago único por impulso. No se renueva solo ni se cobra nada
-          sin que tú lo pidas.
+          Pago único por impulso. No se renueva solo ni se cobra nada sin que tú lo pidas.
         </p>
       </section>
 
       {/* Negocios */}
-      <section className="container-page pb-16 md:pb-24" aria-labelledby="negocios">
-        <div>
-          <h2 id="negocios" className="title-lg">
+      <section className="container-page pb-14" aria-labelledby="negocios">
+        <div className="rule pt-3">
+          <h2 id="negocios" className="text-3xl md:text-4xl">
             Para negocios: lotes, agencias y distribuidores
           </h2>
-          <p className="text-muted-foreground mt-4 max-w-2xl">
+          <p className="text-muted-foreground mt-2 max-w-2xl">
             Si vendes vehículos como negocio, el plan mensual quita el límite de{" "}
             {site.maxActivePerUser} anuncios y te da un perfil verificado, impulsos incluidos y
             herramientas para manejar tu inventario. Sigue sin haber comisión por venta.
           </p>
         </div>
-        <div className="my-10 md:my-14">
-          <PlanPicker
-            free={site.maxActivePerUser}
-            tiers={[
-              {
-                name: "Profesional",
-                limit: 30,
-                price: 1490,
-                href: mail(`Plan Profesional (${brand.name})`),
-              },
-              {
-                name: "Agencia",
-                limit: 100,
-                price: 3990,
-                href: mail(`Plan Agencia (${brand.name})`),
-              },
-              {
-                name: "A la medida",
-                limit: 100000,
-                price: null,
-                href: mail(`Plan a la medida (${brand.name})`),
-              },
-            ]}
-          />
-        </div>
-        <ul className="grid gap-x-12 gap-y-12 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-4 lg:grid-cols-3">
           {PLANS.map((p) => (
-            <li key={p.name} className="border-foreground flex flex-col border-t-2 pt-5">
-              <h3 className="text-3xl leading-tight">{p.name}</h3>
+            <li
+              key={p.name}
+              className={cn(
+                "flex flex-col rounded-md border p-6",
+                "featured" in p && p.featured
+                  ? "theme-dark bg-background text-foreground border-primary"
+                  : "border-border bg-card",
+              )}
+            >
+              <h3 className="text-2xl">{p.name}</h3>
               <p className="text-muted-foreground text-sm">{p.who}</p>
               <p className="mt-5">
                 {p.price ? (
                   <>
-                    <span className="font-display text-4xl leading-none">{money(p.price)}</span>
+                    <span className="font-display text-5xl leading-none">{money(p.price)}</span>
                     <span className="text-muted-foreground text-sm"> MXN/mes + IVA</span>
                   </>
                 ) : (
@@ -246,7 +288,7 @@ export default function PricingPage() {
               </div>
               <LinkButton
                 href={mail(`Plan ${p.name} (${brand.name})`)}
-                variant="outline"
+                variant={"featured" in p && p.featured ? "primary" : "outline"}
                 className="w-full"
               >
                 {p.price ? "Quiero este plan" : "Contactar ventas"}
@@ -261,21 +303,21 @@ export default function PricingPage() {
       </section>
 
       {/* Comparativo */}
-      <section className="container-page pb-16 md:pb-24" aria-labelledby="comparar">
-        <h2 id="comparar" className="title-lg">
+      <section className="container-page pb-14" aria-labelledby="comparar">
+        <h2 id="comparar" className="mb-4 text-3xl md:text-4xl">
           Compara todo lado a lado
         </h2>
         <p className="text-muted-foreground mb-2 text-sm md:hidden">
           Desliza hacia los lados para ver todos los planes →
         </p>
-        <div className="mt-8 overflow-x-auto">
+        <div className="border-border bg-card overflow-x-auto rounded-md border">
           <table className="w-full min-w-[40rem] text-left text-sm">
             <caption className="sr-only">
               Comparativo de opciones para particulares y negocios
             </caption>
             <thead>
               <tr className="border-border border-b">
-                <th scope="col" className="bg-background sticky left-0 py-4 pr-4" />
+                <th scope="col" className="bg-card sticky left-0 p-4" />
                 {["Particular", "Profesional", "Agencia", "A la medida"].map((h) => (
                   <th key={h} scope="col" className="p-4 text-center text-base font-bold">
                     {h}
@@ -286,10 +328,7 @@ export default function PricingPage() {
             <tbody>
               {COMPARE.map(([label, ...cells]) => (
                 <tr key={label} className="border-border border-b last:border-0">
-                  <th
-                    scope="row"
-                    className="bg-background sticky left-0 w-36 py-4 pr-4 font-medium md:w-auto"
-                  >
+                  <th scope="row" className="bg-card sticky left-0 w-36 p-4 font-medium md:w-auto">
                     {label}
                   </th>
                   {cells.map((c, i) => (
@@ -313,7 +352,7 @@ export default function PricingPage() {
         className="container-page grid gap-6 pb-16 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16"
         aria-labelledby="dudas"
       >
-        <h2 id="dudas" className="title-lg">
+        <h2 id="dudas" className="text-3xl md:text-4xl">
           Dudas sobre los precios
         </h2>
         <Faq

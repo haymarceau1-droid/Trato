@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { CaretRight } from "@/components/ui/icons";
+import { CaretRight, EnvelopeSimple, HandCoins, Handshake, SealCheck } from "@/components/ui/icons";
 import { brand } from "@/config/brand";
 import { MX_STATES } from "@/lib/constants";
-import { Wordmark } from "@/components/ui/wordmark";
+import { FooterCta } from "./footer-cta";
+import { Logo } from "./logo";
 
 const cols = [
   {
@@ -38,6 +39,16 @@ const cols = [
   },
 ];
 
+const promises = [
+  {
+    icon: SealCheck,
+    title: "Celular verificado",
+    text: "Cada vendedor confirma su número por SMS.",
+  },
+  { icon: HandCoins, title: "Cero comisiones", text: "Vender y comprar aquí no te cuesta nada." },
+  { icon: Handshake, title: "Pago en persona", text: "Revisas el vehículo y pagas al recibirlo." },
+];
+
 function StateLinks() {
   return (
     <ul className="flex flex-wrap gap-x-4 text-sm">
@@ -57,17 +68,33 @@ function StateLinks() {
 
 export function Footer() {
   return (
-    <footer className="theme-dark bg-background text-foreground border-border border-t pb-20 md:pb-0">
+    <footer className="theme-dark bg-background text-foreground mt-8 pb-20 md:pb-0">
+      <FooterCta />
+
+      {/* Promesas */}
+      <ul className="container-page grid gap-x-8 gap-y-4 py-10 sm:grid-cols-3 md:py-12">
+        {promises.map(({ icon: Icon, title, text }) => (
+          <li key={title} className="flex items-start gap-3">
+            <Icon className="text-primary mt-0.5 size-6 shrink-0" aria-hidden />
+            <div>
+              <p className="leading-tight font-semibold">{title}</p>
+              <p className="text-muted-foreground mt-0.5 text-sm">{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
       {/* Enlaces */}
       <div className="container-page">
-        <div className="border-border grid grid-cols-2 gap-x-6 gap-y-6 py-12 md:grid-cols-[1.3fr_repeat(3,1fr)] md:gap-10 md:py-16">
+        <div className="border-border grid grid-cols-2 gap-x-6 gap-y-6 border-t py-8 md:grid-cols-[1.3fr_repeat(3,1fr)] md:gap-10 md:py-12">
           <div className="col-span-2 space-y-4 md:col-span-1">
-            <p className="font-display max-w-xs text-xl leading-tight">{brand.tagline}</p>
+            <Logo />
+            <p className="text-muted-foreground max-w-xs text-sm">{brand.tagline}</p>
             <a
               href={`mailto:${brand.contactEmail}`}
-              className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+              className="border-border hover:border-foreground inline-flex min-h-11 items-center gap-2 rounded-sm border px-4 text-sm font-medium"
             >
-              {brand.contactEmail}
+              <EnvelopeSimple className="size-4" aria-hidden /> {brand.contactEmail}
             </a>
           </div>
           {cols.map((c) => (
@@ -112,10 +139,6 @@ export function Footer() {
         </div>
       </nav>
 
-      {/* Marca grande + legal */}
-      <div aria-hidden className="container-page pb-8 select-none md:pb-12">
-        <Wordmark className="h-auto w-full" />
-      </div>
       <div className="container-page">
         <div className="border-border text-muted-foreground flex flex-col items-center justify-between gap-2 border-t py-4 text-xs md:flex-row">
           <p>

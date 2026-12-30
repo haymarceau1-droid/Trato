@@ -38,10 +38,10 @@ export function CardGallery({
   };
 
   const arrow =
-    "bg-card/95 text-foreground absolute top-1/2 z-20 hidden size-8 -translate-y-1/2 place-items-center rounded-sm opacity-0 shadow-md transition-opacity group-hover/img:opacity-100 hover:bg-card md:grid";
+    "bg-card/95 text-foreground absolute top-1/2 z-20 hidden size-8 -translate-y-1/2 place-items-center rounded-full opacity-0 shadow-md transition-opacity group-hover/img:opacity-100 hover:bg-card md:grid";
 
   return (
-    <div className="bg-muted group/img relative aspect-[4/3] overflow-hidden rounded-sm">
+    <div className="bg-muted group/img relative aspect-[4/3] overflow-hidden rounded-md">
       {photos.length === 0 ? (
         <div className="text-muted-foreground grid size-full place-items-center opacity-40">
           <Mark className="h-1/3" />
@@ -63,7 +63,7 @@ export function CardGallery({
                 fill
                 priority={priority && i === 0}
                 loading={i === 0 && priority ? undefined : "lazy"}
-                sizes="(min-width: 1024px) 33vw, 50vw"
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                 className="object-cover"
                 onError={() => drop(src)}
                 // Si falló antes de que cargara el script, onError ya no llega: se revisa al montar.

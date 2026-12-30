@@ -52,7 +52,7 @@ export default async function SellerPage({ params }: Props) {
           )}
         </div>
         <div className="space-y-1">
-          <h1 className="title-lg">{profile.display_name}</h1>
+          <h1 className="text-3xl leading-tight md:text-4xl">{profile.display_name}</h1>
           <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-sm">
             {profile.phone_verified && <VerifiedBadge />}
             {profile.city && (

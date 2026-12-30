@@ -9,7 +9,7 @@ function Bar({ label, value }: { label: string; value: number }) {
       <div className="flex items-baseline justify-between gap-3">
         <p className="font-semibold">{label}</p>
         <p className="text-sm">
-          <span className="font-display text-3xl">{value}</span>
+          <span className="font-display text-xl">{value}</span>
           <span className="text-muted-foreground">/100 · {conditionLabel(value)}</span>
         </p>
       </div>
@@ -40,7 +40,7 @@ export function ConditionBars({
 }) {
   if (body === null && mechanical === null) return null;
   return (
-    <div className="space-y-6">
+    <div className="border-border bg-card space-y-6 rounded-md border p-5 md:p-6">
       {body !== null && <Bar label="Carrocería" value={body} />}
       {mechanical !== null && <Bar label="Mecánica" value={mechanical} />}
       <p className="text-muted-foreground text-xs">

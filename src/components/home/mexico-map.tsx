@@ -31,7 +31,7 @@ export function MexicoMap({ counts, kind }: { counts: Record<string, number>; ki
   const activeCount = active ? (counts[active] ?? 0) : 0;
 
   return (
-    <div className="grid gap-8 md:grid-cols-[1.7fr_1fr] md:items-center md:gap-12">
+    <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] lg:items-center">
       <div>
         <svg
           viewBox={MAP_VIEWBOX}
@@ -70,8 +70,7 @@ export function MexicoMap({ counts, kind }: { counts: Record<string, number>; ki
         </svg>
       </div>
 
-      <div className="space-y-5 max-md:order-first">
-        <h2 className="title-lg">O por estado</h2>
+      <div className="space-y-4">
         <Field label="Elige tu estado">
           <Select value={picked ?? ""} onChange={(e) => setPicked(e.target.value || null)}>
             <option value="">Todo México</option>
@@ -84,7 +83,10 @@ export function MexicoMap({ counts, kind }: { counts: Record<string, number>; ki
         </Field>
 
         {/* Alto mínimo fijo: al recorrer el mapa la ficha cambia sin mover la página. */}
-        <div className="flex flex-col gap-5 md:min-h-56" aria-live="polite">
+        <div
+          className="border-border bg-card flex min-h-52 flex-col justify-between gap-4 rounded-md border p-5"
+          aria-live="polite"
+        >
           {active ? (
             <div className="flex items-start gap-4">
               <StateShape slug={active} className="size-14 shrink-0" />
@@ -99,15 +101,15 @@ export function MexicoMap({ counts, kind }: { counts: Record<string, number>; ki
               </div>
             </div>
           ) : (
-            <p className="text-muted-foreground">
-              Entre más cerca esté, más fácil es ir a verlo antes de pagar.
-            </p>
+            <div>
+              <p className="font-display text-2xl leading-tight">Busca cerca de ti</p>
+              <p className="text-muted-foreground mt-1 text-sm">
+                Toca un estado en el mapa o elígelo en la lista. Entre más cerca esté el vehículo,
+                más fácil es ir a verlo antes de pagar.
+              </p>
+            </div>
           )}
-          <LinkButton
-            href={active ? `/${kind}/${active}` : `/${kind}`}
-            size="lg"
-            className="w-full"
-          >
+          <LinkButton href={active ? `/${kind}/${active}` : `/${kind}`} className="w-full">
             Ver {kind} en {active ? stateName(active) : "todo México"}
           </LinkButton>
         </div>

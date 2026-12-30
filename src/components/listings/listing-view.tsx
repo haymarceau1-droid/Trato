@@ -18,6 +18,7 @@ import type { Listing, PublicProfile } from "@/types";
 import { FacebookIcon } from "@/components/ui/facebook-icon";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { Badge } from "@/components/ui/badge";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { Button, LinkButton } from "@/components/ui/button";
 import { SafetyCard } from "@/components/trust/safety-card";
 import { ReportDialog } from "@/components/trust/report-dialog";
@@ -125,11 +126,13 @@ export function ListingView({
         </p>
       )}
 
-      <Gallery photos={photos} title={l.title} />
-
-      <div className="mt-6 grid gap-x-16 gap-y-8 md:mt-10 lg:grid-cols-[minmax(0,1fr)_23rem]">
-        <header className="min-w-0 space-y-4 lg:col-start-1">
-          <h1 className="title-xl">{l.title}</h1>
+      {/* En móvil las fotos van primero; en escritorio el título encabeza las dos columnas. */}
+      <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-y-8">
+        <header className="order-2 space-y-3 lg:order-none lg:col-span-2">
+          <h1 className="flex items-center gap-3 text-3xl leading-[1.1] md:text-4xl">
+            <BrandLogo name={l.brand} className="size-9 shrink-0 md:size-11" />
+            {l.title}
+          </h1>
           <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
             <span className="text-foreground inline-flex items-center gap-1.5 font-semibold">
               <MapPin className="size-4" aria-hidden /> {l.city}, {stateName(l.state)}
@@ -143,15 +146,18 @@ export function ListingView({
           </div>
         </header>
 
-        <div className="min-w-0 lg:col-start-1">
+        <div className="order-1 min-w-0 lg:order-none lg:col-start-1 lg:row-start-2">
+          <Gallery photos={photos} title={l.title} />
+        </div>
+        <div className="order-3 min-w-0 lg:order-none lg:col-start-1 lg:row-start-3">
           <KeyFacts l={l} />
         </div>
 
-        <aside className="space-y-6 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start">
+        <aside className="order-4 space-y-6 lg:sticky lg:top-28 lg:order-none lg:col-start-2 lg:row-span-3 lg:row-start-2 lg:self-start">
           <div className="border-border bg-card space-y-8 rounded-md border p-5 sm:p-7">
             <div>
               <p className="text-muted-foreground text-sm font-semibold">Precio</p>
-              <p className="font-display mt-1 text-3xl">{formatMXN(l.price_mxn)}</p>
+              <p className="font-display mt-1 text-4xl">{formatMXN(l.price_mxn)}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {l.negotiable && <Badge tone="green">Precio negociable</Badge>}
                 {isBoosted(l) && (
@@ -290,9 +296,9 @@ export function ListingView({
           )}
         </aside>
 
-        <div className="min-w-0 space-y-14 lg:col-start-1">
+        <div className="order-5 min-w-0 space-y-12 lg:order-none lg:col-start-1 lg:row-start-4">
           <section aria-labelledby="descripcion">
-            <h2 id="descripcion" className="mb-5 text-2xl md:text-3xl">
+            <h2 id="descripcion" className="rule mb-4 pt-6 text-2xl">
               Lo que dice el vendedor
             </h2>
             <p className="max-w-prose leading-relaxed whitespace-pre-line">
@@ -303,7 +309,7 @@ export function ListingView({
 
           {(l.body_condition !== null || l.mechanical_condition !== null) && (
             <section aria-labelledby="estado">
-              <h2 id="estado" className="mb-5 text-2xl md:text-3xl">
+              <h2 id="estado" className="rule mb-4 pt-6 text-2xl">
                 Estado del vehículo
               </h2>
               <ConditionBars body={l.body_condition} mechanical={l.mechanical_condition} />
@@ -311,14 +317,14 @@ export function ListingView({
           )}
 
           <section aria-labelledby="caracteristicas">
-            <h2 id="caracteristicas" className="mb-5 text-2xl md:text-3xl">
+            <h2 id="caracteristicas" className="rule mb-4 pt-6 text-2xl">
               Ficha técnica
             </h2>
             <SpecGrid l={l} />
           </section>
 
           <section aria-labelledby="ubicacion">
-            <h2 id="ubicacion" className="mb-5 text-2xl md:text-3xl">
+            <h2 id="ubicacion" className="rule mb-4 pt-6 text-2xl">
               Dónde está
             </h2>
             <LocationMap l={l} />
@@ -330,13 +336,11 @@ export function ListingView({
 
       {similar.length > 0 && (
         <section aria-labelledby="similares" className="mt-20">
-          <h2 id="similares" className="mb-5 text-2xl md:text-3xl">
-            Otros {l.brand} que te pueden interesar
+          <h2 id="similares" className="rule mb-4 pt-6 text-2xl">
+            Otros {similar.every((s) => s.brand === l.brand) ? l.brand : "vehículos"} que te pueden
+            interesar
           </h2>
-          {/* Tres columnas en escritorio: la cuarta quedaría sola en su fila. */}
-          <div className="lg:[&>ul>li:nth-child(n+4)]:hidden">
-            <ListingGrid items={similar} favorites={favorites} />
-          </div>
+          <ListingGrid items={similar} favorites={favorites} />
         </section>
       )}
     </div>

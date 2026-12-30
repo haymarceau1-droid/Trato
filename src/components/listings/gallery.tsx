@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import {
@@ -15,11 +15,6 @@ export function Gallery({ photos, title }: { photos: string[]; title: string }) 
   const [emblaRef, embla] = useEmblaCarousel({ loop: photos.length > 1 });
   const [index, setIndex] = useState(0);
   const [full, setFull] = useState(false);
-  const start = useRef(0);
-  const openAt = (i: number) => {
-    start.current = i;
-    setFull(true);
-  };
 
   useEffect(() => {
     if (!embla) return;
@@ -29,10 +24,7 @@ export function Gallery({ photos, title }: { photos: string[]; title: string }) 
   }, [embla]);
 
   useEffect(() => {
-    if (!embla) return;
-    embla.reInit();
-    // Desde el mosaico se abre directo en la foto elegida.
-    if (full) embla.scrollTo(start.current, true);
+    embla?.reInit();
   }, [full, embla]);
 
   useEffect(() => {
@@ -57,16 +49,15 @@ export function Gallery({ photos, title }: { photos: string[]; title: string }) 
 
   return (
     <div className="space-y-2">
-      {!full && <Mosaic photos={photos} title={title} onOpen={openAt} />}
       <div
         className={cn(
           full
             ? "fixed inset-0 z-50 flex flex-col justify-center bg-black"
-            : "relative -mx-4 md:hidden",
+            : "relative -mx-4 md:mx-0",
         )}
         {...(full ? { role: "dialog", "aria-modal": true, "aria-label": "Galería de fotos" } : {})}
       >
-        <div ref={emblaRef} className={cn("overflow-hidden", !full && "rounded-none")}>
+        <div ref={emblaRef} className={cn("overflow-hidden", !full && "md:rounded-md")}>
           <div className="flex">
             {photos.map((src, i) => (
               <div
@@ -83,7 +74,7 @@ export function Gallery({ photos, title }: { photos: string[]; title: string }) 
                   priority={i === 0}
                   sizes={full ? "100vw" : "(min-width: 1024px) 60vw, 100vw"}
                   className={full ? "object-contain" : "cursor-zoom-in object-cover"}
-                  onClick={() => openAt(i)}
+                  onClick={() => setFull(true)}
                 />
               </div>
             ))}
@@ -128,7 +119,7 @@ export function Gallery({ photos, title }: { photos: string[]; title: string }) 
         ) : (
           <button
             type="button"
-            onClick={() => openAt(index)}
+            onClick={() => setFull(true)}
             aria-label="Ver en pantalla completa"
             className="absolute right-3 bottom-3 grid size-11 place-items-center rounded-sm bg-black/60 text-white"
           >
@@ -137,7 +128,7 @@ export function Gallery({ photos, title }: { photos: string[]; title: string }) 
         )}
       </div>
       {!full && photos.length > 1 && (
-        <ul className="no-scrollbar flex gap-2 overflow-x-auto md:hidden" aria-label="Miniaturas">
+        <ul className="no-scrollbar flex gap-2 overflow-x-auto" aria-label="Miniaturas">
           {photos.map((src, i) => (
             <li key={src} className="shrink-0">
               <button
@@ -158,62 +149,6 @@ export function Gallery({ photos, title }: { photos: string[]; title: string }) 
           ))}
         </ul>
       )}
-    </div>
-  );
-}
-
-/** Escritorio: una foto grande y hasta cuatro al lado; cualquiera abre la galería completa. */
-function Mosaic({
-  photos,
-  title,
-  onOpen,
-}: {
-  photos: string[];
-  title: string;
-  onOpen: (i: number) => void;
-}) {
-  const shown = photos.slice(0, photos.length >= 5 ? 5 : photos.length >= 3 ? 3 : photos.length);
-  const n = shown.length;
-  return (
-    <div className="relative hidden md:block">
-      <div
-        className={cn(
-          "grid h-[clamp(24rem,44vw,36rem)] gap-1.5 overflow-hidden rounded-md",
-          n === 5 && "grid-cols-4 grid-rows-2",
-          n === 3 && "grid-cols-3 grid-rows-2",
-          n === 2 && "grid-cols-2",
-        )}
-      >
-        {shown.map((src, i) => (
-          <button
-            key={src}
-            type="button"
-            onClick={() => onOpen(i)}
-            aria-label={`Ampliar foto ${i + 1} de ${photos.length}`}
-            className={cn(
-              "bg-muted group relative cursor-zoom-in overflow-hidden focus-visible:z-10",
-              i === 0 && n >= 3 && "col-span-2 row-span-2",
-            )}
-          >
-            <Image
-              src={src}
-              alt={`${title} — foto ${i + 1} de ${photos.length}`}
-              fill
-              priority={i === 0}
-              sizes={i === 0 ? "(min-width: 1280px) 620px, 50vw" : "25vw"}
-              className="object-cover transition-opacity group-hover:opacity-85"
-            />
-          </button>
-        ))}
-      </div>
-      <button
-        type="button"
-        onClick={() => onOpen(0)}
-        className="theme-light bg-card text-foreground absolute right-4 bottom-4 inline-flex min-h-11 items-center gap-2 rounded-sm px-4 text-sm font-semibold"
-      >
-        <Maximize2 className="size-4" aria-hidden />
-        {photos.length === 1 ? "Ver la foto" : `Ver las ${photos.length} fotos`}
-      </button>
     </div>
   );
 }

@@ -60,16 +60,16 @@ export function ListingCard({
       />
       <div className="mt-3">
         <p className="flex items-baseline justify-between gap-2">
-          <span className="font-display text-lg leading-none whitespace-nowrap md:text-2xl">
+          <span className="font-display text-xl leading-tight whitespace-nowrap">
             {formatPrice(listing.price_mxn)}
           </span>
           {listing.negotiable && (
-            <span className="text-muted-foreground truncate text-xs font-medium max-[359px]:hidden md:text-sm">
+            <span className="text-muted-foreground truncate text-xs font-medium max-[359px]:hidden">
               Negociable
             </span>
           )}
         </p>
-        <h3 className="mt-1.5 line-clamp-1 font-sans! font-semibold! max-[359px]:line-clamp-2 md:text-lg">
+        <h3 className="mt-1 line-clamp-1 font-sans! font-semibold! max-[359px]:line-clamp-2">
           <Link
             href={listingPath(listing)}
             className="underline-offset-4 group-hover:underline after:absolute after:inset-0"
@@ -87,7 +87,7 @@ export function ListingCard({
 
 export function ListingGrid({ items, favorites }: { items: Listing[]; favorites: Set<string> }) {
   return (
-    <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:gap-y-12 lg:grid-cols-3">
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 lg:grid-cols-4">
       {items.map((l, i) => (
         <li key={l.id}>
           <ListingCard listing={l} favorite={favorites.has(l.id)} priority={i < 3} />
@@ -97,15 +97,12 @@ export function ListingGrid({ items, favorites }: { items: Listing[]; favorites:
   );
 }
 
-export function ListingGridSkeleton({ count = 6 }: { count?: number }) {
+export function ListingGridSkeleton({ count = 8 }: { count?: number }) {
   return (
-    <ul
-      aria-hidden
-      className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:gap-y-12 lg:grid-cols-3"
-    >
+    <ul aria-hidden className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 lg:grid-cols-4">
       {Array.from({ length: count }, (_, i) => (
         <li key={i}>
-          <div className="bg-muted aspect-[4/3] animate-pulse rounded-sm" />
+          <div className="bg-muted aspect-[4/3] animate-pulse rounded-md" />
           <div className="mt-3 space-y-2">
             <div className="bg-muted h-5 w-1/2 animate-pulse rounded-sm" />
             <div className="bg-muted h-4 w-4/5 animate-pulse rounded-sm" />
