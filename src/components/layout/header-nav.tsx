@@ -69,7 +69,7 @@ export function HeaderNav() {
           onFocus={() => place(i)}
           onBlur={() => place(activeIndex)}
           className={cn(
-            "px-4 py-2 text-sm font-semibold transition-[padding,color] group-data-[compact=true]/bar:px-3.5",
+            "group-data-[compact=true]/bar: px-2.5 px-4 py-2 text-sm font-semibold whitespace-nowrap transition-[padding,color] xl:px-3.5",
             i === activeIndex ? "text-foreground" : "text-muted-foreground hover:text-foreground",
           )}
         >

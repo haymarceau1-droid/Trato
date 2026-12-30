@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { brand } from "@/config/brand";
 import { site } from "@/config/site";
-import { CaretRight, Check, HandCoins, Handshake, ShieldCheck } from "@/components/ui/icons";
+import { Check, HandCoins, Handshake, ShieldCheck } from "@/components/ui/icons";
 import { PlanPicker } from "@/components/pricing/plan-picker";
 import { LinkButton } from "@/components/ui/button";
+import { Faq } from "@/components/ui/faq";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ const mail = (subject: string) =>
 /** Impulsos por anuncio (para particulares y negocios). */
 const BOOSTS = [
   { days: 7, price: 200, hint: "Para venderlo esta semana" },
-  { days: 15, price: 350, hint: "El más elegido", featured: true },
+  { days: 15, price: 350, hint: "Dos semanas completas", featured: true },
   { days: 30, price: 600, hint: "Máxima visibilidad" },
 ] as const;
 
@@ -118,7 +119,7 @@ export default function PricingPage() {
   return (
     <>
       <section className="container-page pt-4 pb-14 text-center md:pt-6 md:pb-20">
-        <h1 className="mx-auto max-w-4xl text-5xl leading-[0.95] uppercase md:text-7xl">
+        <h1 className="mx-auto max-w-4xl text-[2.6rem] leading-[0.98] md:text-7xl">
           Gratis para ti. <span className="text-primary">Pagas solo si quieres más.</span>
         </h1>
         <p className="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg">
@@ -179,7 +180,7 @@ export default function PricingPage() {
 
       {/* Particulares */}
       <section className="container-page pb-14" aria-labelledby="particulares">
-        <div className="border-foreground bg-card grid gap-8 rounded-md border-2 p-6 md:grid-cols-[1fr_1.1fr] md:p-10">
+        <div className="border-border bg-card grid gap-8 rounded-md border p-6 md:grid-cols-[1fr_1.1fr] md:p-10">
           <div>
             <p className="text-muted-foreground text-sm font-semibold">Particulares</p>
             <h2 id="particulares" className="mt-2 text-6xl leading-none md:text-7xl">
@@ -228,7 +229,7 @@ export default function PricingPage() {
             <li
               key={b.days}
               className={cn(
-                "flex flex-col rounded-md border-2 p-6",
+                "flex flex-col rounded-md border p-6",
                 "featured" in b && b.featured ? "border-primary bg-card" : "border-border bg-card",
               )}
             >
@@ -264,9 +265,9 @@ export default function PricingPage() {
             <li
               key={p.name}
               className={cn(
-                "flex flex-col rounded-md border-2 p-6",
+                "flex flex-col rounded-md border p-6",
                 "featured" in p && p.featured
-                  ? "theme-dark bg-background text-foreground border-[#0a0a0a]"
+                  ? "theme-dark bg-background text-foreground border-primary"
                   : "border-border bg-card",
               )}
             >
@@ -347,12 +348,15 @@ export default function PricingPage() {
       </section>
 
       {/* Preguntas */}
-      <section className="container-page max-w-3xl pb-16" aria-labelledby="dudas">
-        <h2 id="dudas" className="mb-4 text-3xl">
+      <section
+        className="container-page grid gap-6 pb-16 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16"
+        aria-labelledby="dudas"
+      >
+        <h2 id="dudas" className="text-3xl md:text-4xl">
           Dudas sobre los precios
         </h2>
-        <div className="divide-border border-foreground divide-y border-y-2">
-          {[
+        <Faq
+          items={[
             [
               "¿Cobran comisión cuando vendo?",
               `No. Nunca. ${brand.name} no toca tu dinero: el pago lo haces tú con el comprador, en persona.`,
@@ -369,19 +373,8 @@ export default function PricingPage() {
               "¿Cuándo se activan los pagos?",
               `Muy pronto. Escríbenos a ${brand.contactEmail} y te avisamos, o para reservar tu plan de negocio.`,
             ],
-          ].map(([q, a]) => (
-            <details key={q} className="group py-4">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-semibold">
-                {q}
-                <CaretRight
-                  className="size-5 shrink-0 transition-transform group-open:rotate-90"
-                  aria-hidden
-                />
-              </summary>
-              <p className="text-muted-foreground pt-2">{a}</p>
-            </details>
-          ))}
-        </div>
+          ]}
+        />
       </section>
     </>
   );

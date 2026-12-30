@@ -33,11 +33,11 @@ export default async function SellerPage({ params }: Props) {
   const [items, favorites] = await Promise.all([getSellerListings(id), getFavoriteIds(user?.id)]);
 
   return (
-    <div className="container-page py-6">
+    <div className="container-page py-6 md:py-10">
       <header className="mb-8 flex items-center gap-4">
         <div
           aria-hidden
-          className="bg-primary-soft text-primary font-display grid size-20 shrink-0 place-items-center overflow-hidden rounded-md text-3xl"
+          className="bg-primary text-primary-foreground font-display grid size-20 shrink-0 place-items-center overflow-hidden rounded-md text-3xl"
         >
           {profile.avatar_url ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -52,7 +52,7 @@ export default async function SellerPage({ params }: Props) {
           )}
         </div>
         <div className="space-y-1">
-          <h1 className="text-2xl font-extrabold">{profile.display_name}</h1>
+          <h1 className="text-3xl leading-tight md:text-4xl">{profile.display_name}</h1>
           <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-sm">
             {profile.phone_verified && <VerifiedBadge />}
             {profile.city && (
@@ -67,7 +67,7 @@ export default async function SellerPage({ params }: Props) {
           </div>
         </div>
       </header>
-      <h2 className="mb-4 text-lg font-bold">
+      <h2 className="rule mb-5 pt-6 text-2xl">
         {items.length} {items.length === 1 ? "vehículo en venta" : "vehículos en venta"}
       </h2>
       {items.length ? (

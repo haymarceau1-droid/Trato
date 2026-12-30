@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { X } from "@/components/ui/icons";
-import { BODY_TYPES, FUELS, MOTO_TYPES, TRANSMISSIONS, labelOf, stateName } from "@/lib/constants";
+import {
+  BODY_TYPES,
+  FUELS,
+  MOTO_TYPES,
+  TRANSMISSIONS,
+  labelOf,
+  stateName,
+  vehiclePath,
+} from "@/lib/constants";
 import { formatMXN, formatKm } from "@/lib/format";
 import { buildUrl, type Filters } from "@/lib/listings/filters-url";
 import type { CatalogBrand } from "@/types";
@@ -66,19 +74,29 @@ export function ActiveFilters({
   if (!chips.length) return null;
 
   return (
-    <ul aria-label="Filtros aplicados" className="flex flex-wrap gap-2">
-      {chips.map((c) => (
-        <li key={c.label}>
-          <Link
-            href={buildUrl({ ...f, ...c.without, page: 1 })}
-            aria-label={`Quitar filtro ${c.label}`}
-            className="bg-foreground text-background inline-flex min-h-11 items-center gap-1.5 rounded-sm px-3 text-sm font-semibold"
-          >
-            {c.label}
-            <X className="size-4" aria-hidden />
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
+      <ul aria-label="Filtros aplicados" className="flex gap-2 md:flex-wrap">
+        {chips.map((c) => (
+          <li key={c.label} className="shrink-0">
+            <Link
+              href={buildUrl({ ...f, ...c.without, page: 1 })}
+              aria-label={`Quitar filtro ${c.label}`}
+              className="bg-muted hover:border-foreground inline-flex min-h-11 items-center gap-2 rounded-sm border border-transparent px-3 text-sm font-semibold whitespace-nowrap transition-colors"
+            >
+              {c.label}
+              <X className="text-muted-foreground size-4" aria-hidden />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {chips.length > 1 && (
+        <Link
+          href={`/${vehiclePath(f.type)}`}
+          className="text-muted-foreground hover:text-foreground inline-flex min-h-11 shrink-0 items-center px-2 text-sm font-semibold underline underline-offset-4"
+        >
+          Quitar todo
+        </Link>
+      )}
+    </div>
   );
 }

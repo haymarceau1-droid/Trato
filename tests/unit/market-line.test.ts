@@ -4,7 +4,7 @@ import { marketLine } from "@/lib/market-line";
 describe("marketLine", () => {
   it("sin datos no muestra cifras inventadas", () => {
     expect(marketLine({ active: 0, sold: 0, sold30d: 0 })).toBe(
-      "El mercado de usados de México, seguro y sin comisiones",
+      "Mercado de usados seguro y sin comisiones",
     );
   });
 

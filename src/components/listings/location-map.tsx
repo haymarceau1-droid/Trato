@@ -69,7 +69,10 @@ export function LocationMap({ l }: { l: Pick<Listing, "state" | "city" | "vehicl
           Ubicación aproximada. La dirección exacta la acuerdas con el vendedor: reúnanse en un
           lugar público y con buena luz.
         </p>
-        <Link href={`/${kind}/${l.state}`} className="text-sm font-semibold underline">
+        <Link
+          href={`/${kind}/${l.state}`}
+          className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
+        >
           Ver más {kind} en {name}
         </Link>
       </div>

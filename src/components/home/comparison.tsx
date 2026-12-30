@@ -94,7 +94,7 @@ function Value({ cell, short }: { cell: Cell; short?: boolean }) {
 /** Comparativa honesta con Facebook Marketplace: solo hechos que podemos respaldar de nuestro lado. */
 export function Comparison() {
   return (
-    <section className="container-page pb-14" aria-labelledby="comparativa">
+    <section className="container-page py-12 md:py-16" aria-labelledby="comparativa">
       <h2 id="comparativa" className="text-3xl md:text-4xl">
         {brand.name} frente a Facebook Marketplace
       </h2>
@@ -102,26 +102,21 @@ export function Comparison() {
         Facebook Marketplace sirve para casi todo. {brand.name} se dedica solo a autos y motos.
       </p>
       <ul
-        className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4"
-        aria-label="Ventajas de usar rodara.mx"
+        className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4"
+        aria-label={`Ventajas de usar ${brand.name}`}
       >
         {BENEFITS.map(([Icon, title, text]) => (
-          <li
-            key={title}
-            className="border-primary bg-card flex flex-col gap-2 rounded-md border-2 p-3 md:flex-row md:gap-4 md:p-5"
-          >
-            <span className="bg-primary text-primary-foreground grid size-9 shrink-0 place-items-center rounded-sm md:size-11">
-              <Icon className="size-6" aria-hidden />
-            </span>
+          <li key={title} className="flex gap-4 lg:flex-col lg:gap-3">
+            <Icon className="text-primary mt-0.5 size-6 shrink-0 lg:mt-0 lg:size-7" aria-hidden />
             <div>
-              <h3 className="text-base leading-tight md:text-xl">{title}</h3>
-              <p className="text-muted-foreground mt-1 hidden text-sm md:block">{text}</p>
+              <h3 className="text-lg leading-tight md:text-xl">{title}</h3>
+              <p className="text-muted-foreground mt-1 text-sm">{text}</p>
             </div>
           </li>
         ))}
       </ul>
 
-      <div className="border-border bg-card mt-6 overflow-hidden rounded-md border md:hidden">
+      <div className="border-border bg-card mt-8 overflow-hidden rounded-md border md:hidden">
         <div className="border-border grid grid-cols-2 border-b">
           <p className="bg-primary-soft border-primary border-t-2 p-3 text-center font-bold">
             {brand.name}
@@ -147,7 +142,7 @@ export function Comparison() {
         ))}
       </div>
 
-      <div className="border-border bg-card mt-6 hidden overflow-x-auto rounded-md border md:block">
+      <div className="border-border bg-card mt-8 hidden overflow-x-auto rounded-md border md:block">
         <table className="w-full min-w-[34rem] text-left text-sm">
           <caption className="sr-only">
             Comparación entre {brand.name} y Facebook Marketplace
@@ -157,7 +152,7 @@ export function Comparison() {
               <th scope="col" className="p-4" />
               <th
                 scope="col"
-                className="bg-primary-soft border-primary border-x-2 border-t-2 p-4 text-lg font-bold"
+                className="bg-primary-soft border-primary border-t-2 p-4 text-lg font-bold"
               >
                 {brand.name}
               </th>
@@ -170,16 +165,12 @@ export function Comparison() {
             </tr>
           </thead>
           <tbody>
-            {ROWS.map((r, i) => (
+            {ROWS.map((r) => (
               <tr key={r.label} className="border-border border-b last:border-0">
                 <th scope="row" className="w-1/4 p-4 font-semibold">
                   {r.label}
                 </th>
-                <td
-                  className={`bg-primary-soft/50 border-primary border-x-2 p-4 font-semibold ${
-                    i === ROWS.length - 1 ? "border-b-2" : ""
-                  }`}
-                >
+                <td className="bg-primary-soft/50 p-4 font-semibold">
                   <Value cell={r.us} />
                 </td>
                 <td className="text-muted-foreground p-4">

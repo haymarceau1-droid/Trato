@@ -3,6 +3,8 @@ import { site } from "@/config/site";
 const nf = new Intl.NumberFormat(site.locale, { maximumFractionDigits: 0 });
 
 export const formatMXN = (n: number) => `$${nf.format(n)} MXN`;
+/** Precio corto para tarjetas: todo el sitio está en pesos, así que ahí sobra "MXN". */
+export const formatPrice = (n: number) => `$${nf.format(n)}`;
 export const formatNumber = (n: number) => nf.format(n);
 export const formatKm = (n: number) => `${nf.format(n)} km`;
 

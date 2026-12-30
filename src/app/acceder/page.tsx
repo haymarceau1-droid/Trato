@@ -20,7 +20,7 @@ export default async function LoginPage({
     <div className="container-page grid min-h-[70dvh] place-items-center py-10">
       <div className="border-border bg-card w-full max-w-md space-y-6 rounded-md border p-6 shadow-sm">
         <div className="space-y-1">
-          <h1 className="text-2xl font-extrabold">Entra a {brand.name}</h1>
+          <h1 className="text-3xl leading-tight">Entra a {brand.name}</h1>
           <p className="text-muted-foreground text-sm">
             Entra para ver el WhatsApp de los vendedores o publicar tu auto o moto. Si no tienes
             cuenta, se crea sola y es gratis.

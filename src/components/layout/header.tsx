@@ -36,7 +36,12 @@ export async function Header() {
         <HeaderNav />
         <div className="ml-auto flex items-center gap-1 lg:ml-0">
           <ThemeToggle className={`${iconLink} xl:hidden`} />
-          <Link href="/autos" aria-label="Buscar autos y motos" className={iconLink}>
+          {/* En pantallas muy angostas no cabe: ahí ya está en la barra de abajo. */}
+          <Link
+            href="/autos"
+            aria-label="Buscar autos y motos"
+            className={`${iconLink} max-[379px]:hidden`}
+          >
             <MagnifyingGlass className="size-5" aria-hidden />
           </Link>
           {user ? (
@@ -69,7 +74,7 @@ export async function Header() {
             href="/publicar"
             className="transition-[min-height,padding,font-size] group-data-[compact=true]/bar:min-h-10 group-data-[compact=true]/bar:px-3.5"
           >
-            <Plus className="size-4" aria-hidden /> {t("nav.publish")}
+            <Plus className="size-4 max-[379px]:hidden" aria-hidden /> {t("nav.publish")}
           </LinkButton>
         </div>
       </HeaderBar>

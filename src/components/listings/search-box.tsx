@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MagnifyingGlass as Search } from "@/components/ui/icons";
+import { Button } from "@/components/ui/button";
+import { Toggle } from "@/components/ui/toggle";
 import { Combobox, type ComboItem } from "@/components/ui/combobox";
-import { cn } from "@/lib/utils";
 
-/** Pestañas pegadas a la barra, como carpeta de archivo. */
+/** Buscador de la portada: tipo de vehículo, campo con sugerencias y botón. */
 export function SearchBox({ className }: { className?: string }) {
   const router = useRouter();
   const [type, setType] = useState<"autos" | "motos">("autos");
@@ -43,31 +44,17 @@ export function SearchBox({ className }: { className?: string }) {
       }}
     >
       <div className="border-border bg-card text-foreground space-y-3 rounded-md border p-3 shadow-xl sm:p-4">
-        <div
-          role="radiogroup"
-          aria-label="Tipo de vehículo"
-          className="bg-muted inline-flex gap-1 rounded-md p-1"
-        >
-          {(["autos", "motos"] as const).map((v) => (
-            <button
-              key={v}
-              type="button"
-              role="radio"
-              aria-checked={type === v}
-              onClick={() => setType(v)}
-              className={cn(
-                "font-display min-h-10 rounded-sm px-5 text-base tracking-wide uppercase",
-                type === v
-                  ? "bg-foreground text-background"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {v}
-            </button>
-          ))}
-        </div>
+        <Toggle
+          label="Tipo de vehículo"
+          value={type}
+          options={[
+            { value: "autos", label: "Autos" },
+            { value: "motos", label: "Motos" },
+          ]}
+          onChange={setType}
+        />
         <div className="flex flex-col gap-2 sm:flex-row">
-          <div className="border-border bg-background min-w-0 flex-1 rounded-md border">
+          <div className="border-border bg-background focus-within:border-foreground min-w-0 flex-1 rounded-sm border transition-colors">
             <Combobox
               label="Buscar"
               filter={false}
@@ -85,13 +72,10 @@ export function SearchBox({ className }: { className?: string }) {
               className="min-h-14 border-0 bg-transparent px-4"
             />
           </div>
-          <button
-            type="submit"
-            className="font-display bg-primary text-primary-foreground inline-flex min-h-14 items-center justify-center gap-2 rounded-md px-8 text-lg uppercase hover:opacity-90"
-          >
+          <Button type="submit" size="lg" className="min-h-14 px-8">
             <Search className="size-5" aria-hidden />
             Buscar
-          </button>
+          </Button>
         </div>
       </div>
     </form>

@@ -11,6 +11,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { LinkButton } from "@/components/ui/button";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { StateShape } from "@/components/ui/state-shape";
+import { CaretRight } from "@/components/ui/icons";
 import { site } from "@/config/site";
 import { ActiveFilters } from "./active-filters";
 import { FilterBar } from "@/components/search/filter-bar";
@@ -88,7 +89,7 @@ export function SearchView({
         </Link>
       </nav>
 
-      <header className="border-border flex flex-wrap items-end justify-between gap-4 border-b pb-5">
+      <header className="mb-3 flex flex-wrap items-end justify-between gap-4 md:mb-0">
         <div className="flex items-center gap-4">
           {filters.brand && <BrandLogo name={brandName!} className="size-12 shrink-0" />}
           {filters.state && <StateShape slug={filters.state} className="size-14 shrink-0" />}
@@ -104,18 +105,15 @@ export function SearchView({
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <SortSelect filters={filters} />
-        </div>
+        <SortSelect filters={filters} className="hidden md:flex" />
       </header>
 
-      <div className="mt-5 space-y-4">
+      {/* `contents` en móvil: así la barra fija de filtros acompaña toda la lista y no solo este bloque. */}
+      <div className="contents md:mt-6 md:block md:space-y-4">
         <FilterBar filters={filters} brands={brands}>
           <QuickFilters filters={filters} />
         </FilterBar>
-        <div className="hidden md:block">
-          <ActiveFilters filters={filters} brands={brands} />
-        </div>
+        <ActiveFilters filters={filters} brands={brands} />
       </div>
 
       <div className="mt-6">
@@ -141,24 +139,31 @@ export function SearchView({
         )}
       </div>
 
-      <section aria-labelledby="por-estado" className="mt-14">
-        <h2 id="por-estado" className="rule mb-4 pt-3 text-2xl">
-          {plural} usados por estado
-        </h2>
-        <ul className="flex flex-wrap gap-2">
-          {MX_STATES.map((s) => (
-            <li key={s.slug}>
-              <Link
-                href={`/${vehiclePath(type)}/${s.slug}`}
-                className="border-border bg-card hover:border-foreground inline-flex min-h-11 items-center gap-2 rounded-sm border px-3 text-sm font-medium"
-              >
-                <StateShape slug={s.slug} className="size-5" />
-                {s.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* Los autos por estado ya están en el pie de página; aquí solo hacen falta los de motos. */}
+      {type === "moto" && (
+        <details className="group border-border mt-14 border-y">
+          <summary className="hover:text-primary flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 font-semibold transition-colors [&::-webkit-details-marker]:hidden">
+            <h2 className="font-display text-2xl">{plural} usados por estado</h2>
+            <CaretRight
+              className="text-muted-foreground size-5 shrink-0 rotate-90 transition-transform group-open:-rotate-90"
+              aria-hidden
+            />
+          </summary>
+          <ul className="grid grid-cols-2 gap-x-4 pb-5 sm:grid-cols-3 lg:grid-cols-4">
+            {MX_STATES.map((s) => (
+              <li key={s.slug}>
+                <Link
+                  href={`/${vehiclePath(type)}/${s.slug}`}
+                  className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-2.5 text-sm font-medium"
+                >
+                  <StateShape slug={s.slug} className="size-5 shrink-0" />
+                  {s.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }

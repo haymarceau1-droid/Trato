@@ -1,20 +1,17 @@
 import Link from "next/link";
 import {
-  CalendarBlank,
   CaretRight,
   Clock,
   MapPin,
   Eye,
-  Gauge,
-  GasPump,
-  GearSix,
   PencilSimple,
-  Receipt,
+  Phone,
   SealCheck,
   ShieldCheck,
+  Star,
 } from "@/components/ui/icons";
-import { FUELS, INVOICE_TYPES, TRANSMISSIONS, labelOf, stateName } from "@/lib/constants";
-import { formatKm, formatMXN, formatMonthYearShort, timeAgo } from "@/lib/format";
+import { stateName } from "@/lib/constants";
+import { formatMXN, formatMonthYearShort, timeAgo } from "@/lib/format";
 import { photoUrl } from "@/lib/listings/photos";
 import { listingJsonLd } from "@/lib/seo/jsonld";
 import type { Listing, PublicProfile } from "@/types";
@@ -23,8 +20,7 @@ import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { Badge } from "@/components/ui/badge";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { Button, LinkButton } from "@/components/ui/button";
-import { PlatformNotice } from "@/components/trust/platform-notice";
-import { ScamTips } from "@/components/trust/scam-tips";
+import { SafetyCard } from "@/components/trust/safety-card";
 import { ReportDialog } from "@/components/trust/report-dialog";
 import { ContactButtons, MobileContactBar } from "./contact-buttons";
 import { FavoriteButton } from "./favorite-button";
@@ -37,7 +33,7 @@ import { isBoosted } from "@/lib/listings/boost";
 import { PriceGauge } from "./price-gauge";
 import { ConditionBars } from "./condition-bars";
 import { LocationMap } from "./location-map";
-import { SpecGrid } from "./spec-grid";
+import { KeyFacts, SpecGrid } from "./spec-grid";
 import { ViewBeacon } from "./view-beacon";
 
 const statusNote = {
@@ -76,14 +72,6 @@ export function ListingView({
     .map((p) => photoUrl(p.storage_path));
   const live = l.status === "active";
   const typePath = l.vehicle_type === "auto" ? "autos" : "motos";
-
-  const facts = [
-    { icon: CalendarBlank, text: String(l.year) },
-    { icon: Gauge, text: formatKm(l.mileage_km) },
-    { icon: GearSix, text: labelOf(TRANSMISSIONS, l.transmission) },
-    { icon: GasPump, text: labelOf(FUELS, l.fuel) },
-    { icon: Receipt, text: labelOf(INVOICE_TYPES, l.invoice_type) },
-  ];
 
   return (
     <div className="container-page pt-6 pb-28 md:py-10">
@@ -138,8 +126,8 @@ export function ListingView({
         </p>
       )}
 
-      <header className="mb-8 space-y-4">
-        <h1 className="flex items-center gap-3 text-3xl leading-tight md:text-4xl">
+      <header className="mb-6 space-y-3 md:mb-8">
+        <h1 className="flex items-center gap-3 text-3xl leading-[1.1] md:text-4xl">
           <BrandLogo name={l.brand} className="size-9 shrink-0 md:size-11" />
           {l.title}
         </h1>
@@ -160,27 +148,21 @@ export function ListingView({
         <div className="min-w-0 space-y-8 lg:col-start-1 lg:row-start-1">
           <Gallery photos={photos} title={l.title} />
 
-          <ul aria-label="Datos clave" className="flex flex-wrap gap-2">
-            {facts.map(({ icon: Icon, text }) => (
-              <li
-                key={text}
-                className="border-border bg-card inline-flex min-h-10 items-center gap-2 rounded-sm border px-3 text-sm font-semibold"
-              >
-                <Icon weight="duotone" className="text-primary size-5" aria-hidden />
-                {text}
-              </li>
-            ))}
-          </ul>
+          <KeyFacts l={l} />
         </div>
 
         <aside className="space-y-8 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-          <div className="border-border bg-card space-y-8 rounded-md border p-7">
+          <div className="border-border bg-card space-y-8 rounded-md border p-5 sm:p-7">
             <div>
               <p className="text-muted-foreground text-sm font-semibold">Precio</p>
               <p className="font-display mt-1 text-4xl">{formatMXN(l.price_mxn)}</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                {isBoosted(l) && <Badge tone="red">Anuncio destacado</Badge>}
                 {l.negotiable && <Badge tone="green">Precio negociable</Badge>}
+                {isBoosted(l) && (
+                  <Badge>
+                    <Star weight="fill" className="size-3" aria-hidden /> Destacado
+                  </Badge>
+                )}
               </div>
               {medianPrice ? <PriceGauge price={l.price_mxn} median={medianPrice} /> : null}
             </div>
@@ -199,7 +181,7 @@ export function ListingView({
                   <WhatsAppIcon className="size-5 shrink-0" /> WhatsApp
                 </Button>
                 <Button size="lg" variant="outline">
-                  Llamar
+                  <Phone className="size-5 shrink-0" aria-hidden /> Llamar
                 </Button>
                 <Button size="lg" variant="outline" className="col-span-2">
                   <FacebookIcon className="size-5 shrink-0" /> Contactar en Facebook
@@ -312,12 +294,12 @@ export function ListingView({
           )}
         </aside>
 
-        <div className="min-w-0 space-y-14 lg:col-start-1 lg:row-start-2">
+        <div className="min-w-0 space-y-12 lg:col-start-1 lg:row-start-2">
           <section aria-labelledby="descripcion">
-            <h2 id="descripcion" className="rule mb-5 pt-4 text-2xl">
+            <h2 id="descripcion" className="rule mb-4 pt-6 text-2xl">
               Lo que dice el vendedor
             </h2>
-            <p className="max-w-prose text-[15px] leading-relaxed whitespace-pre-line">
+            <p className="max-w-prose leading-relaxed whitespace-pre-line">
               {l.description ||
                 "El vendedor no agregó descripción. Pregúntale lo que quieras saber."}
             </p>
@@ -325,7 +307,7 @@ export function ListingView({
 
           {(l.body_condition !== null || l.mechanical_condition !== null) && (
             <section aria-labelledby="estado">
-              <h2 id="estado" className="rule mb-5 pt-4 text-2xl">
+              <h2 id="estado" className="rule mb-4 pt-6 text-2xl">
                 Estado del vehículo
               </h2>
               <ConditionBars body={l.body_condition} mechanical={l.mechanical_condition} />
@@ -333,27 +315,26 @@ export function ListingView({
           )}
 
           <section aria-labelledby="caracteristicas">
-            <h2 id="caracteristicas" className="rule mb-5 pt-4 text-2xl">
+            <h2 id="caracteristicas" className="rule mb-4 pt-6 text-2xl">
               Ficha técnica
             </h2>
             <SpecGrid l={l} />
           </section>
 
           <section aria-labelledby="ubicacion">
-            <h2 id="ubicacion" className="rule mb-5 pt-4 text-2xl">
+            <h2 id="ubicacion" className="rule mb-4 pt-6 text-2xl">
               Dónde está
             </h2>
             <LocationMap l={l} />
           </section>
 
-          <ScamTips showRepuve />
-          <PlatformNotice />
+          <SafetyCard />
         </div>
       </div>
 
       {similar.length > 0 && (
         <section aria-labelledby="similares" className="mt-20">
-          <h2 id="similares" className="rule mb-5 pt-4 text-2xl">
+          <h2 id="similares" className="rule mb-4 pt-6 text-2xl">
             Otros {l.brand} que te pueden interesar
           </h2>
           <ListingGrid items={similar} favorites={favorites} />

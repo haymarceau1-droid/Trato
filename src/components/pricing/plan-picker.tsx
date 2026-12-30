@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { LinkButton } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 const money = (n: number) => `$${n.toLocaleString("es-MX")}`;
 
@@ -52,7 +51,7 @@ export function PlanPicker({
     <div className="border-border bg-card rounded-md border p-5 md:p-8">
       <div className="grid gap-6 md:grid-cols-[1fr_1fr] md:items-center">
         <div>
-          <label htmlFor="n-anuncios" className="text-xl font-semibold">
+          <label htmlFor="n-anuncios" className="font-display text-2xl leading-tight">
             ¿Cuántos anuncios vas a tener activos a la vez?
           </label>
           <p className="font-display mt-3 text-6xl leading-none">{n >= max ? `${max}+` : n}</p>
@@ -73,13 +72,10 @@ export function PlanPicker({
         <div
           role="status"
           aria-live="polite"
-          className={cn(
-            "rounded-md border-2 p-5",
-            pick.name === "Particular" ? "border-primary" : "border-foreground",
-          )}
+          className="bg-background border-border rounded-md border p-5 md:p-6"
         >
           <p className="text-muted-foreground text-sm font-semibold">Te conviene</p>
-          <p className="mt-1 text-3xl">{pick.name}</p>
+          <p className="font-display mt-1 text-3xl">{pick.name}</p>
           <p className="mt-1 font-semibold">{pick.price}</p>
           <p className="text-muted-foreground mt-2 text-sm">{pick.note}</p>
           <LinkButton href={pick.href} className="mt-4 w-full sm:w-auto">

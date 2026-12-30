@@ -16,7 +16,7 @@ export function TypeTiles({
   onChange: (v: string) => void;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="space-y-1.5">
+    <div role="radiogroup" aria-label={label} className="space-y-2">
       <p className="text-sm font-medium">{label}</p>
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
         {options.map((o) => {
@@ -29,7 +29,7 @@ export function TypeTiles({
               aria-checked={on}
               onClick={() => onChange(o.value)}
               className={cn(
-                "flex min-h-11 flex-col items-center gap-1 rounded-sm border-2 px-2 py-3 text-sm font-semibold",
+                "flex min-h-11 flex-col items-center gap-1 rounded-sm border px-2 py-3 text-sm font-semibold transition-colors",
                 on
                   ? "border-foreground bg-foreground text-background"
                   : "border-border bg-card hover:border-foreground",

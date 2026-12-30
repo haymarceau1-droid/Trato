@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export const inputClass =
-  "min-h-11 w-full rounded-sm border border-border bg-card px-3 text-base text-foreground placeholder:text-muted-foreground aria-[invalid=true]:border-danger";
+  "min-h-12 w-full rounded-sm border border-border bg-card px-3 text-base text-foreground transition-colors placeholder:text-muted-foreground/75 hover:border-muted-foreground/60 focus:border-foreground aria-[invalid=true]:border-danger";
 
 export function Field({
   label,
@@ -35,7 +35,7 @@ export const Input = ({ className, ...p }: ComponentProps<"input">) => (
   <input className={cn(inputClass, className)} {...p} />
 );
 export const Select = ({ className, ...p }: ComponentProps<"select">) => (
-  <select className={cn(inputClass, className)} {...p} />
+  <select className={cn(inputClass, "select-caret pr-9", className)} {...p} />
 );
 export const Textarea = ({ className, ...p }: ComponentProps<"textarea">) => (
   <textarea className={cn(inputClass, "min-h-32 py-2", className)} {...p} />

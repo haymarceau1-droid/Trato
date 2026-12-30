@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Listing } from "@/types";
-import { formatKm, formatMXN } from "@/lib/format";
+import { formatKm, formatPrice } from "@/lib/format";
 import { isBoosted } from "@/lib/listings/boost";
 import { photoUrl } from "@/lib/listings/photos";
 import { BODY_TYPES, FUELS, MOTO_TYPES, TRANSMISSIONS, labelOf } from "@/lib/constants";
@@ -49,30 +49,36 @@ export function ListingCard({
       </CardGallery>
       {boosted && (
         <span className="bg-primary text-primary-foreground pointer-events-none absolute top-2 left-2 z-30 inline-flex items-center gap-1 rounded-sm px-2 py-1 text-xs font-semibold shadow">
-          <Star className="size-3.5" weight="fill" aria-hidden /> Destacado
+          <Star className="size-3.5" weight="fill" aria-hidden />{" "}
+          <span className="max-[359px]:sr-only">Destacado</span>
         </span>
       )}
       <FavoriteButton
         listingId={listing.id}
         initial={favorite}
-        className="absolute top-2 right-2 z-30"
+        className="absolute top-1 right-1 z-30"
       />
-      <div className="mt-3 space-y-0.5">
-        <h3 className="line-clamp-1 font-semibold">
-          <Link href={listingPath(listing)} className="after:absolute after:inset-0">
+      <div className="mt-3">
+        <p className="flex items-baseline justify-between gap-2">
+          <span className="font-display text-xl leading-tight whitespace-nowrap">
+            {formatPrice(listing.price_mxn)}
+          </span>
+          {listing.negotiable && (
+            <span className="text-muted-foreground truncate text-xs font-medium max-[359px]:hidden">
+              Negociable
+            </span>
+          )}
+        </p>
+        <h3 className="mt-1 line-clamp-1 font-sans! font-semibold! max-[359px]:line-clamp-2">
+          <Link
+            href={listingPath(listing)}
+            className="underline-offset-4 group-hover:underline after:absolute after:inset-0"
+          >
             {listing.title}
           </Link>
         </h3>
-        <p className="text-muted-foreground line-clamp-2 text-sm">
-          {listing.year} · {formatKm(listing.mileage_km)} · {listing.city}
-        </p>
-        <p className="flex flex-wrap items-baseline gap-x-2 pt-1">
-          <span className="font-display text-lg whitespace-nowrap sm:text-xl">
-            {formatMXN(listing.price_mxn)}
-          </span>
-          {listing.negotiable && (
-            <span className="text-muted-foreground text-xs font-semibold">Negociable</span>
-          )}
+        <p className="text-muted-foreground mt-0.5 truncate text-sm">
+          {formatKm(listing.mileage_km)} · {listing.city}
         </p>
       </div>
     </article>
@@ -98,9 +104,9 @@ export function ListingGridSkeleton({ count = 8 }: { count?: number }) {
         <li key={i}>
           <div className="bg-muted aspect-[4/3] animate-pulse rounded-md" />
           <div className="mt-3 space-y-2">
-            <div className="bg-muted h-4 w-2/3 animate-pulse rounded-sm" />
-            <div className="bg-muted h-3.5 w-full animate-pulse rounded-sm" />
-            <div className="bg-muted h-5 w-1/3 animate-pulse rounded-sm" />
+            <div className="bg-muted h-5 w-1/2 animate-pulse rounded-sm" />
+            <div className="bg-muted h-4 w-4/5 animate-pulse rounded-sm" />
+            <div className="bg-muted h-3.5 w-2/3 animate-pulse rounded-sm" />
           </div>
         </li>
       ))}

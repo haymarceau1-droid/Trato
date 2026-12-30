@@ -13,5 +13,5 @@ export function marketLine(m: { active: number; sold: number; sold30d: number })
   ].filter(Boolean);
   return parts.length
     ? `Mercado de usados seguro · ${parts.join(" · ")}`
-    : "El mercado de usados de México, seguro y sin comisiones";
+    : "Mercado de usados seguro y sin comisiones";
 }

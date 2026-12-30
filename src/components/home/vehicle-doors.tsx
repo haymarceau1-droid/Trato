@@ -47,10 +47,10 @@ export function VehicleDoors({ counts }: { counts: { auto: number; moto: number 
             <article
               key={d.type}
               className={cn(
-                "group/panel relative isolate flex min-h-[14rem] flex-1 flex-col justify-between overflow-hidden rounded-md border-2 p-4 transition-[flex-grow,border-color] duration-500 ease-out md:min-h-0 md:p-8",
+                "group/panel relative isolate flex min-h-[14rem] flex-1 flex-col justify-between overflow-hidden rounded-md border p-4 transition-[flex-grow,border-color] duration-500 ease-out md:min-h-0 md:p-8",
                 "hover:border-primary focus-within:border-primary md:focus-within:grow-[1.45] md:hover:grow-[1.45]",
                 d.dark
-                  ? "theme-dark bg-background text-foreground border-[#0a0a0a]"
+                  ? "theme-dark bg-background text-foreground border-border"
                   : "border-border bg-card text-foreground",
               )}
             >

@@ -3,10 +3,13 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const base =
-  "btn inline-flex min-h-11 items-center justify-center gap-2 rounded-sm px-4 text-sm font-semibold no-underline transition-colors disabled:pointer-events-none disabled:opacity-50";
+  "btn inline-flex min-h-11 items-center justify-center gap-2 rounded-sm px-4 text-sm font-semibold no-underline transition-[background-color,border-color,opacity] active:opacity-80 disabled:pointer-events-none disabled:opacity-50";
 const variants = {
   primary: "bg-primary text-primary-foreground hover:opacity-90",
-  outline: "border border-border bg-card text-foreground hover:bg-muted",
+  outline: "border border-border bg-card text-foreground hover:border-foreground",
+  // Para bloques de color invertido (rojo o claro): botón oscuro y contorno del color del texto.
+  dark: "bg-[#0a0a0a] text-white hover:opacity-90",
+  inverse: "border border-current bg-transparent hover:bg-black/10",
   ghost: "text-foreground hover:bg-muted",
   danger: "bg-danger text-white hover:opacity-90",
   soft: "bg-primary-soft text-primary hover:opacity-90",

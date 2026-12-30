@@ -1,19 +1,3 @@
-import {
-  CalendarBlank,
-  CarProfile,
-  Certificate,
-  Engine,
-  Gauge,
-  GasPump,
-  GearSix,
-  MapPinArea,
-  Motorcycle,
-  Palette,
-  Receipt,
-  Users,
-  Tire,
-} from "@/components/ui/icons";
-import type { IconType } from "@/components/ui/icons";
 import type { Listing } from "@/types";
 import {
   BODY_TYPES,
@@ -27,47 +11,62 @@ import {
 } from "@/lib/constants";
 import { formatKm } from "@/lib/format";
 
-type Row = [label: string, value: string | null, icon: IconType];
+type Row = [label: string, value: string | null];
 
-export function SpecGrid({ l }: { l: Listing }) {
-  const rows: Row[] = [
-    ["Año", String(l.year), CalendarBlank],
-    ["Kilometraje", formatKm(l.mileage_km), Gauge],
-    ["Transmisión", labelOf(TRANSMISSIONS, l.transmission), GearSix],
-    ["Combustible", labelOf(FUELS, l.fuel), GasPump],
-    ...(l.vehicle_type === "auto"
-      ? ([
-          ["Carrocería", labelOf(BODY_TYPES, l.body_type), CarProfile],
-          ["Puertas", l.doors ? String(l.doors) : null, CarProfile],
-          ["Motor", l.engine_liters ? `${l.engine_liters} L` : null, Engine],
-          ["Tracción", l.traction ? labelOf(TRACTIONS, l.traction) : null, Tire],
-        ] as Row[])
-      : ([
-          ["Tipo", labelOf(MOTO_TYPES, l.moto_type), Motorcycle],
-          ["Cilindrada", l.engine_cc ? `${l.engine_cc} cc` : null, Engine],
-        ] as Row[])),
-    ["Color", l.color, Palette],
-    ["Dueños", l.owners_count ? String(l.owners_count) : null, Users],
-    ["Factura", labelOf(INVOICE_TYPES, l.invoice_type), Receipt],
-    ["Placas de", l.plates_state ? stateName(l.plates_state) : null, MapPinArea],
-    ["Tenencia al corriente", l.tenencia_al_corriente ? "Sí" : "No", Certificate],
+/** Los cuatro datos que todo comprador mira primero, justo debajo de las fotos. */
+export function KeyFacts({ l }: { l: Listing }) {
+  const facts: Row[] = [
+    ["Año", String(l.year)],
+    ["Kilometraje", formatKm(l.mileage_km)],
+    ["Transmisión", labelOf(TRANSMISSIONS, l.transmission)],
+    ["Combustible", labelOf(FUELS, l.fuel)],
   ];
   return (
-    <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <dl
+      aria-label="Datos clave"
+      className="border-border bg-border grid grid-cols-2 gap-px overflow-hidden rounded-md border sm:grid-cols-4"
+    >
+      {facts.map(([k, v]) => (
+        <div key={k} className="bg-card p-4">
+          <dt className="text-muted-foreground text-sm">{k}</dt>
+          <dd className="font-display mt-0.5 text-xl leading-tight">{v || "—"}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** El resto de la ficha: etiqueta a la izquierda, dato a la derecha. */
+export function SpecGrid({ l }: { l: Listing }) {
+  const rows: Row[] = [
+    ...(l.vehicle_type === "auto"
+      ? ([
+          ["Carrocería", labelOf(BODY_TYPES, l.body_type)],
+          ["Puertas", l.doors ? String(l.doors) : null],
+          ["Motor", l.engine_liters ? `${l.engine_liters} L` : null],
+          ["Tracción", l.traction ? labelOf(TRACTIONS, l.traction) : null],
+        ] as Row[])
+      : ([
+          ["Tipo", labelOf(MOTO_TYPES, l.moto_type)],
+          ["Cilindrada", l.engine_cc ? `${l.engine_cc} cc` : null],
+        ] as Row[])),
+    ["Color", l.color],
+    ["Dueños", l.owners_count ? String(l.owners_count) : null],
+    ["Factura", labelOf(INVOICE_TYPES, l.invoice_type)],
+    ["Placas de", l.plates_state ? stateName(l.plates_state) : null],
+    ["Tenencia al corriente", l.tenencia_al_corriente ? "Sí" : "No"],
+  ];
+  return (
+    <dl className="grid gap-x-12 sm:grid-cols-2">
       {rows
         .filter(([, v]) => v)
-        .map(([k, v, Icon]) => (
+        .map(([k, v]) => (
           <div
             key={k}
-            className="border-border bg-card flex items-center gap-2 rounded-md border p-2.5 sm:gap-3 sm:p-3"
+            className="border-border flex items-baseline justify-between gap-4 border-b py-3"
           >
-            <span className="bg-primary-soft text-primary grid size-9 shrink-0 place-items-center rounded-sm sm:size-10">
-              <Icon weight="duotone" className="size-5 sm:size-6" aria-hidden />
-            </span>
-            <div className="min-w-0">
-              <dt className="text-muted-foreground text-xs">{k}</dt>
-              <dd className="leading-tight font-semibold break-words">{v}</dd>
-            </div>
+            <dt className="text-muted-foreground">{k}</dt>
+            <dd className="text-right font-semibold break-words">{v}</dd>
           </div>
         ))}
     </dl>

@@ -6,7 +6,6 @@ import { site } from "@/config/site";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button, LinkButton } from "@/components/ui/button";
 import { MyListingRow } from "@/components/listings/my-listing-row";
-import { VerifiedBadge } from "@/components/trust/verified-badge";
 import { getMyListings, getUser } from "@/lib/listings/queries";
 
 export const metadata: Metadata = { title: "Mis anuncios", robots: { index: false } };
@@ -16,18 +15,19 @@ export default async function MyListingsPage() {
   if (!user) redirect("/acceder?next=/mis-anuncios");
   const items = await getMyListings(user.id);
   const active = items.filter((i) => i.status === "active").length;
+  const views = items.reduce((n, i) => n + (i.views_count ?? 0), 0);
 
   return (
-    <div className="container-page max-w-3xl py-6">
+    <div className="container-page max-w-4xl py-6 md:py-10">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold">Mis anuncios</h1>
-          <p className="text-muted-foreground mt-1 flex flex-wrap items-center gap-2 text-sm">
-            Hola, {user.profile?.display_name} {user.profile?.phone_verified && <VerifiedBadge />}·{" "}
-            {active}/{site.maxActivePerUser} activos
+          <h1 className="text-3xl leading-tight md:text-4xl">Mis anuncios</h1>
+          <p className="text-muted-foreground mt-1">
+            {active} de {site.maxActivePerUser} anuncios activos
+            {views > 0 && ` · ${views.toLocaleString("es-MX")} visitas en total`}
           </p>
         </div>
-        <LinkButton href="/publicar">Publicar anuncio</LinkButton>
+        {items.length > 0 && <LinkButton href="/publicar">Publicar otro vehículo</LinkButton>}
       </div>
 
       {items.length ? (

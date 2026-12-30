@@ -11,7 +11,7 @@ export default async function ListingGone() {
   return (
     <div className="container-page py-12">
       <div className="mx-auto max-w-lg text-center">
-        <h1 className="text-2xl font-extrabold">Este vehículo ya no está disponible</h1>
+        <h1 className="text-3xl leading-tight md:text-4xl">Este vehículo ya no está disponible</h1>
         <p className="text-muted-foreground mt-2">
           Seguramente ya se vendió, venció o el vendedor lo retiró. No pasa nada: aquí hay autos y
           motos parecidos.
@@ -25,7 +25,7 @@ export default async function ListingGone() {
       </div>
       {items.length > 0 && (
         <section className="mt-12">
-          <h2 className="mb-4 text-xl font-bold">Anuncios recientes</h2>
+          <h2 className="mb-5 text-2xl">Anuncios recientes</h2>
           <ListingGrid items={items} favorites={favorites} />
         </section>
       )}

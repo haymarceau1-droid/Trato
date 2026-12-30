@@ -8,15 +8,16 @@ import {
   PlusCircle,
   MagnifyingGlass as Search,
   User,
+  type IconType,
 } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
-const items = [
+const items: { href: string; label: string; icon: IconType; also?: string[] }[] = [
   { href: "/", label: "Inicio", icon: Home },
-  { href: "/autos", label: "Buscar", icon: Search },
+  { href: "/autos", label: "Buscar", icon: Search, also: ["/motos", "/anuncio", "/vendedor"] },
   { href: "/publicar", label: "Publicar", icon: PlusCircle },
   { href: "/favoritos", label: "Favoritos", icon: Heart },
-  { href: "/mis-anuncios", label: "Cuenta", icon: User },
+  { href: "/mis-anuncios", label: "Cuenta", icon: User, also: ["/cuenta", "/acceder"] },
 ];
 
 export function BottomNav() {
@@ -27,11 +28,9 @@ export function BottomNav() {
       className="border-border bg-card fixed inset-x-0 bottom-0 z-40 border-t md:hidden"
     >
       <ul className="grid grid-cols-5 pb-[env(safe-area-inset-bottom)]">
-        {items.map(({ href, label, icon: Icon }) => {
+        {items.map(({ href, label, icon: Icon, also }) => {
           const active =
-            href === "/"
-              ? path === "/"
-              : path.startsWith(href) || (href === "/autos" && path.startsWith("/motos"));
+            href === "/" ? path === "/" : [href, ...(also ?? [])].some((p) => path.startsWith(p));
           return (
             <li key={href}>
               <Link

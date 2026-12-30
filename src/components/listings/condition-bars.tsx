@@ -1,4 +1,7 @@
-import { conditionLabel } from "@/lib/condition";
+import { conditionLabel, conditionTone } from "@/lib/condition";
+import { cn } from "@/lib/utils";
+
+const fill = { good: "bg-success", fair: "bg-warning", poor: "bg-primary" } as const;
 
 function Bar({ label, value }: { label: string; value: number }) {
   return (
@@ -16,9 +19,12 @@ function Bar({ label, value }: { label: string; value: number }) {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={value}
-        className="bg-muted mt-2 h-2.5 overflow-hidden rounded-full"
+        className="bg-muted mt-2 h-2 overflow-hidden rounded-full"
       >
-        <div className="bg-primary h-full rounded-full" style={{ width: `${value}%` }} />
+        <div
+          className={cn("h-full rounded-full", fill[conditionTone(value)])}
+          style={{ width: `${value}%` }}
+        />
       </div>
     </div>
   );
@@ -34,7 +40,7 @@ export function ConditionBars({
 }) {
   if (body === null && mechanical === null) return null;
   return (
-    <div className="border-border bg-card space-y-4 rounded-md border p-4">
+    <div className="border-border bg-card space-y-6 rounded-md border p-5 md:p-6">
       {body !== null && <Bar label="Carrocería" value={body} />}
       {mechanical !== null && <Bar label="Mecánica" value={mechanical} />}
       <p className="text-muted-foreground text-xs">

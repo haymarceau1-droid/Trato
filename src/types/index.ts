@@ -66,6 +66,18 @@ export interface PublicProfile {
   has_facebook?: boolean;
 }
 
+/** Perfil propio, con los datos de contacto que solo ve su dueño. */
+export interface OwnProfile {
+  display_name: string;
+  state: string | null;
+  city: string | null;
+  phone: string | null;
+  phone_verified: boolean;
+  facebook: string | null;
+  avatar_url: string | null;
+  created_at: string;
+}
+
 export interface CatalogBrand {
   name: string;
   slug: string;

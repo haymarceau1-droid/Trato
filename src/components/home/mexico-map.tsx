@@ -7,15 +7,15 @@ import { MX_STATES, stateName } from "@/lib/constants";
 import { STATE_BLURBS } from "@/lib/state-blurbs";
 import { cn } from "@/lib/utils";
 import { StateShape } from "@/components/ui/state-shape";
-
-type Kind = "autos" | "motos";
+import { LinkButton } from "@/components/ui/button";
+import { Field, Select } from "@/components/ui/field";
+import type { Kind } from "./explore";
 
 /**
  * Mapa de México con los 32 estados clicables. Los estados con anuncios se tiñen de rojo;
  * al pasar o enfocar uno se muestra su nombre y cuántos anuncios hay.
  */
-export function MexicoMap({ counts }: { counts: Record<string, number> }) {
-  const [kind, setKind] = useState<Kind>("autos");
+export function MexicoMap({ counts, kind }: { counts: Record<string, number>; kind: Kind }) {
   const [hover, setHover] = useState<string | null>(null);
   // En pantalla táctil el primer toque solo elige el estado (muestra su ficha); el segundo, o el enlace de la ficha, abre la lista.
   const [picked, setPicked] = useState<string | null>(null);
@@ -70,69 +70,49 @@ export function MexicoMap({ counts }: { counts: Record<string, number> }) {
         </svg>
       </div>
 
-      <div className="space-y-5">
-        <div role="radiogroup" aria-label="Tipo de vehículo" className="flex">
-          {(["autos", "motos"] as const).map((k) => (
-            <button
-              key={k}
-              type="button"
-              role="radio"
-              aria-checked={kind === k}
-              onClick={() => setKind(k)}
-              className={cn(
-                "font-display min-h-11 px-6 text-lg tracking-wide uppercase",
-                kind === k ? "bg-foreground text-background" : "bg-muted text-muted-foreground",
-              )}
-            >
-              {k}
-            </button>
-          ))}
-        </div>
+      <div className="space-y-4">
+        <Field label="Elige tu estado">
+          <Select value={picked ?? ""} onChange={(e) => setPicked(e.target.value || null)}>
+            <option value="">Todo México</option>
+            {MX_STATES.map((s) => (
+              <option key={s.slug} value={s.slug}>
+                {s.name}
+              </option>
+            ))}
+          </Select>
+        </Field>
 
+        {/* Alto mínimo fijo: al recorrer el mapa la ficha cambia sin mover la página. */}
         <div
-          className="border-border bg-card flex min-h-32 items-center gap-4 rounded-md border p-4"
+          className="border-border bg-card flex min-h-52 flex-col justify-between gap-4 rounded-md border p-5"
           aria-live="polite"
         >
           {active ? (
-            <>
-              <StateShape slug={active} className="size-16" />
+            <div className="flex items-start gap-4">
+              <StateShape slug={active} className="size-14 shrink-0" />
               <div>
-                <p className="font-display text-2xl">{stateName(active)}</p>
-                <p className="mt-1 text-sm">{STATE_BLURBS[active]}</p>
-                <p className="text-muted-foreground text-sm">
+                <p className="font-display text-2xl leading-tight">{stateName(active)}</p>
+                <p className="text-muted-foreground mt-1 text-sm">{STATE_BLURBS[active]}</p>
+                <p className="mt-2 text-sm font-semibold">
                   {activeCount
-                    ? `${activeCount} ${activeCount === 1 ? "anuncio" : "anuncios"} activos`
+                    ? `${activeCount} ${activeCount === 1 ? "anuncio activo" : "anuncios activos"}`
                     : "Sé el primero en publicar aquí"}
                 </p>
-                <Link
-                  href={`/${kind}/${active}`}
-                  className="text-primary mt-1 inline-flex min-h-11 items-center text-sm font-semibold underline"
-                >
-                  Ver {kind} en {stateName(active)}
-                </Link>
               </div>
-            </>
+            </div>
           ) : (
-            <p className="text-muted-foreground">
-              Pasa el cursor o toca un estado para ver {kind} usados en esa zona.
-            </p>
+            <div>
+              <p className="font-display text-2xl leading-tight">Busca cerca de ti</p>
+              <p className="text-muted-foreground mt-1 text-sm">
+                Toca un estado en el mapa o elígelo en la lista. Entre más cerca esté el vehículo,
+                más fácil es ir a verlo antes de pagar.
+              </p>
+            </div>
           )}
+          <LinkButton href={active ? `/${kind}/${active}` : `/${kind}`} className="w-full">
+            Ver {kind} en {active ? stateName(active) : "todo México"}
+          </LinkButton>
         </div>
-
-        <ul className="flex flex-wrap gap-x-4 text-sm">
-          {MX_STATES.map((s) => (
-            <li key={s.slug}>
-              <Link
-                href={`/${kind}/${s.slug}`}
-                className="hover:text-primary inline-flex min-h-11 items-center font-medium"
-                onMouseEnter={() => setActive(s.slug)}
-                onMouseLeave={() => setActive(null)}
-              >
-                {s.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
   );

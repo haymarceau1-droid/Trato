@@ -32,13 +32,15 @@ export function FavoriteButton({
           if (!res.ok) router.push(`/acceder?next=${encodeURIComponent(path)}`);
         })
       }
-      className={cn("bg-card hover:bg-muted grid size-11 place-items-center rounded-sm", className)}
+      className={cn("group/fav grid size-11 place-items-center rounded-sm", className)}
     >
-      <Heart
-        weight={fav ? "fill" : "bold"}
-        className={cn("size-5", fav ? "text-danger" : "text-foreground")}
-        aria-hidden
-      />
+      <span className="bg-card group-hover/fav:bg-muted grid size-9 place-items-center rounded-sm transition-[background-color,scale] group-active/fav:scale-90">
+        <Heart
+          weight={fav ? "fill" : "bold"}
+          className={cn("size-5", fav ? "text-primary" : "text-foreground")}
+          aria-hidden
+        />
+      </span>
     </button>
   );
 }

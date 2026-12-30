@@ -46,7 +46,7 @@ export function ConditionInput({
         onChange={(e) => onChange(Number(e.target.value))}
         // En móvil basta tocar la barra: el primer toque ya fija el valor.
         onPointerUp={(e) => onChange(Number((e.target as HTMLInputElement).value))}
-        className={`h-11 w-full cursor-pointer ${set ? "accent-[var(--primary)]" : "opacity-50"}`}
+        className={`h-11 w-full cursor-pointer ${set ? "accent-[var(--primary)]" : "accent-[var(--muted-foreground)] opacity-60"}`}
       />
       <div className="text-muted-foreground flex justify-between text-xs">
         <span>0 · Necesita trabajo</span>

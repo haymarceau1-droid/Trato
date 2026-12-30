@@ -88,12 +88,8 @@ export function ContactButtons({
           {error}
         </p>
       )}
-      {loggedIn ? (
-        <p className="text-muted-foreground text-xs">
-          Revisa el vehículo en persona antes de pagar y nunca des anticipos.
-        </p>
-      ) : (
-        <p className="bg-primary-soft text-foreground flex items-start gap-2 rounded-sm p-3 text-xs">
+      {!loggedIn && (
+        <p className="bg-muted text-foreground flex items-start gap-2 rounded-sm p-3 text-sm">
           <LockIcon className="text-primary mt-0.5 size-4 shrink-0" />
           <span>
             <strong>Inicia sesión gratis</strong> para ver el WhatsApp y el teléfono del vendedor.
@@ -119,7 +115,7 @@ export function MobileContactBar({
 }) {
   const { busy, error, contact } = useContact(listingId, loggedIn);
   return (
-    <div className="sticky-actions border-foreground bg-card fixed inset-x-0 bottom-14 z-30 border-t-2 px-4 py-2 md:hidden">
+    <div className="sticky-actions border-border bg-card fixed inset-x-0 bottom-14 z-30 border-t px-4 py-2 md:hidden">
       <div className="flex items-center gap-3">
         <p className="font-display text-lg leading-none whitespace-nowrap">{price}</p>
         <Button

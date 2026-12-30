@@ -1,4 +1,4 @@
-import { formatKm, formatMXN } from "@/lib/format";
+import { formatKm, formatPrice } from "@/lib/format";
 import { stateName } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -8,7 +8,6 @@ export function ListingPreview({
   title,
   price,
   negotiable,
-  year,
   km,
   city,
   state,
@@ -18,14 +17,12 @@ export function ListingPreview({
   title: string;
   price?: number;
   negotiable?: boolean;
-  year?: number;
   km?: number;
   city?: string;
   state?: string;
   className?: string;
 }) {
   const bits = [
-    year ? String(year) : null,
     km !== undefined && !Number.isNaN(km) ? formatKm(km) : null,
     city || (state ? stateName(state) : null),
   ].filter(Boolean);
@@ -41,20 +38,22 @@ export function ListingPreview({
           </p>
         )}
       </div>
-      <div className="space-y-0.5">
-        <p className={cn("line-clamp-1 font-semibold", !title && "text-muted-foreground")}>
-          {title || "Marca, modelo y año"}
-        </p>
-        <p className="text-muted-foreground line-clamp-1 min-h-5 text-sm">
-          {bits.length ? bits.join(" · ") : "Año · kilometraje · ciudad"}
-        </p>
-        <p className="flex items-baseline gap-2 pt-1">
-          <span className={cn("font-display text-xl", !price && "text-muted-foreground")}>
-            {price && !Number.isNaN(price) ? formatMXN(price) : "$ — MXN"}
+      <div>
+        <p className="flex items-baseline justify-between gap-2">
+          <span
+            className={cn("font-display text-xl leading-tight", !price && "text-muted-foreground")}
+          >
+            {price && !Number.isNaN(price) ? formatPrice(price) : "$ —"}
           </span>
           {negotiable && (
-            <span className="text-muted-foreground text-xs font-semibold">Negociable</span>
+            <span className="text-muted-foreground text-xs font-medium">Negociable</span>
           )}
+        </p>
+        <p className={cn("mt-1 line-clamp-1 font-semibold", !title && "text-muted-foreground")}>
+          {title || "Marca, modelo y año"}
+        </p>
+        <p className="text-muted-foreground mt-0.5 line-clamp-1 min-h-5 text-sm">
+          {bits.length ? bits.join(" · ") : "Kilometraje · ciudad"}
         </p>
       </div>
     </div>

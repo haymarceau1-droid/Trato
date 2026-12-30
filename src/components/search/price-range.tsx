@@ -30,19 +30,22 @@ export function PriceRange({
 
   return (
     <div>
-      <div aria-hidden className="flex h-16 items-end gap-px">
-        {histogram.map((n, i) => {
-          const from = (i / histogram.length) * cap;
-          const inside = from + cap / histogram.length > lo && from < hi;
-          return (
-            <span
-              key={i}
-              className={cn("flex-1 rounded-t-sm", inside ? "bg-primary" : "bg-border")}
-              style={{ height: `${Math.max(4, (n / peak) * 100)}%` }}
-            />
-          );
-        })}
-      </div>
+      {/* Sin datos, una fila de barras planas parecería un error. */}
+      {histogram.some(Boolean) && (
+        <div aria-hidden className="flex h-16 items-end gap-px">
+          {histogram.map((n, i) => {
+            const from = (i / histogram.length) * cap;
+            const inside = from + cap / histogram.length > lo && from < hi;
+            return (
+              <span
+                key={i}
+                className={cn("flex-1 rounded-t-sm", inside ? "bg-primary" : "bg-border")}
+                style={{ height: `${Math.max(4, (n / peak) * 100)}%` }}
+              />
+            );
+          })}
+        </div>
+      )}
 
       <div className="dual-range relative mt-1 h-10">
         <span

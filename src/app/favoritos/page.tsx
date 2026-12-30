@@ -12,8 +12,15 @@ export default async function FavoritesPage() {
   if (!user) redirect("/acceder?next=/favoritos");
   const items = (await getFavoriteListings(user.id)).filter((l) => l.status === "active");
   return (
-    <div className="container-page py-6">
-      <h1 className="mb-6 text-2xl font-extrabold">Favoritos</h1>
+    <div className="container-page py-6 md:py-10">
+      <header className="mb-6">
+        <h1 className="text-3xl leading-tight md:text-4xl">Favoritos</h1>
+        {items.length > 0 && (
+          <p className="text-muted-foreground mt-1">
+            {items.length} {items.length === 1 ? "vehículo guardado" : "vehículos guardados"}
+          </p>
+        )}
+      </header>
       {items.length ? (
         <ListingGrid items={items} favorites={new Set(items.map((i) => i.id))} />
       ) : (

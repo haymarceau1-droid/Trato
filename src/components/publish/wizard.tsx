@@ -19,7 +19,7 @@ import {
   labelOf,
   stateName,
 } from "@/lib/constants";
-import { formatMXN } from "@/lib/format";
+import { formatKm, formatMXN } from "@/lib/format";
 import { photoUrl } from "@/lib/listings/photos";
 import { buildTitle } from "@/lib/listings/title";
 import { detectSuspicious, REVIEW_MESSAGES } from "@/lib/trust/suspicious";
@@ -30,6 +30,7 @@ import { Button, LinkButton } from "@/components/ui/button";
 import { ConditionInput } from "./condition-input";
 import { Combobox } from "@/components/ui/combobox";
 import { ListingPreview } from "./listing-preview";
+import { ShareLinks } from "@/components/listings/share-button";
 import { TypeTiles } from "@/components/ui/type-tiles";
 import { BodyIcon } from "@/components/ui/body-icon";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
@@ -271,11 +272,16 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
     });
   }, jumpToError);
 
+  const title =
+    type && v.brand && v.model && v.year
+      ? buildTitle({ brand: v.brand, model: v.model, year: Number(v.year), version: v.version })
+      : "";
+
   if (done) {
     return (
-      <div ref={topRef} className="mx-auto max-w-lg space-y-5 text-center">
-        <CheckCircle2 className="text-primary mx-auto size-14" aria-hidden />
-        <h1 className="text-2xl font-extrabold">
+      <div ref={topRef} className="mx-auto max-w-lg space-y-6 py-8 text-center">
+        <CheckCircle2 className="text-success mx-auto size-14" aria-hidden />
+        <h1 className="text-3xl leading-tight">
           {edit ? "Listo, guardamos tus cambios" : "Listo, tu anuncio ya está publicado"}
         </h1>
         {done.warnings.length > 0 && (
@@ -297,15 +303,22 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
             Ir a mis anuncios
           </LinkButton>
         </div>
+        {!edit && done.warnings.length === 0 && (
+          <div className="border-border bg-card rounded-md border p-5 text-left">
+            <p className="font-semibold">Compártelo para venderlo más rápido</p>
+            <p className="text-muted-foreground mt-1 text-sm">
+              Mándalo a tus contactos y a los grupos donde se venden autos y motos.
+            </p>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <ShareLinks title={title || "Mi anuncio"} url={`${site.url}${done.path}`} />
+            </div>
+          </div>
+        )}
       </div>
     );
   }
 
   const live = detectSuspicious({ description: v.description ?? "", price: 0, medianPrice: null });
-  const title =
-    type && v.brand && v.model && v.year
-      ? buildTitle({ brand: v.brand, model: v.model, year: Number(v.year), version: v.version })
-      : "";
   const H = edit ? "h2" : "h1";
   const err = (n: Name) => (errors as Record<string, { message?: string } | undefined>)[n]?.message;
   const invalid = (n: Name) => (err(n) ? true : undefined);
@@ -376,12 +389,12 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
       {draftRestored && step === 0 && (
         <p
           role="status"
-          className="bg-primary-soft text-primary mb-4 flex items-center justify-between gap-3 rounded-sm p-3 text-sm"
+          className="bg-muted mb-6 flex flex-col gap-2 rounded-sm p-4 text-sm sm:flex-row sm:items-center sm:justify-between lg:max-w-2xl"
         >
           Recuperamos tu borrador: sigues justo donde te quedaste.
           <button
             type="button"
-            className="font-semibold underline"
+            className="min-h-11 shrink-0 text-left font-semibold underline underline-offset-4 sm:min-h-0"
             onClick={() => {
               localStorage.removeItem(DRAFT_KEY);
               window.location.reload();
@@ -405,7 +418,7 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
         >
           {on(0) && (
             <fieldset className="space-y-3">
-              <legend className="mb-2 text-2xl font-extrabold">
+              <legend className="font-display mb-5 text-3xl leading-tight">
                 ¿Vas a vender un auto o una moto?
               </legend>
               <div className="grid grid-cols-2 gap-3">
@@ -424,9 +437,12 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
                       setValue("vehicle_type", val, { shouldValidate: true });
                       setValue("brand", "");
                       setValue("model", "");
+                      // Con un solo dato en este paso, elegir ya es continuar.
+                      setStep(1);
+                      scrollTop();
                     }}
                     className={cn(
-                      "flex min-h-36 flex-col items-center justify-center gap-3 rounded-md border-2 text-lg font-bold transition-colors",
+                      "flex min-h-36 flex-col items-center justify-center gap-3 rounded-md border text-lg font-bold transition-colors",
                       type === val
                         ? "border-foreground bg-foreground text-background"
                         : "border-border bg-card hover:border-foreground",
@@ -451,7 +467,7 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
 
           {on(1) && (
             <div className="space-y-4">
-              <H className="text-2xl font-extrabold">
+              <H className="text-3xl leading-tight">
                 ¿Cuál es tu {type === "auto" ? "auto" : "moto"}?
               </H>
               <Field label="Marca" error={err("brand")}>
@@ -513,7 +529,7 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
 
           {on(2) && (
             <div className="space-y-4">
-              <H className="text-2xl font-extrabold">Características</H>
+              <H className="text-3xl leading-tight">Características</H>
               <Segmented
                 label="Transmisión"
                 value={v.transmission}
@@ -528,7 +544,15 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
                 error={err("fuel")}
                 onChange={(x) => setValue("fuel", x, { shouldValidate: true })}
               />
-              <Field label="Kilometraje" error={err("mileage_km")}>
+              <Field
+                label="Kilometraje"
+                error={err("mileage_km")}
+                hint={
+                  v.mileage_km && !Number.isNaN(Number(v.mileage_km))
+                    ? formatKm(Number(v.mileage_km))
+                    : undefined
+                }
+              >
                 <Input
                   type="number"
                   inputMode="numeric"
@@ -680,7 +704,7 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
 
           {on(3) && (
             <div className="space-y-4">
-              <H className="text-2xl font-extrabold">Precio y ubicación</H>
+              <H className="text-3xl leading-tight">Precio y ubicación</H>
               <Field
                 label="Precio (MXN)"
                 error={err("price_mxn")}
@@ -699,7 +723,7 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
                 />
               </Field>
               {priceHint && (
-                <p role="status" className="bg-primary-soft text-primary rounded-sm p-3 text-sm">
+                <p role="status" className="bg-muted rounded-sm p-4 text-sm">
                   El precio medio de autos y motos parecidos al tuyo es{" "}
                   <strong>{formatMXN(priceHint)}</strong>. Un precio cercano suele venderse más
                   rápido, y puedes cambiarlo cuando quieras.
@@ -746,7 +770,7 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
 
           {on(4) && (
             <div className="space-y-4">
-              <H className="text-2xl font-extrabold">Agrega fotos</H>
+              <H className="text-3xl leading-tight">Agrega fotos</H>
               <p className="text-muted-foreground text-sm">
                 Un auto o moto con buenas fotos se vende más rápido. Toma el frente, los costados,
                 el interior, el tablero con el kilometraje y el motor, con luz de día. Quitamos la
@@ -771,7 +795,7 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
 
           {on(5) && (
             <div className="space-y-4">
-              <H className="text-2xl font-extrabold">Cuéntale al comprador cómo está</H>
+              <H className="text-3xl leading-tight">Cuéntale al comprador cómo está</H>
               <Field
                 label="Descripción"
                 error={err("description")}
@@ -815,48 +839,67 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
 
           {on(6) && (
             <div className="space-y-4">
-              <H className="text-2xl font-extrabold">Revisa cómo se verá tu anuncio</H>
+              <H className="text-3xl leading-tight">Revisa cómo se verá tu anuncio</H>
               <div className="grid gap-5 sm:grid-cols-[14rem_1fr]">
                 <ListingPreview
                   cover={photos[0]?.url}
                   title={title}
                   price={v.price_mxn ? Number(v.price_mxn) : undefined}
                   negotiable={v.negotiable}
-                  year={v.year ? Number(v.year) : undefined}
                   km={v.mileage_km !== undefined ? Number(v.mileage_km) : undefined}
                   city={v.city}
                   state={v.state}
                 />
-                <ul className="space-y-2 text-sm">
-                  {[
+                <ul className="divide-border border-border divide-y border-y text-sm">
+                  {(
                     [
-                      `${photos.length} ${photos.length === 1 ? "foto" : "fotos"}`,
-                      photos.length >= 5,
-                    ],
-                    [
-                      `${labelOf(TRANSMISSIONS, v.transmission)} · ${labelOf(FUELS, v.fuel)} · ${labelOf(INVOICE_TYPES, v.invoice_type)}`,
-                      true,
-                    ],
-                    [
-                      `Carrocería ${v.body_condition}/100 · mecánica ${v.mechanical_condition}/100`,
-                      v.body_condition !== undefined && v.mechanical_condition !== undefined,
-                    ],
-                    [
-                      (v.description ?? "").trim().length >= 80
-                        ? "Descripción completa"
-                        : "Una descripción más larga genera más confianza",
-                      (v.description ?? "").trim().length >= 80,
-                    ],
-                  ].map(([text, ok]) => (
-                    <li key={String(text)} className="flex items-start gap-2">
-                      <CheckCircle2
-                        className={cn(
-                          "mt-0.5 size-4 shrink-0",
-                          ok ? "text-primary" : "text-muted-foreground/50",
-                        )}
-                        aria-hidden
-                      />
-                      <span className={ok ? undefined : "text-muted-foreground"}>{text}</span>
+                      [
+                        "Datos",
+                        `${labelOf(TRANSMISSIONS, v.transmission)} · ${labelOf(FUELS, v.fuel)} · ${labelOf(INVOICE_TYPES, v.invoice_type)}`,
+                        2,
+                      ],
+                      [
+                        "Estado",
+                        `Carrocería ${v.body_condition}/100 · mecánica ${v.mechanical_condition}/100`,
+                        2,
+                      ],
+                      [
+                        "Precio y lugar",
+                        `${v.price_mxn ? formatMXN(Number(v.price_mxn)) : "—"} · ${v.city ?? ""}`,
+                        3,
+                      ],
+                      [
+                        "Fotos",
+                        photos.length >= 5
+                          ? `${photos.length} fotos`
+                          : `${photos.length} ${photos.length === 1 ? "foto" : "fotos"}. Con 5 o más se entiende mejor el vehículo.`,
+                        4,
+                      ],
+                      [
+                        "Descripción",
+                        (v.description ?? "").trim().length >= 80
+                          ? "Completa"
+                          : "Corta. Una más larga genera más confianza.",
+                        5,
+                      ],
+                    ] as const
+                  ).map(([label, text, target]) => (
+                    <li key={label} className="flex items-center justify-between gap-4 py-2">
+                      <div>
+                        <p className="font-semibold">{label}</p>
+                        <p className="text-muted-foreground">{text}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setStep(target);
+                          scrollTop();
+                        }}
+                        aria-label={`Cambiar ${label.toLowerCase()}`}
+                        className="min-h-11 shrink-0 px-2 font-semibold underline underline-offset-4"
+                      >
+                        Cambiar
+                      </button>
                     </li>
                   ))}
                 </ul>
@@ -899,7 +942,7 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
                     Atrás
                   </Button>
                 )}
-                {step < STEPS.length - 1 ? (
+                {step === 0 && !type ? null : step < STEPS.length - 1 ? (
                   <Button size="lg" className="flex-1" onClick={next}>
                     Continuar
                   </Button>
@@ -920,7 +963,6 @@ export function PublishWizard({ userId, catalog, edit }: Props) {
               title={title}
               price={v.price_mxn ? Number(v.price_mxn) : undefined}
               negotiable={v.negotiable}
-              year={v.year ? Number(v.year) : undefined}
               km={v.mileage_km !== undefined ? Number(v.mileage_km) : undefined}
               city={v.city}
               state={v.state}
