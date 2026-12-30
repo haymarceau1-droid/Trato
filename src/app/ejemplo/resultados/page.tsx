@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 /** Página testigo del listado con anuncios ficticios (sin base de datos). */
 export default function ExampleResultsPage() {
-  const filters = parseFilters("auto", ["nissan"], { precio_max: "350000", transmision: "manual" });
+  const filters = parseFilters("auto", [], { precio_max: "350000" });
   const items = sampleResults();
   return (
     <SearchView

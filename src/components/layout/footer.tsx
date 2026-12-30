@@ -127,6 +127,7 @@ export function Footer() {
               ["/terminos", "Términos"],
               ["/privacidad", "Privacidad"],
               ["/cookies", "Cookies"],
+              ["/creditos", "Créditos de fotos"],
               ["/privacidad#arco", "Derechos ARCO"],
             ].map(([href, label]) => (
               <Link

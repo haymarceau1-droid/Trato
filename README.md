@@ -102,7 +102,7 @@ Antes de lanzar, revisa [`SECURITY.md`](SECURITY.md) (medidas aplicadas y lista 
 
 ### Datos de demo
 
-**Sin claves (recomendado):** pega `supabase/demo.sql` en Supabase → SQL Editor → Run. Crea el usuario `demo@trato.mx` y 30 autos + 15 motos con fotos de relleno, para ver todas las páginas. Se regenera con `npm run demo:sql`.
+**Sin claves (recomendado):** pega `supabase/demo.sql` en Supabase → SQL Editor → Run. Crea el usuario `demo@trato.mx` y 30 autos + 15 motos con fotos reales, para ver todas las páginas. Se regenera con `npm run demo:sql`.
 
 **Con API:**
 
@@ -112,7 +112,7 @@ npm run seed:demo   # 30 autos + 15 motos para el usuario demo@trato.mx
 
 **Cuenta demo con un clic:** `demo.sql` también deja la contraseña `demo-trato-2026` en `demo@trato.mx`. Si defines `NEXT_PUBLIC_DEMO_PASSWORD=demo-trato-2026` (Vercel → Settings → Environment Variables, y redeploy), `/acceder` muestra el botón **Entrar con la cuenta demo**: entras como “Vendedor Demo” con sus 45 anuncios, sin SMS ni correo. Úsalo solo en demos; quítalo (borra la variable) antes de abrir al público, y no cargues `demo.sql` en producción.
 
-Las fotos son imágenes de relleno de `picsum.photos`; no corresponden a los vehículos. Vuelve a ejecutarlo para reiniciar los anuncios demo.
+Las fotos son reales y corresponden al modelo de cada anuncio (`public/demo`, licencia CC BY 2.0, autores en `/creditos` y en `src/lib/demo-photos.ts`). Al borrar la demo, borra también esos archivos y la página de créditos. Vuelve a ejecutarlo para reiniciar los anuncios demo.
 
 ## Scripts
 

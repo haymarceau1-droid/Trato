@@ -4,7 +4,8 @@
  * Alternativa sin claves: pega supabase/demo.sql en el SQL Editor de Supabase (npm run demo:sql lo regenera).
  */
 import { createClient } from "@supabase/supabase-js";
-import { buildDemoRows, demoPhotos } from "./demo-data";
+import { demoPhotos } from "../src/lib/demo-photos";
+import { buildDemoRows } from "./demo-data";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -38,7 +39,9 @@ async function main() {
   const rows = buildDemoRows(userId);
   const { error } = await db.from("listings").insert(rows);
   if (error) throw error;
-  const photos = rows.flatMap((r, n) => demoPhotos(n).map((p) => ({ ...p, listing_id: r.id })));
+  const photos = rows.flatMap((r) =>
+    demoPhotos(Number(r.id.slice(-12))).map((p) => ({ ...p, listing_id: r.id })),
+  );
   const { error: photoErr } = await db.from("listing_photos").insert(photos);
   if (photoErr) throw photoErr;
   console.log(`Listo: ${rows.length} anuncios de demo para ${email}.`);

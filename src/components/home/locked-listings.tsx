@@ -1,10 +1,9 @@
 import { Lock } from "@/components/ui/icons";
 import { LinkButton } from "@/components/ui/button";
-import { brand } from "@/config/brand";
 import { cn } from "@/lib/utils";
 
-// Encuadres de la foto de portada: dan color al mosaico sin mostrar ningún anuncio.
-const CROPS = ["55% 32%", "88% 58%", "38% 30%", "70% 40%"];
+// Fotos de la demo ya desenfocadas en el propio archivo: dan color al mosaico sin mostrar ningún anuncio.
+const BLURRED = [1, 2, 3, 4].map((n) => `/demo/velada-${n}.jpg`);
 
 /**
  * «Recién publicados» para quien no ha iniciado sesión: el aviso ocupa su propio lugar en el mosaico
@@ -29,9 +28,9 @@ export function LockedListings() {
           </LinkButton>
         </div>
       </div>
-      {CROPS.map((position, i) => (
+      {BLURRED.map((src, i) => (
         <div
-          key={position}
+          key={src}
           aria-hidden
           className={cn(
             "bg-muted relative aspect-[4/3] overflow-hidden md:aspect-auto",
@@ -39,16 +38,8 @@ export function LockedListings() {
           )}
         >
           <div
-            className="absolute -inset-4 bg-cover blur-[6px] brightness-[0.65] saturate-150"
-            style={
-              brand.heroImage
-                ? {
-                    backgroundImage: `url(${brand.heroImage})`,
-                    backgroundSize: "360%",
-                    backgroundPosition: position,
-                  }
-                : undefined
-            }
+            className="absolute -inset-4 bg-cover bg-center blur-[6px] brightness-75"
+            style={{ backgroundImage: `url(${src})` }}
           />
           <Lock className="absolute top-4 left-4 size-5 text-white/80" />
         </div>

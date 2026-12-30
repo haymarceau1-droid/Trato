@@ -1,12 +1,11 @@
 import type { Listing } from "@/types";
+import { demoPhotos } from "@/lib/demo-photos";
+import { slugify } from "@/lib/listings/slug";
+import { buildTitle } from "@/lib/listings/title";
 
-/** Imágenes locales de ejemplo (public/ejemplo): no dependen de ningún servicio externo. */
-const photos = (seed: string, shift = 0) =>
-  Array.from({ length: 5 }, (_, i) => ({
-    id: `${seed}-${i}`,
-    position: i,
-    storage_path: `/ejemplo/muestra-${((i + shift) % 5) + 1}.png`,
-  }));
+/** Fotos locales de la demo (public/demo): no dependen de ningún servicio externo. */
+const photos = (listing: number) =>
+  demoPhotos(listing).map((p) => ({ ...p, id: `${listing}-${p.position}` }));
 
 /** Fin de un impulso ficticio (10 días desde ahora) para las páginas de ejemplo. */
 export const sampleBoostEnd = () => new Date(Date.now() + 10 * 864e5).toISOString();
@@ -17,29 +16,29 @@ export const sampleListing = (over: Partial<Listing> = {}): Listing => ({
   user_id: "00000000-0000-4000-8000-00000000d3a0",
   vehicle_type: "auto",
   status: "active",
-  slug: "nissan-versa-2019-advance-monterrey",
-  title: "Nissan Versa 2019 Advance",
-  brand: "Nissan",
-  brand_slug: "nissan",
-  model: "Versa",
-  model_slug: "versa",
-  version: "Advance",
-  year: 2019,
-  color: "Blanco",
+  slug: "jeep-wrangler-2012-sport-monterrey",
+  title: "Jeep Wrangler 2012 Sport",
+  brand: "Jeep",
+  brand_slug: "jeep",
+  model: "Wrangler",
+  model_slug: "wrangler",
+  version: "Sport",
+  year: 2012,
+  color: "Naranja",
   transmission: "manual",
   fuel: "gasolina",
-  mileage_km: 78000,
+  mileage_km: 118000,
   owners_count: 1,
   invoice_type: "original",
   plates_state: "nuevo-leon",
   tenencia_al_corriente: true,
-  body_type: "sedan",
-  doors: 4,
-  engine_liters: 1.6,
-  traction: null,
+  body_type: "suv",
+  doors: 2,
+  engine_liters: 3.6,
+  traction: "4x4",
   moto_type: null,
   engine_cc: null,
-  price_mxn: 215000,
+  price_mxn: 319000,
   boosted_until: null,
   body_condition: 85,
   mechanical_condition: 90,
@@ -48,7 +47,7 @@ export const sampleListing = (over: Partial<Listing> = {}): Listing => ({
   city: "Monterrey",
   city_slug: "monterrey",
   description:
-    "Vendo mi Versa por cambio de unidad. Un solo dueño, siempre con servicio en agencia (último hace 3 meses).\n\n- Factura original y tarjeta de circulación vigente.\n- Llantas nuevas, aire acondicionado funcionando.\n- Sin choques ni detalles mecánicos.\n\nSe puede revisar con tu mecánico de confianza. Trato en lugar público.",
+    "Vendo mi Wrangler por cambio de unidad. Un solo dueño, siempre con servicio en agencia (último hace 3 meses).\n\n- Factura original y tarjeta de circulación vigente.\n- Llantas nuevas, aire acondicionado funcionando.\n- Sin choques ni detalles mecánicos.\n\nSe puede revisar con tu mecánico de confianza. Trato en lugar público.",
   needs_review: false,
   review_reasons: [],
   reports_count: 0,
@@ -56,108 +55,66 @@ export const sampleListing = (over: Partial<Listing> = {}): Listing => ({
   updated_at: new Date().toISOString(),
   expires_at: new Date(Date.now() + 57 * 86_400_000).toISOString(),
   views_count: 128,
-  listing_photos: photos("versa"),
+  listing_photos: photos(29),
   ...over,
 });
 
-export const sampleSimilar = (): Listing[] => [
-  sampleListing({
-    id: "00000000-0000-4000-8000-0000000000a1",
-    title: "Nissan March 2018 Sense",
-    slug: "nissan-march-2018-sense-puebla",
-    model: "March",
-    model_slug: "march",
-    year: 2018,
-    price_mxn: 148000,
-    mileage_km: 82000,
-    city: "Puebla",
-    state: "puebla",
-    city_slug: "puebla",
-    listing_photos: photos("march", 1),
-  }),
-  sampleListing({
-    id: "00000000-0000-4000-8000-0000000000a2",
-    title: "Nissan Sentra 2017 Exclusive",
-    slug: "nissan-sentra-2017-exclusive-guadalajara",
-    model: "Sentra",
-    model_slug: "sentra",
-    year: 2017,
-    price_mxn: 205000,
-    mileage_km: 98000,
-    transmission: "automatica",
-    city: "Guadalajara",
-    state: "jalisco",
-    city_slug: "guadalajara",
-    listing_photos: photos("sentra", 2),
-  }),
-  sampleListing({
-    id: "00000000-0000-4000-8000-0000000000a3",
-    title: "Nissan Kicks 2020 Advance",
-    slug: "nissan-kicks-2020-advance-ciudad-de-mexico",
-    model: "Kicks",
-    model_slug: "kicks",
-    year: 2020,
-    price_mxn: 335000,
-    mileage_km: 54000,
-    body_type: "suv",
-    transmission: "automatica",
-    negotiable: false,
-    city: "Ciudad de México",
-    state: "ciudad-de-mexico",
-    city_slug: "ciudad-de-mexico",
-    listing_photos: photos("kicks", 3),
-  }),
-  sampleListing({
-    id: "00000000-0000-4000-8000-0000000000a4",
-    title: "Nissan NP300 2016 Estaquitas",
-    slug: "nissan-np300-2016-estaquitas-queretaro",
-    model: "NP300",
-    model_slug: "np300",
-    year: 2016,
-    price_mxn: 189000,
-    mileage_km: 142000,
-    body_type: "pickup",
-    city: "Querétaro",
-    state: "queretaro",
-    city_slug: "queretaro",
-    listing_photos: photos("np300", 4),
-  }),
+type Row = [
+  listing: number,
+  brand: string,
+  model: string,
+  year: number,
+  price: number,
+  km: number,
+  body: Listing["body_type"],
+  city: string,
+  state: string,
 ];
 
-/** Doce anuncios ficticios variados para la página testigo de resultados. */
-export const sampleResults = (): Listing[] => {
-  const rows: [string, string, number, number, number, string, string, boolean][] = [
-    ["Nissan", "Versa", 2019, 215000, 78000, "Monterrey", "nuevo-leon", true],
-    ["Nissan", "March", 2018, 148000, 82000, "Puebla", "puebla", false],
-    ["Nissan", "Sentra", 2017, 205000, 98000, "Guadalajara", "jalisco", true],
-    ["Nissan", "Kicks", 2020, 335000, 54000, "Ciudad de México", "ciudad-de-mexico", false],
-    ["Nissan", "NP300", 2016, 189000, 142000, "Querétaro", "queretaro", true],
-    ["Nissan", "Tsuru", 2014, 79000, 190000, "León", "guanajuato", true],
-    ["Nissan", "X-Trail", 2018, 289000, 91000, "Mérida", "yucatan", false],
-    ["Nissan", "Versa", 2021, 259000, 36000, "Tijuana", "baja-california", false],
-    ["Nissan", "Frontier", 2017, 349000, 120000, "Hermosillo", "sonora", true],
-    ["Nissan", "Altima", 2016, 175000, 133000, "Saltillo", "coahuila", true],
-    ["Nissan", "Kicks", 2019, 295000, 61000, "Toluca", "estado-de-mexico", false],
-    ["Nissan", "March", 2020, 169000, 47000, "Veracruz", "veracruz", true],
-  ];
-  return rows.map(([brand, model, year, price, km, city, state, neg], i) =>
-    sampleListing({
-      id: `00000000-0000-4000-8000-0000000001${String(i).padStart(2, "0")}`,
-      brand,
-      model,
-      model_slug: model.toLowerCase().replace(/[^a-z0-9]/g, ""),
-      title: `${brand} ${model} ${year}`,
-      slug: `${brand}-${model}-${year}-${city}`.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-      year,
-      price_mxn: price,
-      mileage_km: km,
-      city,
-      state,
-      city_slug: city.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-      negotiable: neg,
-      // Los dos primeros se muestran como anuncios destacados en la página de ejemplo.
-      boosted_until: i < 2 ? sampleBoostEnd() : null,
-      listing_photos: photos(`r${i}`, i),
-    }),
-  );
+const ROWS: Row[] = [
+  [20, "Mazda", "Mazda 3", 2014, 215000, 99000, "hatchback", "Monterrey", "nuevo-leon"],
+  [29, "Jeep", "Wrangler", 2012, 319000, 118000, "suv", "Puebla", "puebla"],
+  [16, "Toyota", "RAV4", 2014, 265000, 104000, "suv", "Guadalajara", "jalisco"],
+  [21, "Mazda", "CX-5", 2013, 229000, 113000, "suv", "Ciudad de México", "ciudad-de-mexico"],
+  [24, "Honda", "CR-V", 2013, 235000, 116000, "suv", "Querétaro", "queretaro"],
+  [2, "Nissan", "X-Trail", 2015, 239000, 108000, "suv", "León", "guanajuato"],
+  [18, "Kia", "Forte", 2016, 178000, 92000, "sedan", "Mérida", "yucatan"],
+  [10, "Volkswagen", "Golf", 2014, 225000, 94000, "hatchback", "Tijuana", "baja-california"],
+  [4, "Nissan", "NP300", 2016, 259000, 126000, "pickup", "Hermosillo", "sonora"],
+  [9, "Volkswagen", "Jetta", 2014, 189000, 102000, "sedan", "Saltillo", "coahuila"],
+  [17, "Kia", "Rio", 2016, 159000, 86000, "hatchback", "Toluca", "estado-de-mexico"],
+  [28, "Suzuki", "Swift", 2012, 118000, 103000, "hatchback", "Veracruz", "veracruz"],
+];
+
+const fromRow = (
+  [listing, brand, model, year, price, km, body, city, state]: Row,
+  i: number,
+): Listing => {
+  const title = buildTitle({ brand, model, year });
+  return sampleListing({
+    id: `00000000-0000-4000-8000-0000000001${String(i).padStart(2, "0")}`,
+    brand,
+    brand_slug: slugify(brand),
+    model,
+    model_slug: slugify(model),
+    version: null,
+    title,
+    slug: slugify(`${title} ${city}`),
+    year,
+    price_mxn: price,
+    mileage_km: km,
+    body_type: body,
+    city,
+    state,
+    city_slug: slugify(city),
+    negotiable: i % 2 === 0,
+    listing_photos: photos(listing),
+  });
 };
+
+/** Similares al anuncio de ejemplo: cuatro SUV. */
+export const sampleSimilar = (): Listing[] => ROWS.slice(2, 6).map(fromRow);
+
+/** Doce anuncios ficticios para la página testigo de resultados; los dos primeros, destacados. */
+export const sampleResults = (): Listing[] =>
+  ROWS.map((row, i) => ({ ...fromRow(row, i), boosted_until: i < 2 ? sampleBoostEnd() : null }));

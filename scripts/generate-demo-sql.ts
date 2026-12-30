@@ -4,7 +4,8 @@
  * Uso: npm run demo:sql
  */
 import { writeFileSync } from "node:fs";
-import { buildDemoRows, demoPhotos } from "./demo-data";
+import { demoPhotos } from "../src/lib/demo-photos";
+import { buildDemoRows } from "./demo-data";
 
 const USER_ID = "00000000-0000-4000-8000-00000000d3a0";
 const q = (v: unknown): string =>
@@ -15,6 +16,7 @@ const q = (v: unknown): string =>
       : `'${String(v).replace(/'/g, "''")}'`;
 
 const rows = buildDemoRows(USER_ID);
+const photoCount = rows.reduce((n, r) => n + demoPhotos(Number(r.id.slice(-12))).length, 0);
 // Autos y motos tienen campos distintos: se usa la unión de columnas (lo que falta va como null).
 const DEMO_PASSWORD = "demo-trato-2026";
 const cols = [...new Set(rows.flatMap((r) => Object.keys(r)))];
@@ -53,12 +55,14 @@ const sql = [
   "",
   "insert into public.listing_photos (listing_id, storage_path, position) values",
   rows
-    .flatMap((r, n) =>
-      demoPhotos(n).map((p) => `  ('${r.id}', ${q(p.storage_path)}, ${p.position})`),
+    .flatMap((r) =>
+      demoPhotos(Number(r.id.slice(-12))).map(
+        (p) => `  ('${r.id}', ${q(p.storage_path)}, ${p.position})`,
+      ),
     )
     .join(",\n") + ";",
   "",
 ].join("\n");
 
 writeFileSync("supabase/demo.sql", sql);
-console.log(`supabase/demo.sql: ${rows.length} anuncios (${rows.length * 4} fotos)`);
+console.log(`supabase/demo.sql: ${rows.length} anuncios (${photoCount} fotos)`);
