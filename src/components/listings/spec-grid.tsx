@@ -24,12 +24,14 @@ export function KeyFacts({ l }: { l: Listing }) {
   return (
     <dl
       aria-label="Datos clave"
-      className="border-border bg-border grid grid-cols-2 gap-px overflow-hidden rounded-md border sm:grid-cols-4"
+      className="border-border grid grid-cols-2 gap-x-6 gap-y-5 border-y py-6 sm:grid-cols-4"
     >
       {facts.map(([k, v]) => (
-        <div key={k} className="bg-card p-4">
+        <div key={k} className="min-w-0">
           <dt className="text-muted-foreground text-sm">{k}</dt>
-          <dd className="font-display mt-0.5 text-xl leading-tight">{v || "—"}</dd>
+          <dd className="font-display mt-1 text-2xl leading-none whitespace-nowrap max-[359px]:text-xl xl:text-3xl">
+            {v || "—"}
+          </dd>
         </div>
       ))}
     </dl>

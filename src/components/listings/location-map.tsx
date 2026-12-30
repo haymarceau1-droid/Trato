@@ -35,7 +35,7 @@ export function LocationMap({ l }: { l: Pick<Listing, "state" | "city" | "vehicl
   const kind = l.vehicle_type === "moto" ? "motos" : "autos";
 
   return (
-    <div className="border-border bg-card grid gap-4 rounded-md border p-4 sm:grid-cols-[minmax(0,16rem)_1fr] sm:items-center">
+    <div className="grid gap-6 sm:grid-cols-[1.3fr_1fr] sm:items-center">
       <svg
         viewBox={MAP_VIEWBOX}
         role="img"
@@ -48,7 +48,7 @@ export function LocationMap({ l }: { l: Pick<Listing, "state" | "city" | "vehicl
             d={MAP_PATHS[s.slug]}
             fillRule="evenodd"
             className={s.slug === l.state ? "fill-primary" : "fill-border"}
-            stroke="var(--card)"
+            stroke="var(--background)"
             strokeWidth={1.2}
             strokeLinejoin="round"
           />
@@ -56,7 +56,7 @@ export function LocationMap({ l }: { l: Pick<Listing, "state" | "city" | "vehicl
         {pin && (
           <g transform={`translate(${pin[0]} ${pin[1]})`}>
             <circle r={26} className="fill-foreground/15" />
-            <circle r={11} className="fill-foreground" stroke="var(--card)" strokeWidth={4} />
+            <circle r={11} className="fill-foreground" stroke="var(--background)" strokeWidth={4} />
           </g>
         )}
       </svg>

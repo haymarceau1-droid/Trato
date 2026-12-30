@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { MagnifyingGlass as Search } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Toggle } from "@/components/ui/toggle";
+import { MX_STATES } from "@/lib/constants";
+import { buildUrl, parseFilters } from "@/lib/listings/filters-url";
 import { Combobox, type ComboItem } from "@/components/ui/combobox";
 
 /** Buscador de la portada: tipo de vehículo, campo con sugerencias y botón. */
@@ -12,6 +14,7 @@ export function SearchBox({ className }: { className?: string }) {
   const router = useRouter();
   const [type, setType] = useState<"autos" | "motos">("autos");
   const [q, setQ] = useState("");
+  const [state, setState] = useState("");
   const [items, setItems] = useState<ComboItem[]>([]);
 
   // Sugerencias del catálogo mientras escribe (con pausa breve para no pedir en cada tecla).
@@ -32,7 +35,13 @@ export function SearchBox({ className }: { className?: string }) {
   }, [q, type]);
 
   const go = (text: string) =>
-    router.push(text.trim() ? `/${type}?q=${encodeURIComponent(text.trim())}` : `/${type}`);
+    router.push(
+      buildUrl({
+        ...parseFilters(type === "autos" ? "auto" : "moto"),
+        q: text.trim() || undefined,
+        state: state || undefined,
+      }),
+    );
 
   return (
     <form
@@ -43,7 +52,8 @@ export function SearchBox({ className }: { className?: string }) {
         go(q);
       }}
     >
-      <div className="border-border bg-card text-foreground space-y-3 rounded-md border p-3 shadow-xl sm:p-4">
+      {/* Una sola barra clara sobre la foto; en móvil se apila. */}
+      <div className="theme-light bg-card text-foreground divide-border flex flex-col gap-2 rounded-md p-2 md:flex-row md:items-stretch md:gap-0">
         <Toggle
           label="Tipo de vehículo"
           value={type}
@@ -52,31 +62,43 @@ export function SearchBox({ className }: { className?: string }) {
             { value: "motos", label: "Motos" },
           ]}
           onChange={setType}
+          className="md:[&>button]:min-h-12"
         />
-        <div className="flex flex-col gap-2 sm:flex-row">
-          <div className="border-border bg-background focus-within:border-foreground min-w-0 flex-1 rounded-sm border transition-colors">
-            <Combobox
-              label="Buscar"
-              filter={false}
-              minChars={2}
-              inputMode="search"
-              value={q}
-              items={items}
-              onChange={setQ}
-              onSelect={(it) => go(it.label)}
-              placeholder={
-                type === "autos"
-                  ? "Marca, modelo o año. Ej. Versa 2019"
-                  : "Marca o modelo. Ej. Italika FT150"
-              }
-              className="min-h-14 border-0 bg-transparent px-4"
-            />
-          </div>
-          <Button type="submit" size="lg" className="min-h-14 px-8">
-            <Search className="size-5" aria-hidden />
-            Buscar
-          </Button>
+        <div className="min-w-0 flex-1">
+          <Combobox
+            label="Buscar"
+            filter={false}
+            minChars={2}
+            inputMode="search"
+            value={q}
+            items={items}
+            onChange={setQ}
+            onSelect={(it) => go(it.label)}
+            placeholder={
+              type === "autos"
+                ? "Marca, modelo o año. Ej. Versa 2019"
+                : "Marca o modelo. Ej. Italika FT150"
+            }
+            className="min-h-14 border-0 bg-transparent px-4 md:text-lg"
+          />
         </div>
+        <select
+          aria-label="Estado"
+          value={state}
+          onChange={(e) => setState(e.target.value)}
+          className="select-caret border-border hidden min-h-14 w-56 border-l bg-transparent pr-10 pl-4 lg:block"
+        >
+          <option value="">Todo México</option>
+          {MX_STATES.map((s) => (
+            <option key={s.slug} value={s.slug}>
+              {s.name}
+            </option>
+          ))}
+        </select>
+        <Button type="submit" size="lg" className="min-h-14 md:px-9">
+          <Search className="size-5" aria-hidden />
+          Buscar
+        </Button>
       </div>
     </form>
   );

@@ -8,15 +8,15 @@ import { site } from "@/config/site";
 export function SafetyCard() {
   return (
     <aside
-      className="border-border bg-card overflow-hidden rounded-md border"
+      className="bg-foreground text-background rounded-md p-6 md:p-10"
       aria-label="Consejos anti-estafa y responsabilidad"
     >
-      <div className="p-5 md:p-7">
-        <h2 className="text-2xl">Antes de dar un peso</h2>
+      <div>
+        <h2 className="title-lg">Antes de dar un peso</h2>
         <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
           {tList("scam.items").map((i) => (
             <li key={i} className="flex items-start gap-3">
-              <Check weight="bold" className="text-success mt-0.5 size-5 shrink-0" aria-hidden />
+              <Check weight="bold" className="text-primary mt-0.5 size-5 shrink-0" aria-hidden />
               {i}
             </li>
           ))}
@@ -38,13 +38,13 @@ export function SafetyCard() {
           </Link>
         </p>
       </div>
-      <div className="border-border border-t p-5 text-sm md:px-7">
+      <div className="border-background/20 mt-6 border-t pt-6 text-sm">
         <p className="font-semibold">En {brand.name} no hay lugar para las estafas</p>
-        <p className="text-muted-foreground mt-1.5 max-w-prose leading-relaxed">
+        <p className="mt-1.5 max-w-prose leading-relaxed opacity-80">
           Revisamos los reportes y retiramos los anuncios sospechosos. {brand.name} solo conecta a
           quien vende con quien compra: no participa en la compraventa ni en los pagos, y no puede
           ser responsable de lo que acuerdes o pagues fuera de la plataforma. Más detalles en los{" "}
-          <Link href="/terminos" className="text-foreground underline underline-offset-4">
+          <Link href="/terminos" className="underline underline-offset-4">
             términos de uso
           </Link>
           .

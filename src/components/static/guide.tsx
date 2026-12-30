@@ -24,7 +24,7 @@ export function Guide({
   return (
     <article className="container-page py-8 md:py-12">
       <header className="max-w-3xl">
-        <h1 className="text-4xl leading-[1.05] md:text-5xl">{title}</h1>
+        <h1 className="title-xl">{title}</h1>
         <p className="text-muted-foreground mt-4 text-lg">{intro}</p>
       </header>
 

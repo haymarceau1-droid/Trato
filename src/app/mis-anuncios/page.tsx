@@ -21,7 +21,7 @@ export default async function MyListingsPage() {
     <div className="container-page max-w-4xl py-6 md:py-10">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl leading-tight md:text-4xl">Mis anuncios</h1>
+          <h1 className="title-lg">Mis anuncios</h1>
           <p className="text-muted-foreground mt-1">
             {active} de {site.maxActivePerUser} anuncios activos
             {views > 0 && ` · ${views.toLocaleString("es-MX")} visitas en total`}
