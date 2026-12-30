@@ -1,18 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  HandCoins,
-  Handshake,
-  ImageSquare,
-  MapPin,
-  Phone,
-  Receipt,
-  ShieldCheck,
-} from "@/components/ui/icons";
+import { HandCoins, MapPin, Receipt, ShieldCheck } from "@/components/ui/icons";
 import { brand } from "@/config/brand";
 import { site } from "@/config/site";
-import { PRICE_RANGES } from "@/lib/constants";
-import { buildUrl, parseFilters } from "@/lib/listings/filters-url";
 import { MexicoFlag } from "@/components/ui/mexico-flag";
 import { Faq } from "@/components/ui/faq";
 import { Comparison } from "@/components/home/comparison";
@@ -29,7 +19,7 @@ import {
   getUser,
 } from "@/lib/listings/queries";
 import { EmptyState } from "@/components/ui/empty-state";
-import { LinkButton, buttonClass } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/button";
 import { LockedListings } from "@/components/home/locked-listings";
 import { ListingGrid } from "@/components/listings/listing-card";
 import { SearchBox } from "@/components/listings/search-box";
@@ -95,17 +85,14 @@ const STEPS = [
   [
     "Publica tu auto o moto",
     "Sube las fotos, elige marca y modelo, pon el precio. Son siete pasos cortos y tu borrador se guarda solo.",
-    ImageSquare,
   ],
   [
     "Te escriben por WhatsApp",
     "Solo quien inicia sesión ve tu contacto. Tu número nunca aparece en Google ni en el anuncio.",
-    Phone,
   ],
   [
     "Revisan el vehículo contigo",
     "Prueba de manejo en un lugar público, papeles a la vista y pago al entregar. Sin anticipos.",
-    Handshake,
   ],
 ] as const;
 
@@ -119,7 +106,6 @@ export default async function Home() {
     getTypeCounts(),
   ]);
   const favorites = await getFavoriteIds(user?.id);
-  const typeFilters = { auto: parseFilters("auto"), moto: parseFilters("moto") };
 
   return (
     <>
@@ -218,7 +204,7 @@ export default async function Home() {
           </h2>
           <Link
             href="/autos"
-            className="text-sm font-semibold underline underline-offset-4"
+            className="shrink-0 text-sm font-semibold underline underline-offset-4"
             aria-label="Ver todos los vehículos publicados"
           >
             <span className="md:hidden">Ver todos</span>
@@ -241,65 +227,48 @@ export default async function Home() {
 
       <VehicleDoors counts={typeCounts} />
 
-      {/* Presupuesto */}
-      <section className="container-page pb-12 md:pb-16" aria-labelledby="presupuesto">
-        <h2 id="presupuesto" className="mb-4 text-2xl">
-          Autos por presupuesto
-        </h2>
-        <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-          {PRICE_RANGES.map((r) => (
-            <li key={r.label}>
-              <Link
-                href={buildUrl({
-                  ...typeFilters.auto,
-                  priceMin: "min" in r ? r.min : undefined,
-                  priceMax: "max" in r ? r.max : undefined,
-                })}
-                className={buttonClass(
-                  { variant: "outline" },
-                  "w-full px-2 text-[13px] whitespace-nowrap sm:w-auto sm:px-4 sm:text-sm",
-                )}
-              >
-                {r.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Explore
+        brands={{ autos: logoBrands("auto", 18), motos: logoBrands("moto") }}
+        counts={stateCounts}
+      />
 
       <Comparison />
 
-      {/* Cómo funciona */}
-      <section className="container-page py-12 md:py-16" aria-labelledby="como">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 id="como" className="text-3xl md:text-4xl">
-              Cómo funciona
+      {/* Vender: los tres pasos y la invitación en un solo panel */}
+      <section className="container-page py-6 md:py-8" aria-labelledby="vender">
+        <div className="bg-foreground text-background grid gap-8 rounded-md p-6 md:p-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16 lg:p-14">
+          <div>
+            <h2 id="vender" className="text-3xl leading-tight md:text-5xl">
+              Vende el tuyo en tres pasos
             </h2>
-            <p className="text-muted-foreground mt-3 max-w-sm text-lg">
-              De la foto al trato en tres pasos, sin intermediarios ni comisiones.
+            <p className="mt-3 max-w-sm opacity-75 md:text-lg">
+              Gratis, sin comisión y sin intermediarios. Lo pausas o lo borras cuando quieras.
             </p>
-            <LinkButton href="/publicar" size="lg" className="mt-6">
-              Publicar mi vehículo
-            </LinkButton>
+            <div className="mt-6 flex flex-col items-start gap-2">
+              <LinkButton href="/publicar" size="lg" className="w-full sm:w-auto">
+                Publicar mi vehículo
+              </LinkButton>
+              <Link
+                href="/estimar"
+                className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
+              >
+                Estimar primero el precio
+              </Link>
+            </div>
           </div>
-          <ol className="divide-border border-border divide-y border-y">
-            {STEPS.map(([title, text, Icon], i) => (
-              <li key={title} className="flex gap-5 py-6 md:gap-8 md:py-8">
+          <ol className="divide-background/15 divide-y">
+            {STEPS.map(([title, text], i) => (
+              <li key={title} className="flex gap-5 py-5 first:pt-0 last:pb-0 md:gap-8 md:py-6">
                 <span
                   aria-hidden
-                  className="font-display text-primary w-8 shrink-0 text-4xl leading-none md:w-12 md:text-6xl"
+                  className="font-display text-primary w-7 shrink-0 text-4xl leading-none md:w-10 md:text-5xl"
                 >
                   {i + 1}
                 </span>
-                <div className="flex-1">
-                  <h3 className="text-2xl leading-tight">{title}</h3>
-                  <p className="text-muted-foreground mt-2 max-w-prose">{text}</p>
+                <div>
+                  <h3 className="text-xl leading-tight md:text-2xl">{title}</h3>
+                  <p className="mt-1.5 max-w-prose opacity-75">{text}</p>
                 </div>
-                <Icon
-                  className="text-muted-foreground hidden size-7 shrink-0 sm:block"
-                  aria-hidden
-                />
               </li>
             ))}
           </ol>
@@ -311,14 +280,18 @@ export default async function Home() {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 id="seguro" className="max-w-2xl text-3xl md:text-4xl">
-              Comprar un usado con tranquilidad: cuatro hábitos
+              Cuatro hábitos para comprar sin sustos
             </h2>
             <p className="text-muted-foreground mt-3 max-w-xl">
               Son los que más dinero ahorran a quien compra un auto o una moto. Los recordamos en
               cada anuncio.
             </p>
           </div>
-          <LinkButton href="/consejos" variant="outline" className="self-start md:self-auto">
+          <LinkButton
+            href="/consejos"
+            variant="outline"
+            className="shrink-0 self-start md:self-auto"
+          >
             Leer la guía completa
           </LinkButton>
         </div>
@@ -351,27 +324,6 @@ export default async function Home() {
           ))}
         </ul>
       </section>
-
-      {/* Vender */}
-      <section className="container-page py-6">
-        <div className="bg-foreground text-background flex flex-col gap-6 rounded-md p-6 md:flex-row md:items-center md:justify-between md:p-10">
-          <div>
-            <h2 className="text-3xl leading-tight md:text-4xl">¿Vas a vender tu auto o moto?</h2>
-            <p className="mt-2 max-w-lg opacity-80">
-              Es gratis, sin comisión y puedes pausarlo o borrarlo cuando quieras. Hasta{" "}
-              {site.maxActivePerUser} anuncios activos por persona.
-            </p>
-          </div>
-          <LinkButton href="/publicar" size="lg" className="shrink-0">
-            Publicar mi vehículo
-          </LinkButton>
-        </div>
-      </section>
-
-      <Explore
-        brands={{ autos: logoBrands("auto", 18), motos: logoBrands("moto") }}
-        counts={stateCounts}
-      />
 
       {/* FAQ */}
       <section className="py-12 md:py-16" aria-labelledby="faq">

@@ -76,6 +76,13 @@ export const PRICE_RANGES = [
   { label: "Más de $350,000", min: 350000 },
 ] as const;
 
+export const MOTO_PRICE_RANGES = [
+  { label: "Hasta $30,000", max: 30000 },
+  { label: "$30,000 – $60,000", min: 30000, max: 60000 },
+  { label: "$60,000 – $120,000", min: 60000, max: 120000 },
+  { label: "Más de $120,000", min: 120000 },
+] as const;
+
 export const labelOf = (list: readonly { value: string; label: string }[], v?: string | null) =>
   list.find((i) => i.value === v)?.label ?? v ?? "";
 

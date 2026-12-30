@@ -31,7 +31,7 @@ export function MexicoMap({ counts, kind }: { counts: Record<string, number>; ki
   const activeCount = active ? (counts[active] ?? 0) : 0;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+    <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] lg:items-center">
       <div>
         <svg
           viewBox={MAP_VIEWBOX}

@@ -2,133 +2,88 @@ import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { BodyIcon } from "@/components/ui/body-icon";
 import { buttonClass } from "@/components/ui/button";
-import { BrandLogo } from "@/components/ui/brand-logo";
-import { BODY_TYPES, MOTO_TYPES } from "@/lib/constants";
-import { logoBrands } from "@/lib/brand-picks";
+import { BODY_TYPES, MOTO_PRICE_RANGES, MOTO_TYPES, PRICE_RANGES } from "@/lib/constants";
 import { buildUrl, parseFilters } from "@/lib/listings/filters-url";
-import { slugify } from "@/lib/listings/slug";
-import { cn } from "@/lib/utils";
 
 const DOORS = [
-  {
-    type: "auto",
-    href: "/autos",
-    title: "Autos",
-    cta: "Ver autos",
-    tagline: "Sedanes, SUV y pickups.",
-    icon: "sedan",
-    types: BODY_TYPES,
-    dark: false,
-  },
-  {
-    type: "moto",
-    href: "/motos",
-    title: "Motos",
-    cta: "Ver motos",
-    tagline: "Scooters, deportivas y de trabajo.",
-    icon: "chopper",
-    types: MOTO_TYPES,
-    dark: true,
-  },
+  { type: "auto", href: "/autos", title: "Autos", types: BODY_TYPES, prices: PRICE_RANGES },
+  { type: "moto", href: "/motos", title: "Motos", types: MOTO_TYPES, prices: MOTO_PRICE_RANGES },
 ] as const;
 
-/**
- * Dos paneles tipo cartel: al pasar el ratón el panel se ensancha, se marca con el rojo de la marca y aparecen los tipos.
- * Todo el panel es un enlace; los tipos y marcas son accesos directos por encima.
- */
+const tile =
+  "border-border hover:border-foreground active:bg-muted flex h-full min-h-20 flex-col items-center justify-center gap-1.5 rounded-sm border px-1 py-2.5 text-center text-xs leading-tight font-semibold transition-colors sm:min-h-24 sm:text-sm";
+
+/** Dos paneles gemelos, autos y motos: se entra por tipo o por presupuesto con un solo toque. */
 export function VehicleDoors({ counts }: { counts: { auto: number; moto: number } }) {
   return (
-    <section className="container-page pb-14" aria-label="Autos y motos">
-      <div className="grid grid-cols-2 gap-3 md:flex md:h-[30rem] md:flex-row">
+    <section className="container-page pb-12 md:pb-16" aria-label="Autos y motos">
+      <div className="grid gap-4 lg:grid-cols-2">
         {DOORS.map((d) => {
           const base = parseFilters(d.type);
           const n = counts[d.type];
           return (
-            <article
-              key={d.type}
-              className={cn(
-                "group/panel relative isolate flex min-h-[14rem] flex-1 flex-col justify-between overflow-hidden rounded-md border p-4 transition-[flex-grow,border-color] duration-500 ease-out md:min-h-0 md:p-8",
-                "hover:border-primary focus-within:border-primary md:focus-within:grow-[1.45] md:hover:grow-[1.45]",
-                d.dark
-                  ? "theme-dark bg-background text-foreground border-border"
-                  : "border-border bg-card text-foreground",
-              )}
-            >
-              <div className="flex flex-col items-start gap-2 md:flex-row md:justify-between md:gap-4">
-                <h2 className="text-[2.1rem] leading-[0.85] uppercase md:text-8xl">
-                  <Link
-                    href={d.href}
-                    className="after:absolute after:inset-0 after:z-0 focus-visible:outline-none"
-                  >
+            <article key={d.type} className="border-border bg-card rounded-md border p-4 sm:p-7">
+              <div className="mb-5 flex items-baseline justify-between gap-4">
+                <h2 className="text-3xl leading-none md:text-4xl">
+                  <Link href={d.href} className="hover:underline">
                     {d.title}
                   </Link>
                 </h2>
                 {n > 0 && (
-                  <p className="md:text-right">
-                    <span className="font-display block text-3xl leading-none md:text-5xl">
+                  <p className="text-muted-foreground text-sm">
+                    <span className="text-foreground font-semibold">
                       {n.toLocaleString("es-MX")}
-                    </span>
-                    <span className="text-sm opacity-70">disponibles</span>
+                    </span>{" "}
+                    en venta
                   </p>
                 )}
               </div>
 
-              <div className="relative z-10 space-y-5">
-                <p className="max-w-[15rem] text-sm leading-snug font-medium md:text-lg">
-                  {d.tagline}
-                </p>
-
-                <ul
-                  aria-label={`Tipos de ${d.title.toLowerCase()}`}
-                  className="hidden flex-wrap gap-1.5 transition-opacity duration-300 md:flex md:opacity-0 md:group-focus-within/panel:opacity-100 md:group-hover/panel:opacity-100 [@media(hover:none)]:md:opacity-100"
-                >
-                  {d.types.slice(0, 6).map((t, i) => (
-                    <li key={t.value} className={i >= 4 ? "hidden md:block" : undefined}>
-                      <Link
-                        href={buildUrl({ ...base, body: t.value })}
-                        className="border-border bg-card/50 hover:border-foreground inline-flex min-h-11 items-center gap-1.5 rounded-sm border px-2.5 text-sm font-semibold"
-                      >
-                        <BodyIcon value={t.value} className="h-4 w-6" />
-                        {t.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="flex items-end justify-between gap-4">
-                  <ul
-                    aria-label={`Marcas de ${d.title.toLowerCase()}`}
-                    className="hidden flex-wrap items-center gap-x-4 gap-y-2 opacity-70 md:flex"
-                  >
-                    {logoBrands(d.type, 5).map((name, i) => (
-                      <li
-                        key={name}
-                        title={name}
-                        className={i >= 3 ? "hidden md:block" : undefined}
-                      >
-                        <Link
-                          href={buildUrl({ ...base, brand: slugify(name) })}
-                          className="flex size-11 items-center justify-center hover:opacity-100"
-                        >
-                          <BrandLogo name={name} className="size-6" />
-                          <span className="sr-only">{name}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href={d.href}
-                    className={buttonClass(
-                      {},
-                      "w-full shrink-0 justify-between md:min-h-12 md:w-auto md:justify-center md:px-6 md:text-base",
-                    )}
-                  >
-                    <span className="md:hidden">Ver</span>
-                    <span className="hidden md:inline">{d.cta}</span>
-                    <ArrowUpRight className="size-5" aria-hidden />
+              <ul
+                aria-label={`Tipos de ${d.title.toLowerCase()}`}
+                className="grid grid-cols-4 gap-2 max-[359px]:grid-cols-2"
+              >
+                {d.types.map((t) => (
+                  <li key={t.value}>
+                    <Link href={buildUrl({ ...base, body: t.value })} className={tile}>
+                      <BodyIcon value={t.value} className="h-7 w-10 sm:h-9 sm:w-12" />
+                      {t.label}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href={d.href} className={tile}>
+                    <span className="grid h-7 place-items-center sm:h-9">
+                      <ArrowUpRight className="text-primary size-6" aria-hidden />
+                    </span>
+                    Ver {d.type === "auto" ? "todos" : "todas"}
+                    <span className="sr-only">
+                      {d.type === "auto" ? " los autos" : " las motos"}
+                    </span>
                   </Link>
-                </div>
-              </div>
+                </li>
+              </ul>
+
+              <h3 className="mt-6 mb-2 font-sans! text-sm font-semibold">Por presupuesto</h3>
+              <ul className="grid grid-cols-2 gap-2">
+                {d.prices.map((r) => (
+                  <li key={r.label}>
+                    <Link
+                      href={buildUrl({
+                        ...base,
+                        priceMin: "min" in r ? r.min : undefined,
+                        priceMax: "max" in r ? r.max : undefined,
+                      })}
+                      className={buttonClass(
+                        { variant: "outline" },
+                        "w-full px-1 text-[13px] whitespace-nowrap max-[359px]:text-[11px] sm:text-sm",
+                      )}
+                    >
+                      {r.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </article>
           );
         })}

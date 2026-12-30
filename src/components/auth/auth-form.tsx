@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { safeNext } from "@/lib/safe-next";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { GoogleIcon } from "@/components/ui/google-icon";
 import { Field, Input } from "@/components/ui/field";
+import { Toggle } from "@/components/ui/toggle";
 
 // El cliente de Supabase pesa ~100 KB: se descarga al usarlo, no al abrir la página.
 const supabase = async () => (await import("@/lib/supabase/client")).createClient();
@@ -37,7 +37,7 @@ export function AuthForm({ next }: { next: string }) {
       setError(
         e instanceof Error
           ? e.message
-          : "No se guardó nada raro: solo falló el intento. Vuelve a probar.",
+          : "No pudimos completar el acceso. Intenta de nuevo en un momento.",
       );
     } finally {
       setBusy(false);
@@ -133,30 +133,19 @@ export function AuthForm({ next }: { next: string }) {
         <span className="bg-border h-px flex-1" />o con tu celular o correo
         <span className="bg-border h-px flex-1" />
       </p>
-      <div
-        role="tablist"
-        aria-label="Método de acceso"
-        className="bg-muted grid grid-cols-2 rounded-sm p-1"
-      >
-        {(["phone", "email"] as const).map((m) => (
-          <button
-            key={m}
-            role="tab"
-            type="button"
-            aria-selected={mode === m}
-            onClick={() => {
-              setMode(m);
-              setError(null);
-            }}
-            className={cn(
-              "min-h-10 rounded-sm text-sm font-semibold",
-              mode === m ? "bg-card shadow-sm" : "text-muted-foreground",
-            )}
-          >
-            {m === "phone" ? "Celular" : "Correo"}
-          </button>
-        ))}
-      </div>
+      <Toggle
+        label="Método de acceso"
+        value={mode}
+        options={[
+          { value: "phone", label: "Celular" },
+          { value: "email", label: "Correo" },
+        ]}
+        onChange={(m) => {
+          setMode(m);
+          setError(null);
+        }}
+        className="flex"
+      />
 
       {mode === "phone" && !e164 && (
         <form
@@ -186,7 +175,7 @@ export function AuthForm({ next }: { next: string }) {
             </div>
           </Field>
           <Button type="submit" size="lg" className="w-full" disabled={busy}>
-            Enviar código
+            {busy ? "Enviando…" : "Enviar código"}
           </Button>
         </form>
       )}
@@ -246,7 +235,7 @@ export function AuthForm({ next }: { next: string }) {
             />
           </Field>
           <Button type="submit" size="lg" className="w-full" disabled={busy}>
-            Enviar enlace
+            {busy ? "Enviando…" : "Enviar enlace"}
           </Button>
         </form>
       )}

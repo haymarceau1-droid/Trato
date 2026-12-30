@@ -1,4 +1,4 @@
-import { formatMXN } from "@/lib/format";
+import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 type Verdict = { label: string; tone: "good" | "avg" | "high" | "low" };
@@ -46,7 +46,7 @@ export function PriceGauge({ price, median }: { price: number; median: number })
             {v.label}
           </p>
           <p className="text-muted-foreground text-sm">
-            {diff} ({formatMXN(median)})
+            {diff} ({formatPrice(median)})
           </p>
         </div>
       </div>

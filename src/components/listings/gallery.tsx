@@ -51,11 +51,13 @@ export function Gallery({ photos, title }: { photos: string[]; title: string }) 
     <div className="space-y-2">
       <div
         className={cn(
-          full ? "fixed inset-0 z-50 flex flex-col justify-center bg-black" : "relative",
+          full
+            ? "fixed inset-0 z-50 flex flex-col justify-center bg-black"
+            : "relative -mx-4 md:mx-0",
         )}
         {...(full ? { role: "dialog", "aria-modal": true, "aria-label": "Galería de fotos" } : {})}
       >
-        <div ref={emblaRef} className={cn("overflow-hidden", !full && "rounded-md")}>
+        <div ref={emblaRef} className={cn("overflow-hidden", !full && "md:rounded-md")}>
           <div className="flex">
             {photos.map((src, i) => (
               <div
@@ -85,7 +87,7 @@ export function Gallery({ photos, title }: { photos: string[]; title: string }) 
               type="button"
               onClick={prev}
               aria-label="Foto anterior"
-              className="absolute top-1/2 left-2 grid size-11 -translate-y-1/2 place-items-center rounded-sm bg-black/50 text-white"
+              className="absolute top-1/2 left-2 grid size-11 -translate-y-1/2 place-items-center rounded-sm bg-black/50 text-white transition-colors hover:bg-black/75 max-md:hidden"
             >
               <ChevronLeft />
             </button>
@@ -93,7 +95,7 @@ export function Gallery({ photos, title }: { photos: string[]; title: string }) 
               type="button"
               onClick={next}
               aria-label="Foto siguiente"
-              className="absolute top-1/2 right-2 grid size-11 -translate-y-1/2 place-items-center rounded-sm bg-black/50 text-white"
+              className="absolute top-1/2 right-2 grid size-11 -translate-y-1/2 place-items-center rounded-sm bg-black/50 text-white transition-colors hover:bg-black/75 max-md:hidden"
             >
               <ChevronRight />
             </button>

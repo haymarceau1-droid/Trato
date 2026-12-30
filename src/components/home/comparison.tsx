@@ -1,32 +1,8 @@
-import { Car, Check, Flag, Gauge, ShieldCheck } from "@/components/ui/icons";
+import { Check } from "@/components/ui/icons";
 import { FacebookIcon } from "@/components/ui/facebook-icon";
-import { LinkButton } from "@/components/ui/button";
 import { brand } from "@/config/brand";
 
 type Cell = { ok?: boolean; text: string; short?: string };
-const BENEFITS = [
-  [
-    ShieldCheck,
-    "Vendedores más confiables",
-    "Los vendedores confirman su celular por SMS y lo ves con un distintivo en su perfil.",
-  ],
-  [
-    Gauge,
-    "Sabes cómo está antes de ir",
-    "Cada anuncio trae la calificación del vendedor de 0 a 100 para carrocería y mecánica.",
-  ],
-  [
-    Flag,
-    "Anuncios moderados",
-    "Detectamos precios sospechosos, anticipos y teléfonos en la descripción, y revisamos cada reporte.",
-  ],
-  [
-    Car,
-    "Todo es de autos y motos",
-    "Filtras por marca, modelo, año, carrocería y estado sin ruido de otros productos.",
-  ],
-] as const;
-
 const ROWS: { label: string; us: Cell; them: Cell }[] = [
   {
     label: "Enfoque",
@@ -76,6 +52,8 @@ const ROWS: { label: string; us: Cell; them: Cell }[] = [
   },
 ];
 
+const NOTE = `Comparación basada en lo que cada servicio ofrece públicamente y puede cambiar. Facebook y Marketplace son marcas de Meta Platforms, Inc.; ${brand.name} no está afiliado a Meta.`;
+
 function Value({ cell, short }: { cell: Cell; short?: boolean }) {
   return (
     <span className="flex items-start gap-2">
@@ -95,104 +73,84 @@ function Value({ cell, short }: { cell: Cell; short?: boolean }) {
 export function Comparison() {
   return (
     <section className="container-page py-12 md:py-16" aria-labelledby="comparativa">
-      <h2 id="comparativa" className="text-3xl md:text-4xl">
-        {brand.name} frente a Facebook Marketplace
-      </h2>
-      <p className="text-muted-foreground mt-2 max-w-xl">
-        Facebook Marketplace sirve para casi todo. {brand.name} se dedica solo a autos y motos.
-      </p>
-      <ul
-        className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4"
-        aria-label={`Ventajas de usar ${brand.name}`}
-      >
-        {BENEFITS.map(([Icon, title, text]) => (
-          <li key={title} className="flex gap-4 lg:flex-col lg:gap-3">
-            <Icon className="text-primary mt-0.5 size-6 shrink-0 lg:mt-0 lg:size-7" aria-hidden />
-            <div>
-              <h3 className="text-lg leading-tight md:text-xl">{title}</h3>
-              <p className="text-muted-foreground mt-1 text-sm">{text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-
-      <div className="border-border bg-card mt-8 overflow-hidden rounded-md border md:hidden">
-        <div className="border-border grid grid-cols-2 border-b">
-          <p className="bg-primary-soft border-primary border-t-2 p-3 text-center font-bold">
-            {brand.name}
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
+        <div>
+          <h2 id="comparativa" className="text-3xl md:text-4xl">
+            {brand.name} frente a Facebook Marketplace
+          </h2>
+          <p className="text-muted-foreground mt-3 max-w-xl">
+            Marketplace sirve para casi todo. Aquí solo hay autos y motos: vendedores con celular
+            verificado, el estado de cada vehículo a la vista y anuncios moderados.
           </p>
-          <p className="flex items-center justify-center gap-2 p-3 text-sm font-bold">
-            <FacebookIcon className="size-5 shrink-0" /> Marketplace
-          </p>
+          <p className="text-muted-foreground mt-6 hidden text-xs lg:block">{NOTE}</p>
         </div>
-        {ROWS.map((r) => (
-          <div key={r.label} className="border-border border-b last:border-0">
-            <p className="text-muted-foreground px-3 pt-2.5 text-xs font-semibold">{r.label}</p>
-            <div className="grid grid-cols-2">
-              <div className="bg-primary-soft/50 p-3 pt-1.5 text-sm font-semibold">
-                <span className="sr-only">{brand.name}: </span>
-                <Value cell={r.us} short />
-              </div>
-              <div className="text-muted-foreground p-3 pt-1.5 text-sm">
-                <span className="sr-only">Facebook Marketplace: </span>
-                <Value cell={r.them} short />
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="border-border bg-card mt-8 hidden overflow-x-auto rounded-md border md:block">
-        <table className="w-full min-w-[34rem] text-left text-sm">
-          <caption className="sr-only">
-            Comparación entre {brand.name} y Facebook Marketplace
-          </caption>
-          <thead>
-            <tr className="border-border border-b">
-              <th scope="col" className="p-4" />
-              <th
-                scope="col"
-                className="bg-primary-soft border-primary border-t-2 p-4 text-lg font-bold"
-              >
+        <div>
+          <div className="border-border bg-card overflow-hidden rounded-md border md:hidden">
+            <div className="border-border grid grid-cols-2 border-b">
+              <p className="bg-primary-soft border-primary border-t-2 p-3 text-center font-bold">
                 {brand.name}
-              </th>
-              <th scope="col" className="p-4 text-base font-bold">
-                <span className="flex items-center gap-2">
-                  <FacebookIcon className="size-6 shrink-0" />
-                  Facebook Marketplace
-                </span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
+              </p>
+              <p className="flex items-center justify-center gap-2 p-3 text-sm font-bold">
+                <FacebookIcon className="size-5 shrink-0" /> Marketplace
+              </p>
+            </div>
             {ROWS.map((r) => (
-              <tr key={r.label} className="border-border border-b last:border-0">
-                <th scope="row" className="w-1/4 p-4 font-semibold">
-                  {r.label}
-                </th>
-                <td className="bg-primary-soft/50 p-4 font-semibold">
-                  <Value cell={r.us} />
-                </td>
-                <td className="text-muted-foreground p-4">
-                  <Value cell={r.them} />
-                </td>
-              </tr>
+              <div key={r.label} className="border-border grid grid-cols-2 border-b last:border-0">
+                <div className="bg-primary-soft/50 p-3 text-sm font-semibold">
+                  <p className="text-muted-foreground mb-1.5 text-xs">{r.label}</p>
+                  <span className="sr-only">{brand.name}: </span>
+                  <Value cell={r.us} short />
+                </div>
+                <div className="text-muted-foreground p-3 pt-[2.125rem] text-sm">
+                  <span className="sr-only">Facebook Marketplace: </span>
+                  <Value cell={r.them} short />
+                </div>
+              </div>
             ))}
-          </tbody>
-        </table>
+          </div>
+
+          <div className="border-border bg-card hidden overflow-x-auto rounded-md border md:block">
+            <table className="w-full min-w-[34rem] text-left text-sm">
+              <caption className="sr-only">
+                Comparación entre {brand.name} y Facebook Marketplace
+              </caption>
+              <thead>
+                <tr className="border-border border-b">
+                  <th scope="col" className="p-4" />
+                  <th
+                    scope="col"
+                    className="bg-primary-soft border-primary border-t-2 p-4 text-lg font-bold"
+                  >
+                    {brand.name}
+                  </th>
+                  <th scope="col" className="p-4 text-base font-bold">
+                    <span className="flex items-center gap-2">
+                      <FacebookIcon className="size-6 shrink-0" />
+                      Facebook Marketplace
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {ROWS.map((r) => (
+                  <tr key={r.label} className="border-border border-b last:border-0">
+                    <th scope="row" className="w-1/4 p-4 font-semibold">
+                      {r.label}
+                    </th>
+                    <td className="bg-primary-soft/50 p-4 font-semibold">
+                      <Value cell={r.us} />
+                    </td>
+                    <td className="text-muted-foreground p-4">
+                      <Value cell={r.them} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-muted-foreground mt-4 text-xs lg:hidden">{NOTE}</p>
+        </div>
       </div>
-      <div className="mt-6 flex flex-wrap items-center gap-3">
-        <LinkButton href="/publicar" size="lg">
-          Publicar gratis en {brand.name}
-        </LinkButton>
-        <LinkButton href="/autos" variant="outline" size="lg">
-          Ver autos y motos
-        </LinkButton>
-      </div>
-      <p className="text-muted-foreground mt-4 max-w-2xl text-xs">
-        Comparación basada en lo que cada servicio ofrece públicamente y puede cambiar. Facebook y
-        Marketplace son marcas de Meta Platforms, Inc.; {brand.name} no está afiliado a Meta.
-      </p>
     </section>
   );
 }

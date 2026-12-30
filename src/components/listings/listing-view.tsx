@@ -126,32 +126,34 @@ export function ListingView({
         </p>
       )}
 
-      <header className="mb-6 space-y-3 md:mb-8">
-        <h1 className="flex items-center gap-3 text-3xl leading-[1.1] md:text-4xl">
-          <BrandLogo name={l.brand} className="size-9 shrink-0 md:size-11" />
-          {l.title}
-        </h1>
-        <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-          <span className="text-foreground inline-flex items-center gap-1.5 font-semibold">
-            <MapPin className="size-4" aria-hidden /> {l.city}, {stateName(l.state)}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Clock className="size-4" aria-hidden /> {timeAgo(l.created_at)}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Eye className="size-4" aria-hidden /> {l.views_count} vistas
-          </span>
-        </div>
-      </header>
+      {/* En móvil las fotos van primero; en escritorio el título encabeza las dos columnas. */}
+      <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-y-8">
+        <header className="order-2 space-y-3 lg:order-none lg:col-span-2">
+          <h1 className="flex items-center gap-3 text-3xl leading-[1.1] md:text-4xl">
+            <BrandLogo name={l.brand} className="size-9 shrink-0 md:size-11" />
+            {l.title}
+          </h1>
+          <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+            <span className="text-foreground inline-flex items-center gap-1.5 font-semibold">
+              <MapPin className="size-4" aria-hidden /> {l.city}, {stateName(l.state)}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="size-4" aria-hidden /> {timeAgo(l.created_at)}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Eye className="size-4" aria-hidden /> {l.views_count} vistas
+            </span>
+          </div>
+        </header>
 
-      <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="min-w-0 space-y-8 lg:col-start-1 lg:row-start-1">
+        <div className="order-1 min-w-0 lg:order-none lg:col-start-1 lg:row-start-2">
           <Gallery photos={photos} title={l.title} />
-
+        </div>
+        <div className="order-3 min-w-0 lg:order-none lg:col-start-1 lg:row-start-3">
           <KeyFacts l={l} />
         </div>
 
-        <aside className="space-y-8 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+        <aside className="order-4 space-y-6 lg:sticky lg:top-28 lg:order-none lg:col-start-2 lg:row-span-3 lg:row-start-2 lg:self-start">
           <div className="border-border bg-card space-y-8 rounded-md border p-5 sm:p-7">
             <div>
               <p className="text-muted-foreground text-sm font-semibold">Precio</p>
@@ -183,7 +185,7 @@ export function ListingView({
                 <Button size="lg" variant="outline">
                   <Phone className="size-5 shrink-0" aria-hidden /> Llamar
                 </Button>
-                <Button size="lg" variant="outline" className="col-span-2">
+                <Button size="lg" variant="outline" className="col-span-2 px-2 whitespace-nowrap">
                   <FacebookIcon className="size-5 shrink-0" /> Contactar en Facebook
                 </Button>
               </div>
@@ -294,7 +296,7 @@ export function ListingView({
           )}
         </aside>
 
-        <div className="min-w-0 space-y-12 lg:col-start-1 lg:row-start-2">
+        <div className="order-5 min-w-0 space-y-12 lg:order-none lg:col-start-1 lg:row-start-4">
           <section aria-labelledby="descripcion">
             <h2 id="descripcion" className="rule mb-4 pt-6 text-2xl">
               Lo que dice el vendedor

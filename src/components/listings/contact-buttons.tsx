@@ -76,7 +76,7 @@ export function ContactButtons({
         <Button
           size="lg"
           variant="outline"
-          className="w-full"
+          className="w-full px-2 whitespace-nowrap"
           disabled={busy !== null}
           onClick={() => contact("fb")}
         >
